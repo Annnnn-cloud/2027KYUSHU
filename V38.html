@@ -1200,6 +1200,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none}
 .sn-lg-t{font:500 10.5px/1.8 var(--sans);letter-spacing:.16em;color:var(--sage-d)}
 .sn-legend i{display:inline-block;width:22px;height:6px;margin-right:9px;border-radius:3px;vertical-align:middle}
 .sn-legend i.pink{background:#C2477A}.sn-legend i.blue{background:#3F7CC4}
+/* ===== 美食攻略：底部備註 ===== */
+.fd-foot{display:flex;align-items:flex-start;gap:10px;margin-top:22px;padding:14px 16px;background:var(--butter);border-left:3px solid #D5BDBB;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.fd-foot-ic{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--rose);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -2402,7 +2405,7 @@ function renderFoodPanel(){
     +r.cats.map((c,i)=>foodSection(c,`fd-${r.id}-${i}`,String(i+1).padStart(2,'0'),!many)).join('');
 }
 function showFood(){
-  document.getElementById('foodBody').innerHTML=`<div class="fd-layout"><div class="fd-tabs" role="tablist" aria-orientation="vertical" aria-label="地區">${FOODS.map(r=>`<button type="button" class="fd-tab${r.id===foodRegion?' on':''}" role="tab" data-r="${r.id}" aria-selected="${r.id===foodRegion}">${esc(r.tab)}</button>`).join('')}</div><div id="fdPanel"></div></div>`;
+  document.getElementById('foodBody').innerHTML=`<div class="fd-layout"><div class="fd-tabs" role="tablist" aria-orientation="vertical" aria-label="地區">${FOODS.map(r=>`<button type="button" class="fd-tab${r.id===foodRegion?' on':''}" role="tab" data-r="${r.id}" aria-selected="${r.id===foodRegion}">${esc(r.tab)}</button>`).join('')}</div><div id="fdPanel"></div></div><div class="fd-foot"><svg class="fd-foot-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg><span>福岡美食太多啦查不完！只能量力而為～有想吃的歡迎一起放上來交流～～</span></div>`;
   renderFoodPanel();
   openModal('foodModal');
 }
