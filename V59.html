@@ -1256,36 +1256,66 @@ details.ov-wrap:not([open]) .ov-small-close{display:none}
 .a2-done .a2-shot{background:#E3EADB}
 .a2-pane[hidden]{display:none}
 .a2-pane+.note-block,.a2-pane~.note-block{margin-top:22px}
-/* ===== 加入主畫面教學：字級與示意圖縮小，維持精緻感 ===== */
-#a2hsModal h2{margin:4px 0 12px;font-size:19px}
-#a2hsModal .a2-lead{margin:-2px 0 14px;font-size:12.5px;line-height:1.8}
-#a2hsModal .a2-seg{gap:5px;padding:4px;border-radius:14px}
-#a2hsModal .a2-seg button{min-height:50px;gap:1px;border-radius:10px;font-size:13.5px}
-#a2hsModal .a2-seg button svg.i{width:18px;height:18px}
-#a2hsModal .a2-seg button small{font-size:10.5px}
-#a2hsModal .a2-step{margin:12px 0 0;padding:14px 14px 13px;border-radius:14px}
-#a2hsModal .a2-step::before{width:4px}
-#a2hsModal .a2-sh{gap:10px}
-#a2hsModal .a2-num{width:28px;height:28px;font-size:15px;box-shadow:0 3px 7px -5px rgba(60,40,35,.5)}
-#a2hsModal .a2-num.a2-ok svg{width:16px;height:16px;stroke-width:3.2}
-#a2hsModal .a2-st{font-size:14.5px;letter-spacing:.03em}
-#a2hsModal .a2-sd{margin:9px 0 10px;font-size:12.5px;line-height:1.85}
-#a2hsModal .a2-sd em{padding:0 4px;border-radius:4px}
-#a2hsModal .a2-cap{gap:6px;margin:0 0 10px}
-#a2hsModal .a2-cap li{gap:6px;padding:4px 10px 4px 5px;font-size:11.5px}
-#a2hsModal .a2-cap b{width:17px;height:17px;font-size:10.5px}
-#a2hsModal .a2-shot{width:fit-content;max-width:100%;margin:0 auto;padding:4px;border-radius:12px}
-#a2hsModal .a2-svg{width:100%;max-width:250px;margin:0 auto}
-#a2hsModal .a2-ask{margin:14px 0 8px;font:600 13.5px/1.6 var(--serif);letter-spacing:.04em;color:var(--ink)}
-#a2hsModal .a2-br{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#a2hsModal .a2-br button{min-height:42px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);color:var(--ink2);font:500 13px var(--sans);letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
-#a2hsModal .a2-br button.on{background:#E1E5D8;border-color:var(--sage);color:#465D4E;font-weight:600}
-#a2hsModal .a2-bp[hidden]{display:none}
-#a2hsModal .a2-br button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
-#a2hsModal .a2-bl{flex:none;width:20px;height:20px}
-#a2hsModal .a2-note{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:9px 12px;border-radius:10px;background:var(--butter);font-size:12.5px;line-height:1.7;color:var(--ink2)}
-#a2hsModal .a2-note b{font-weight:600;color:var(--ink)}
-#a2hsModal .a2-note .a2-bl{width:18px;height:18px}
+/* ===== 加入主畫面教學：字級與示意圖縮小，維持精緻感 ===== */
+
+#a2hsModal h2{margin:4px 0 12px;font-size:19px}
+
+#a2hsModal .a2-lead{margin:-2px 0 14px;font-size:12.5px;line-height:1.8}
+
+#a2hsModal .a2-seg{gap:5px;padding:4px;border-radius:14px}
+
+#a2hsModal .a2-seg button{min-height:50px;gap:1px;border-radius:10px;font-size:13.5px}
+
+#a2hsModal .a2-seg button svg.i{width:18px;height:18px}
+
+#a2hsModal .a2-seg button small{font-size:10.5px}
+
+#a2hsModal .a2-step{margin:12px 0 0;padding:14px 14px 13px;border-radius:14px}
+
+#a2hsModal .a2-step::before{width:4px}
+
+#a2hsModal .a2-sh{gap:10px}
+
+#a2hsModal .a2-num{width:28px;height:28px;font-size:15px;box-shadow:0 3px 7px -5px rgba(60,40,35,.5)}
+
+#a2hsModal .a2-num.a2-ok svg{width:16px;height:16px;stroke-width:3.2}
+
+#a2hsModal .a2-st{font-size:14.5px;letter-spacing:.03em}
+
+#a2hsModal .a2-sd{margin:9px 0 10px;font-size:12.5px;line-height:1.85}
+
+#a2hsModal .a2-sd em{padding:0 4px;border-radius:4px}
+
+#a2hsModal .a2-cap{gap:6px;margin:0 0 10px}
+
+#a2hsModal .a2-cap li{gap:6px;padding:4px 10px 4px 5px;font-size:11.5px}
+
+#a2hsModal .a2-cap b{width:17px;height:17px;font-size:10.5px}
+
+#a2hsModal .a2-shot{width:fit-content;max-width:100%;margin:0 auto;padding:4px;border-radius:12px}
+
+#a2hsModal .a2-svg{width:100%;max-width:250px;margin:0 auto}
+
+#a2hsModal .a2-ask{margin:14px 0 8px;font:600 13.5px/1.6 var(--serif);letter-spacing:.04em;color:var(--ink)}
+
+#a2hsModal .a2-br{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+#a2hsModal .a2-br button{min-height:42px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);color:var(--ink2);font:500 13px var(--sans);letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+
+#a2hsModal .a2-br button.on{background:#E1E5D8;border-color:var(--sage);color:#465D4E;font-weight:600}
+
+#a2hsModal .a2-bp[hidden]{display:none}
+
+#a2hsModal .a2-br button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+
+#a2hsModal .a2-bl{flex:none;width:20px;height:20px}
+
+#a2hsModal .a2-note{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:9px 12px;border-radius:10px;background:var(--butter);font-size:12.5px;line-height:1.7;color:var(--ink2)}
+
+#a2hsModal .a2-note b{font-weight:600;color:var(--ink)}
+
+#a2hsModal .a2-note .a2-bl{width:18px;height:18px}
+
 </style>
 <style id="v50-a2hs">
 /* ===== V50：「如何加入手機主畫面?」精緻化 —— 沿用主頁的細線、serif 標題與 taupe 柔和配色 ===== */
@@ -1334,45 +1364,84 @@ details.ov-wrap:not([open]) .ov-small-close{display:none}
 #a2hsModal .note-block{margin-top:26px}
 @media(max-width:360px){#a2hsModal .a2-st{font-size:16.5px}#a2hsModal .a2-sd{font-size:14px}}
 @media(prefers-reduced-motion:reduce){#a2hsModal .a2-ring,#a2hsModal .a2-glow{animation:none}}
-</style><style id="v55-a2hs">
-/* ===== V55：加入主畫面教學——整體縮小、示意圖高度約減 30%、修正「步驟 1」被上方按鈕壓到 ===== */
-#a2hsModal h2{margin:4px 0 10px;font-size:19px}
-#a2hsModal .a2-lead{margin:-2px 0 12px;font-size:12.5px;line-height:1.8}
-#a2hsModal .a2-seg{padding:4px;gap:4px;border-radius:12px}
-#a2hsModal .a2-seg button{min-height:46px;border-radius:9px;font:500 13.5px/1.3 var(--sans);letter-spacing:.08em}
-#a2hsModal .a2-seg button svg.i{width:16px;height:16px}
-#a2hsModal .a2-seg button small{font-size:10px;letter-spacing:.12em}
-#a2hsModal .a2-pane{padding-top:12px}
-#a2hsModal .a2-ask{margin:2px 0 8px}
-#a2hsModal .a2-bp{padding-top:24px}
-#a2hsModal .a2-note{margin:2px 0 0}
-#a2hsModal .a2-pane[data-v="android"] .a2-note+.a2-step{margin-top:24px}
-#a2hsModal .a2-step+.a2-step{margin-top:26px}
-#a2hsModal .a2-step+.a2-step::after{left:13px;top:-20px;height:14px}
-#a2hsModal .a2-sh{gap:10px}
-#a2hsModal .a2-num{width:28px;height:28px;font-size:15px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
-#a2hsModal .a2-num.a2-ok svg{width:15px;height:15px}
-#a2hsModal .a2-st{font-size:14.5px;letter-spacing:.03em}
-#a2hsModal .a2-st::before{font-size:8.5px;margin-bottom:0}
-#a2hsModal .a2-sd{margin:10px 0 8px;font-size:12.5px;line-height:1.85}
-#a2hsModal .a2-cap{margin:0 0 9px}
-#a2hsModal .a2-cap li{padding:3px 10px 3px 5px;font-size:11.5px}
-#a2hsModal .a2-cap b{width:17px;height:17px;font-size:10px}
-#a2hsModal .a2-shot{width:fit-content;max-width:100%;margin:10px auto 0;padding:19px 8px 8px;border-radius:13px}
-#a2hsModal .a2-shot::before{left:11px;top:6px;font-size:8px}
-#a2hsModal .a2-shot::after{right:11px;top:7px;width:20px;height:5px}
-#a2hsModal .a2-svg{width:100%;max-width:176px;margin:0 auto}
-/* 示意圖縮小後，圖內文字等比放大，維持看得清楚 */
-#a2hsModal .a2-svg .m-txt{font-size:18px}
-#a2hsModal .a2-svg .m-txt-s{font-size:15px}
-#a2hsModal .a2-svg .m-txt-b{font-size:26px}
-#a2hsModal .a2-svg .m-badge-t{font-size:12px}
-#a2hsModal .a2-done{padding:12px 13px 12px;border-radius:14px}
-#a2hsModal .a2-step.a2-done{margin-top:28px}
-#a2hsModal .a2-done .a2-sd{margin-top:9px}
-#a2hsModal .note-block{margin-top:20px}
-@media(max-width:360px){#a2hsModal .a2-st{font-size:14px}#a2hsModal .a2-sd{font-size:12.5px}}
-</style>
+</style><style id="v55-a2hs">
+
+/* ===== V55：加入主畫面教學——整體縮小、示意圖高度約減 30%、修正「步驟 1」被上方按鈕壓到 ===== */
+
+#a2hsModal h2{margin:4px 0 10px;font-size:19px}
+
+#a2hsModal .a2-lead{margin:-2px 0 12px;font-size:12.5px;line-height:1.8}
+
+#a2hsModal .a2-seg{padding:4px;gap:4px;border-radius:12px}
+
+#a2hsModal .a2-seg button{min-height:46px;border-radius:9px;font:500 13.5px/1.3 var(--sans);letter-spacing:.08em}
+
+#a2hsModal .a2-seg button svg.i{width:16px;height:16px}
+
+#a2hsModal .a2-seg button small{font-size:10px;letter-spacing:.12em}
+
+#a2hsModal .a2-pane{padding-top:12px}
+
+#a2hsModal .a2-ask{margin:2px 0 8px}
+
+#a2hsModal .a2-bp{padding-top:24px}
+
+#a2hsModal .a2-note{margin:2px 0 0}
+
+#a2hsModal .a2-pane[data-v="android"] .a2-note+.a2-step{margin-top:24px}
+
+#a2hsModal .a2-step+.a2-step{margin-top:26px}
+
+#a2hsModal .a2-step+.a2-step::after{left:13px;top:-20px;height:14px}
+
+#a2hsModal .a2-sh{gap:10px}
+
+#a2hsModal .a2-num{width:28px;height:28px;font-size:15px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+
+#a2hsModal .a2-num.a2-ok svg{width:15px;height:15px}
+
+#a2hsModal .a2-st{font-size:14.5px;letter-spacing:.03em}
+
+#a2hsModal .a2-st::before{font-size:8.5px;margin-bottom:0}
+
+#a2hsModal .a2-sd{margin:10px 0 8px;font-size:12.5px;line-height:1.85}
+
+#a2hsModal .a2-cap{margin:0 0 9px}
+
+#a2hsModal .a2-cap li{padding:3px 10px 3px 5px;font-size:11.5px}
+
+#a2hsModal .a2-cap b{width:17px;height:17px;font-size:10px}
+
+#a2hsModal .a2-shot{width:fit-content;max-width:100%;margin:10px auto 0;padding:19px 8px 8px;border-radius:13px}
+
+#a2hsModal .a2-shot::before{left:11px;top:6px;font-size:8px}
+
+#a2hsModal .a2-shot::after{right:11px;top:7px;width:20px;height:5px}
+
+#a2hsModal .a2-svg{width:100%;max-width:176px;margin:0 auto}
+
+/* 示意圖縮小後，圖內文字等比放大，維持看得清楚 */
+
+#a2hsModal .a2-svg .m-txt{font-size:18px}
+
+#a2hsModal .a2-svg .m-txt-s{font-size:15px}
+
+#a2hsModal .a2-svg .m-txt-b{font-size:26px}
+
+#a2hsModal .a2-svg .m-badge-t{font-size:12px}
+
+#a2hsModal .a2-done{padding:12px 13px 12px;border-radius:14px}
+
+#a2hsModal .a2-step.a2-done{margin-top:28px}
+
+#a2hsModal .a2-done .a2-sd{margin-top:9px}
+
+#a2hsModal .note-block{margin-top:20px}
+
+@media(max-width:360px){#a2hsModal .a2-st{font-size:14px}#a2hsModal .a2-sd{font-size:12.5px}}
+
+</style>
+
 
 </head>
 <body>
@@ -1518,7 +1587,8 @@ details.ov-wrap:not([open]) .ov-small-close{display:none}
 <div id="a2hsModal" class="modal-bg"><div class="modal"><button class="modal-close" data-close type="button" aria-label="關閉"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
   <h2>如何加入手機主畫面?</h2><div class="a2-lead">跟著圖示一步一步點，讓行程像 App 一樣放在手機桌面。</div>
   <div class="a2-seg" role="tablist" aria-label="選擇手機類型"><button type="button" class="on" role="tab" aria-selected="true" data-v="ios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>iPhone<small>蘋果手機</small></button><button type="button" role="tab" aria-selected="false" data-v="android"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Android<small>安卓手機</small></button></div>
-  <div class="a2-pane" data-v="ios"><div class="a2-ask">你現在用哪個瀏覽器在看這個畫面？</div><div class="a2-br" role="tablist" aria-label="選擇瀏覽器"><button type="button" class="on" role="tab" aria-selected="true" data-b="safari"><span>我用 Safari</span><svg class="a2-bl" viewBox="-36 -36 72 72" aria-hidden="true"><circle r="34" fill="#3C8DEB"/><circle r="28" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/><g transform="rotate(45)"><path d="M0 -21L7 0L-7 0Z" fill="#E4685D"/><path d="M0 21L7 0L-7 0Z" fill="#fff"/></g></svg></button><button type="button" role="tab" aria-selected="false" data-b="chrome"><span>我用 Chrome</span><svg class="a2-bl" viewBox="-36 -36 72 72" aria-hidden="true"><g><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#DB4437"/><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#F4B400" transform="rotate(120)"/><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#0F9D58" transform="rotate(240)"/></g><circle r="15" fill="#fff"/><circle r="10.5" fill="#4285F4"/></svg></button></div><div class="a2-bp" data-b="safari"><section class="a2-step"><div class="a2-sh"><span class="a2-num">1</span><h3 class="a2-st">點「⋯」，再點「分享」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 210" role="img" aria-label="Safari 右下角的三個點，與展開選單中的分享"><rect class="m-scr" x="6" y="6" width="288" height="198" rx="18"/><rect class="m-gl" x="26" y="22" width="120" height="10" rx="5"/><rect class="m-gl" x="26" y="40" width="200" height="8" rx="4"/><rect class="m-white" x="122" y="62" width="160" height="96" rx="14"/><rect class="m-hl" x="130" y="70" width="144" height="30" rx="9"/><g transform="translate(140 76) scale(0.75)"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text class="m-txt" x="170" y="90">分享</text><rect class="m-gl" x="138" y="114" width="100" height="9" rx="4.5"/><rect class="m-gl" x="138" y="136" width="76" height="9" rx="4.5"/><rect class="a2-ring" x="130" y="70" width="144" height="30" rx="9"/><circle class="m-badge" cx="130" cy="70" r="9"/><text class="m-badge-t" x="130" y="74">2</text><rect class="m-white" x="20" y="164" width="260" height="34" rx="17"/><path d="M47 174l-8 7 8 7" fill="none" stroke="#8E7F78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="m-gl" x="66" y="172" width="130" height="18" rx="9"/><circle cx="238" cy="181" r="2.6" fill="#55433F"/><circle cx="247" cy="181" r="2.6" fill="#55433F"/><circle cx="256" cy="181" r="2.6" fill="#55433F"/><circle class="a2-ring" cx="247" cy="181" r="15"/><circle class="m-badge" cx="268" cy="166" r="9"/><text class="m-badge-t" x="268" y="170">1</text></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">2</span><h3 class="a2-st">點「檢視較多」，再點「加入主畫面」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 274" role="img" aria-label="分享選單中的檢視較多，以及加入主畫面"><rect class="m-white" x="10" y="6" width="280" height="136" rx="16"/><rect class="m-gl" x="23" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="29" y="57" width="22" height="5" rx="2.5"/><rect class="m-gl" x="77" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="83" y="57" width="22" height="5" rx="2.5"/><rect class="m-gl" x="131" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="137" y="57" width="22" height="5" rx="2.5"/><rect class="m-gl" x="185" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="191" y="57" width="22" height="5" rx="2.5"/><rect x="26" y="72" width="248" height="1.5" fill="#E0D7CA"/><circle class="m-gl" cx="40" cy="100" r="17"/><rect class="m-gl" x="29" y="123" width="22" height="5" rx="2.5"/><circle class="m-gl" cx="94" cy="100" r="17"/><rect class="m-gl" x="83" y="123" width="22" height="5" rx="2.5"/><circle class="m-gl" cx="148" cy="100" r="17"/><rect class="m-gl" x="137" y="123" width="22" height="5" rx="2.5"/><g transform="translate(32 92) scale(0.66)"><rect x="8" y="4" width="11" height="14" rx="2" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8v11a2 2 0 0 0 2 2h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(86 92) scale(0.66)"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(138 92) scale(0.66)"><circle cx="7" cy="14" r="4" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="14" r="4" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 14h2" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="m-hl" cx="202" cy="100" r="17"/><path d="M195 97l7 7 7-7" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="m-gl" x="186" y="123" width="32" height="5" rx="2.5"/><circle class="a2-ring" cx="202" cy="100" r="20"/><circle class="m-badge" cx="218" cy="82" r="9"/><text class="m-badge-t" x="218" y="86">1</text><text x="232" y="105" fill="#A8483F" style="font:700 13px sans-serif;font-family:var(--sans)">檢視較多</text><path d="M150 150v10M145 156l5 5 5-5" fill="none" stroke="#8E7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="m-white" x="10" y="168" width="280" height="100" rx="16"/><rect class="m-gl" x="28" y="182" width="130" height="9" rx="4.5"/><rect class="m-hl" x="22" y="204" width="256" height="30" rx="9"/><g transform="translate(34 210) scale(0.75)"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#55433F" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round"/></g><text class="m-txt" x="64" y="224">加入主畫面</text><rect class="a2-ring" x="22" y="204" width="256" height="30" rx="9"/><circle class="m-badge" cx="22" cy="204" r="9"/><text class="m-badge-t" x="22" y="208">2</text><rect class="m-gl" x="28" y="248" width="104" height="9" rx="4.5"/></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">3</span><h3 class="a2-st">點右上角「加入」</h3></div><p class="a2-sd">就完成了！</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 190" role="img" aria-label="加入主畫面的確認畫面，右上角的加入按鈕"><rect class="m-white" x="10" y="6" width="280" height="178" rx="18"/><text class="m-txt-s" x="28" y="36">取消</text><text class="m-txt" x="150" y="36" text-anchor="middle">加入主畫面</text><rect class="m-hl" x="226" y="18" width="52" height="26" rx="13"/><text class="m-txt" x="252" y="36" text-anchor="middle">加入</text><rect class="a2-ring" x="226" y="18" width="52" height="26" rx="13"/><rect x="28" y="62" width="52" height="52" rx="12" fill="#7A9A86"/><path d="M54 74a9 9 0 0 1 9 9c0 8-9 17-9 17s-9-9-9-17a9 9 0 0 1 9-9z" fill="#fff"/><circle cx="54" cy="83" r="3.4" fill="#7A9A86"/><rect class="m-gl" x="92" y="68" width="180" height="40" rx="10"/><text class="m-txt-s" x="104" y="93">名稱（可自行修改）</text><rect class="m-gl" x="28" y="130" width="200" height="8" rx="4"/><rect class="m-gl" x="28" y="148" width="150" height="8" rx="4"/></svg></div></section><section class="a2-step a2-done"><div class="a2-sh"><span class="a2-num a2-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><h3 class="a2-st">完成！</h3></div><p class="a2-sd">手機桌面會出現行程圖示，<em>之後點一下就能打開</em>，不用再找網址。</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 160" role="img" aria-label="手機桌面上出現了行程圖示"><rect class="m-scr" x="6" y="4" width="288" height="152" rx="18"/><rect class="m-gl" x="26" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="68" width="28" height="6" rx="3"/><rect class="a2-glow" x="88" y="10" width="56" height="56" rx="16"/><rect x="94" y="16" width="44" height="44" rx="11" fill="#7A9A86"/><path d="M116 25a8 8 0 0 1 8 8c0 7-8 15-8 15s-8-8-8-15a8 8 0 0 1 8-8z" fill="#fff"/><circle cx="116" cy="33" r="3" fill="#7A9A86"/><text class="m-txt" x="116" y="78" text-anchor="middle">行程</text><rect class="m-gl" x="162" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="26" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="94" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="102" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="162" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="138" width="28" height="6" rx="3"/><path d="M268 22l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#C9A56E"/></svg></div></section></div><div class="a2-bp" data-b="chrome" hidden><section class="a2-step"><div class="a2-sh"><span class="a2-num">1</span><h3 class="a2-st">點右上角的「分享」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 130" role="img" aria-label="Chrome 右上角的分享按鈕"><rect class="m-scr" x="6" y="6" width="288" height="118" rx="18"/><rect class="m-white" x="18" y="16" width="264" height="34" rx="17"/><rect class="m-gl" x="34" y="27" width="130" height="12" rx="6"/><g transform="translate(240 22) scale(0.9)"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="a2-ring" cx="251" cy="33" r="17"/><circle class="m-badge" cx="268" cy="19" r="9"/><text class="m-badge-t" x="268" y="23">1</text><rect class="m-gl" x="26" y="70" width="170" height="9" rx="4.5"/><rect class="m-gl" x="26" y="90" width="120" height="9" rx="4.5"/></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">2</span><h3 class="a2-st">點右下角的「檢視更多」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 190" role="img" aria-label="分享選單右下角的檢視更多"><rect class="m-white" x="10" y="6" width="280" height="178" rx="18"/><circle class="m-gl" cx="52" cy="46" r="16"/><circle class="m-gl" cx="112" cy="46" r="16"/><circle class="m-gl" cx="172" cy="46" r="16"/><circle class="m-gl" cx="232" cy="46" r="16"/><rect class="m-gl" x="28" y="82" width="150" height="9" rx="4.5"/><rect class="m-gl" x="28" y="104" width="110" height="9" rx="4.5"/><rect class="m-hl" x="166" y="140" width="112" height="30" rx="9"/><text class="m-txt" x="190" y="160">檢視更多</text><path d="M257 151l5 5 5-5" fill="none" stroke="#55433F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="a2-ring" x="166" y="140" width="112" height="30" rx="9"/><circle class="m-badge" cx="166" cy="140" r="9"/><text class="m-badge-t" x="166" y="144">2</text></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">3</span><h3 class="a2-st">往下滑，點「加入主畫面」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 210" role="img" aria-label="往下滑，找到加入主畫面"><rect class="m-white" x="10" y="6" width="280" height="198" rx="18"/><rect class="m-gl" x="28" y="24" width="140" height="9" rx="4.5"/><rect class="m-gl" x="28" y="48" width="180" height="9" rx="4.5"/><rect class="m-gl" x="28" y="72" width="120" height="9" rx="4.5"/><rect class="m-hl" x="22" y="104" width="230" height="32" rx="9"/><g transform="translate(34 110) scale(0.8)"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#55433F" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round"/></g><text class="m-txt" x="64" y="125">加入主畫面</text><rect class="a2-ring" x="22" y="104" width="230" height="32" rx="9"/><circle class="m-badge" cx="22" cy="104" r="9"/><text class="m-badge-t" x="22" y="108">3</text><rect class="m-gl" x="28" y="158" width="150" height="9" rx="4.5"/><rect class="m-gl" x="28" y="180" width="100" height="9" rx="4.5"/><path d="M270 40v80M263 112l7 8 7-8" fill="none" stroke="#8E7F78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text class="m-txt-s" x="270" y="150" text-anchor="middle">往下滑</text></svg></div></section><section class="a2-step a2-done"><div class="a2-sh"><span class="a2-num a2-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><h3 class="a2-st">完成！</h3></div><p class="a2-sd">手機桌面會出現行程圖示，<em>之後點一下就能打開</em>，不用再找網址。</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 160" role="img" aria-label="手機桌面上出現了行程圖示"><rect class="m-scr" x="6" y="4" width="288" height="152" rx="18"/><rect class="m-gl" x="26" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="68" width="28" height="6" rx="3"/><rect class="a2-glow" x="88" y="10" width="56" height="56" rx="16"/><rect x="94" y="16" width="44" height="44" rx="11" fill="#7A9A86"/><path d="M116 25a8 8 0 0 1 8 8c0 7-8 15-8 15s-8-8-8-15a8 8 0 0 1 8-8z" fill="#fff"/><circle cx="116" cy="33" r="3" fill="#7A9A86"/><text class="m-txt" x="116" y="78" text-anchor="middle">行程</text><rect class="m-gl" x="162" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="26" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="94" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="102" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="162" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="138" width="28" height="6" rx="3"/><path d="M268 22l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#C9A56E"/></svg></div></section></div></div>
+  <div class="a2-pane" data-v="ios"><div class="a2-ask">你現在用哪個瀏覽器在看這個畫面？</div><div class="a2-br" role="tablist" aria-label="選擇瀏覽器"><button type="button" class="on" role="tab" aria-selected="true" data-b="safari"><span>我用 Safari</span><svg class="a2-bl" viewBox="-36 -36 72 72" aria-hidden="true"><circle r="34" fill="#3C8DEB"/><circle r="28" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85"/><g transform="rotate(45)"><path d="M0 -21L7 0L-7 0Z" fill="#E4685D"/><path d="M0 21L7 0L-7 0Z" fill="#fff"/></g></svg></button><button type="button" role="tab" aria-selected="false" data-b="chrome"><span>我用 Chrome</span><svg class="a2-bl" viewBox="-36 -36 72 72" aria-hidden="true"><g><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#DB4437"/><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#F4B400" transform="rotate(120)"/><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#0F9D58" transform="rotate(240)"/></g><circle r="15" fill="#fff"/><circle r="10.5" fill="#4285F4"/></svg></button></div><div class="a2-bp" data-b="safari"><section class="a2-step"><div class="a2-sh"><span class="a2-num">1</span><h3 class="a2-st">點「⋯」，再點「分享」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 210" role="img" aria-label="Safari 右下角的三個點，與展開選單中的分享"><rect class="m-scr" x="6" y="6" width="288" height="198" rx="18"/><rect class="m-gl" x="26" y="22" width="120" height="10" rx="5"/><rect class="m-gl" x="26" y="40" width="200" height="8" rx="4"/><rect class="m-white" x="122" y="62" width="160" height="96" rx="14"/><rect class="m-hl" x="130" y="70" width="144" height="30" rx="9"/><g transform="translate(140 76) scale(0.75)"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text class="m-txt" x="170" y="90">分享</text><rect class="m-gl" x="138" y="114" width="100" height="9" rx="4.5"/><rect class="m-gl" x="138" y="136" width="76" height="9" rx="4.5"/><rect class="a2-ring" x="130" y="70" width="144" height="30" rx="9"/><circle class="m-badge" cx="130" cy="70" r="9"/><text class="m-badge-t" x="130" y="74">2</text><rect class="m-white" x="20" y="164" width="260" height="34" rx="17"/><path d="M47 174l-8 7 8 7" fill="none" stroke="#8E7F78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="m-gl" x="66" y="172" width="130" height="18" rx="9"/><circle cx="238" cy="181" r="2.6" fill="#55433F"/><circle cx="247" cy="181" r="2.6" fill="#55433F"/><circle cx="256" cy="181" r="2.6" fill="#55433F"/><circle class="a2-ring" cx="247" cy="181" r="15"/><circle class="m-badge" cx="268" cy="166" r="9"/><text class="m-badge-t" x="268" y="170">1</text></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">2</span><h3 class="a2-st">點「檢視較多」，再點「加入主畫面」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 274" role="img" aria-label="分享選單中的檢視較多，以及加入主畫面"><rect class="m-white" x="10" y="6" width="280" height="136" rx="16"/><rect class="m-gl" x="23" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="29" y="57" width="22" height="5" rx="2.5"/><rect class="m-gl" x="77" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="83" y="57" width="22" height="5" rx="2.5"/><rect class="m-gl" x="131" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="137" y="57" width="22" height="5" rx="2.5"/><rect class="m-gl" x="185" y="18" width="34" height="34" rx="9"/><rect class="m-gl" x="191" y="57" width="22" height="5" rx="2.5"/><rect x="26" y="72" width="248" height="1.5" fill="#E0D7CA"/><circle class="m-gl" cx="40" cy="100" r="17"/><rect class="m-gl" x="29" y="123" width="22" height="5" rx="2.5"/><circle class="m-gl" cx="94" cy="100" r="17"/><rect class="m-gl" x="83" y="123" width="22" height="5" rx="2.5"/><circle class="m-gl" cx="148" cy="100" r="17"/><rect class="m-gl" x="137" y="123" width="22" height="5" rx="2.5"/><g transform="translate(32 92) scale(0.66)"><rect x="8" y="4" width="11" height="14" rx="2" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8v11a2 2 0 0 0 2 2h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(86 92) scale(0.66)"><path d="M6 3h12v18l-6-5-6 5z" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(138 92) scale(0.66)"><circle cx="7" cy="14" r="4" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="14" r="4" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 14h2" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="m-hl" cx="202" cy="100" r="17"/><path d="M195 97l7 7 7-7" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="m-gl" x="186" y="123" width="32" height="5" rx="2.5"/><circle class="a2-ring" cx="202" cy="100" r="20"/><circle class="m-badge" cx="218" cy="82" r="9"/><text class="m-badge-t" x="218" y="86">1</text><text x="232" y="105" fill="#A8483F" style="font:700 13px sans-serif;font-family:var(--sans)">檢視較多</text><path d="M150 150v10M145 156l5 5 5-5" fill="none" stroke="#8E7F78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect class="m-white" x="10" y="168" width="280" height="100" rx="16"/><rect class="m-gl" x="28" y="182" width="130" height="9" rx="4.5"/><rect class="m-hl" x="22" y="204" width="256" height="30" rx="9"/><g transform="translate(34 210) scale(0.75)"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#55433F" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round"/></g><text class="m-txt" x="64" y="224">加入主畫面</text><rect class="a2-ring" x="22" y="204" width="256" height="30" rx="9"/><circle class="m-badge" cx="22" cy="204" r="9"/><text class="m-badge-t" x="22" y="208">2</text><rect class="m-gl" x="28" y="248" width="104" height="9" rx="4.5"/></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">3</span><h3 class="a2-st">點右上角「加入」</h3></div><p class="a2-sd">就完成了！</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 190" role="img" aria-label="加入主畫面的確認畫面，右上角的加入按鈕"><rect class="m-white" x="10" y="6" width="280" height="178" rx="18"/><text class="m-txt-s" x="28" y="36">取消</text><text class="m-txt" x="150" y="36" text-anchor="middle">加入主畫面</text><rect class="m-hl" x="226" y="18" width="52" height="26" rx="13"/><text class="m-txt" x="252" y="36" text-anchor="middle">加入</text><rect class="a2-ring" x="226" y="18" width="52" height="26" rx="13"/><rect x="28" y="62" width="52" height="52" rx="12" fill="#7A9A86"/><path d="M54 74a9 9 0 0 1 9 9c0 8-9 17-9 17s-9-9-9-17a9 9 0 0 1 9-9z" fill="#fff"/><circle cx="54" cy="83" r="3.4" fill="#7A9A86"/><rect class="m-gl" x="92" y="68" width="180" height="40" rx="10"/><text class="m-txt-s" x="104" y="93">名稱（可自行修改）</text><rect class="m-gl" x="28" y="130" width="200" height="8" rx="4"/><rect class="m-gl" x="28" y="148" width="150" height="8" rx="4"/></svg></div></section><section class="a2-step a2-done"><div class="a2-sh"><span class="a2-num a2-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><h3 class="a2-st">完成！</h3></div><p class="a2-sd">手機桌面會出現行程圖示，<em>之後點一下就能打開</em>，不用再找網址。</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 160" role="img" aria-label="手機桌面上出現了行程圖示"><rect class="m-scr" x="6" y="4" width="288" height="152" rx="18"/><rect class="m-gl" x="26" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="68" width="28" height="6" rx="3"/><rect class="a2-glow" x="88" y="10" width="56" height="56" rx="16"/><rect x="94" y="16" width="44" height="44" rx="11" fill="#7A9A86"/><path d="M116 25a8 8 0 0 1 8 8c0 7-8 15-8 15s-8-8-8-15a8 8 0 0 1 8-8z" fill="#fff"/><circle cx="116" cy="33" r="3" fill="#7A9A86"/><text class="m-txt" x="116" y="78" text-anchor="middle">行程</text><rect class="m-gl" x="162" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="26" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="94" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="102" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="162" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="138" width="28" height="6" rx="3"/><path d="M268 22l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#C9A56E"/></svg></div></section></div><div class="a2-bp" data-b="chrome" hidden><section class="a2-step"><div class="a2-sh"><span class="a2-num">1</span><h3 class="a2-st">點右上角的「分享」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 130" role="img" aria-label="Chrome 右上角的分享按鈕"><rect class="m-scr" x="6" y="6" width="288" height="118" rx="18"/><rect class="m-white" x="18" y="16" width="264" height="34" rx="17"/><rect class="m-gl" x="34" y="27" width="130" height="12" rx="6"/><g transform="translate(240 22) scale(0.9)"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><circle class="a2-ring" cx="251" cy="33" r="17"/><circle class="m-badge" cx="268" cy="19" r="9"/><text class="m-badge-t" x="268" y="23">1</text><rect class="m-gl" x="26" y="70" width="170" height="9" rx="4.5"/><rect class="m-gl" x="26" y="90" width="120" height="9" rx="4.5"/></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">2</span><h3 class="a2-st">點右下角的「檢視更多」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 190" role="img" aria-label="分享選單右下角的檢視更多"><rect class="m-white" x="10" y="6" width="280" height="178" rx="18"/><circle class="m-gl" cx="52" cy="46" r="16"/><circle class="m-gl" cx="112" cy="46" r="16"/><circle class="m-gl" cx="172" cy="46" r="16"/><circle class="m-gl" cx="232" cy="46" r="16"/><rect class="m-gl" x="28" y="82" width="150" height="9" rx="4.5"/><rect class="m-gl" x="28" y="104" width="110" height="9" rx="4.5"/><rect class="m-hl" x="166" y="140" width="112" height="30" rx="9"/><text class="m-txt" x="190" y="160">檢視更多</text><path d="M257 151l5 5 5-5" fill="none" stroke="#55433F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect class="a2-ring" x="166" y="140" width="112" height="30" rx="9"/><circle class="m-badge" cx="166" cy="140" r="9"/><text class="m-badge-t" x="166" y="144">2</text></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">3</span><h3 class="a2-st">往下滑，點「加入主畫面」</h3></div><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 210" role="img" aria-label="往下滑，找到加入主畫面"><rect class="m-white" x="10" y="6" width="280" height="198" rx="18"/><rect class="m-gl" x="28" y="24" width="140" height="9" rx="4.5"/><rect class="m-gl" x="28" y="48" width="180" height="9" rx="4.5"/><rect class="m-gl" x="28" y="72" width="120" height="9" rx="4.5"/><rect class="m-hl" x="22" y="104" width="230" height="32" rx="9"/><g transform="translate(34 110) scale(0.8)"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#55433F" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round"/></g><text class="m-txt" x="64" y="125">加入主畫面</text><rect class="a2-ring" x="22" y="104" width="230" height="32" rx="9"/><circle class="m-badge" cx="22" cy="104" r="9"/><text class="m-badge-t" x="22" y="108">3</text><rect class="m-gl" x="28" y="158" width="150" height="9" rx="4.5"/><rect class="m-gl" x="28" y="180" width="100" height="9" rx="4.5"/><path d="M270 40v80M263 112l7 8 7-8" fill="none" stroke="#8E7F78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text class="m-txt-s" x="270" y="150" text-anchor="middle">往下滑</text></svg></div></section><section class="a2-step a2-done"><div class="a2-sh"><span class="a2-num a2-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><h3 class="a2-st">完成！</h3></div><p class="a2-sd">手機桌面會出現行程圖示，<em>之後點一下就能打開</em>，不用再找網址。</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 160" role="img" aria-label="手機桌面上出現了行程圖示"><rect class="m-scr" x="6" y="4" width="288" height="152" rx="18"/><rect class="m-gl" x="26" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="68" width="28" height="6" rx="3"/><rect class="a2-glow" x="88" y="10" width="56" height="56" rx="16"/><rect x="94" y="16" width="44" height="44" rx="11" fill="#7A9A86"/><path d="M116 25a8 8 0 0 1 8 8c0 7-8 15-8 15s-8-8-8-15a8 8 0 0 1 8-8z" fill="#fff"/><circle cx="116" cy="33" r="3" fill="#7A9A86"/><text class="m-txt" x="116" y="78" text-anchor="middle">行程</text><rect class="m-gl" x="162" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="26" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="94" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="102" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="162" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="138" width="28" height="6" rx="3"/><path d="M268 22l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#C9A56E"/></svg></div></section></div></div>
+
   <div class="a2-pane" data-v="android" hidden><p class="a2-note">註：用 <svg class="a2-bl" viewBox="-36 -36 72 72" aria-hidden="true"><g><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#DB4437"/><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#F4B400" transform="rotate(120)"/><path d="M0 0L0 -34A34 34 0 0 1 29.44 17Z" fill="#0F9D58" transform="rotate(240)"/></g><circle r="15" fill="#fff"/><circle r="10.5" fill="#4285F4"/></svg> <b>Chrome</b>（通常是預設瀏覽器），直接在這個網頁操作就可以。</p><section class="a2-step"><div class="a2-sh"><span class="a2-num">1</span><h3 class="a2-st">點「⋮」，再點「加到主畫面」</h3></div><p class="a2-sd">先點畫面<em>右上角</em>的「⋮」（三個直的小點），再選 <em>「加到主畫面」</em>，有些手機會寫成 <em>「安裝應用程式」</em>。</p><ol class="a2-cap"><li><b>1</b>先點「⋮」</li><li><b>2</b>再點「加到主畫面」</li></ol><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 200" role="img" aria-label="Chrome 右上角的三個點，與展開選單中的加到主畫面"><rect class="m-scr" x="6" y="6" width="288" height="188" rx="18"/><rect class="m-white" x="14" y="14" width="272" height="34" rx="17"/><rect class="m-gl" x="34" y="23" width="170" height="16" rx="8"/><circle cx="262" cy="24" r="2.6" fill="#55433F"/><circle cx="262" cy="31" r="2.6" fill="#55433F"/><circle cx="262" cy="38" r="2.6" fill="#55433F"/><circle class="a2-ring" cx="262" cy="31" r="15"/><circle class="m-badge" cx="244" cy="20" r="9"/><text class="m-badge-t" x="244" y="24">1</text><rect class="m-white" x="104" y="58" width="182" height="130" rx="14"/><rect class="m-gl" x="122" y="72" width="110" height="9" rx="4.5"/><rect class="m-hl" x="112" y="92" width="166" height="30" rx="9"/><g transform="translate(122 98) scale(0.75)"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="#55433F" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="#55433F" stroke-width="2" stroke-linecap="round"/></g><text class="m-txt" x="152" y="112">加到主畫面</text><rect class="a2-ring" x="112" y="92" width="166" height="30" rx="9"/><circle class="m-badge" cx="112" cy="92" r="9"/><text class="m-badge-t" x="112" y="96">2</text><rect class="m-gl" x="122" y="136" width="90" height="9" rx="4.5"/><rect class="m-gl" x="122" y="156" width="124" height="9" rx="4.5"/></svg></div></section><section class="a2-step"><div class="a2-sh"><span class="a2-num">2</span><h3 class="a2-st">點「新增」</h3></div><p class="a2-sd">最後點 <em>「新增」</em>，就加入了。</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 170" role="img" aria-label="加到主畫面的確認視窗，右下角的新增按鈕"><rect class="m-scr" x="6" y="6" width="288" height="158" rx="18"/><rect class="m-white" x="30" y="16" width="240" height="138" rx="20"/><text class="m-txt" x="52" y="46">加到主畫面</text><rect class="m-gl" x="50" y="60" width="200" height="28" rx="8"/><text class="m-txt-s" x="62" y="78">名稱（可自行修改）</text><text class="m-txt-s" x="150" y="130">取消</text><rect class="m-hl" x="196" y="108" width="56" height="28" rx="14"/><text class="m-txt" x="224" y="127" text-anchor="middle">新增</text><rect class="a2-ring" x="196" y="108" width="56" height="28" rx="14"/></svg></div></section><section class="a2-step a2-done"><div class="a2-sh"><span class="a2-num a2-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span><h3 class="a2-st">完成！</h3></div><p class="a2-sd">手機桌面會出現行程圖示，<em>之後點一下就能打開</em>，不用再找網址。</p><div class="a2-shot"><svg class="a2-svg" viewBox="0 0 300 160" role="img" aria-label="手機桌面上出現了行程圖示"><rect class="m-scr" x="6" y="4" width="288" height="152" rx="18"/><rect class="m-gl" x="26" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="68" width="28" height="6" rx="3"/><rect class="a2-glow" x="88" y="10" width="56" height="56" rx="16"/><rect x="94" y="16" width="44" height="44" rx="11" fill="#7A9A86"/><path d="M116 25a8 8 0 0 1 8 8c0 7-8 15-8 15s-8-8-8-15a8 8 0 0 1 8-8z" fill="#fff"/><circle cx="116" cy="33" r="3" fill="#7A9A86"/><text class="m-txt" x="116" y="78" text-anchor="middle">行程</text><rect class="m-gl" x="162" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="16" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="68" width="28" height="6" rx="3"/><rect class="m-gl" x="26" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="34" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="94" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="102" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="162" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="170" y="138" width="28" height="6" rx="3"/><rect class="m-gl" x="230" y="86" width="44" height="44" rx="11"/><rect class="m-gl" x="238" y="138" width="28" height="6" rx="3"/><path d="M268 22l2.6 6 6 2.6-6 2.6-2.6 6-2.6-6-6-2.6 6-2.6z" fill="#C9A56E"/></svg></div></section></div></div></div>
 
 <script>
@@ -1812,7 +1882,6 @@ liu:{
   ]},
   {date:"2027-03-16",wd:"二",title:"久留米・福岡市區會合",hotel:"vessel 貝塚",hotelTime:"16:00",hotelNote:"南藏院、Torius 後先到飯店 check in 休息（check-in 時間請再確認）",hotelDrive:"約25分鐘（粗估）",startTime:"09:30",startDrive:"約15分鐘",startNote:"9:15 退房，9:30 出發",
     notes:[
-      "久留米鳥類中心的位置與營業資訊未查到確切資料，車程為粗估，請確認後告訴我校正。",
       "南藏院涅槃像體內參拜到 16:00，Torius 最終入園 16:30。宮之陣神社將軍梅與桜並木在備案景點；若安排桜並木，南藏院會往後延，請留意 16:00 截止。",
       "南藏院、Torius 後先回 vessel 貝塚 check in，約 20:05 再出發會合。潘家 17:30 抵達福岡機場，加上取車與車程約 19:55 到 Cross Life 博多天神 check in，所以會合晚餐訂 20:30（粗估，請依實際班機與取車狀況調整）。"
     ], stops:[
@@ -2926,8 +2995,10 @@ function init(){
     m.querySelectorAll('.a2-seg button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
     m.querySelectorAll('.a2-pane').forEach(p=>p.hidden=p.dataset.v!==v);
   };
-  const setB=k=>{m.querySelectorAll('.a2-br button').forEach(b=>{const on=b.dataset.b===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});m.querySelectorAll('.a2-bp').forEach(p=>p.hidden=p.dataset.b!==k)};
-  m.querySelector('.a2-br').addEventListener('click',e=>{const b=e.target.closest('button[data-b]'); if(b) setB(b.dataset.b)});
+  const setB=k=>{m.querySelectorAll('.a2-br button').forEach(b=>{const on=b.dataset.b===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});m.querySelectorAll('.a2-bp').forEach(p=>p.hidden=p.dataset.b!==k)};
+
+  m.querySelector('.a2-br').addEventListener('click',e=>{const b=e.target.closest('button[data-b]'); if(b) setB(b.dataset.b)});
+
   m.querySelector('.a2-seg').addEventListener('click',e=>{const b=e.target.closest('button[data-v]'); if(b) set(b.dataset.v)});
   document.getElementById('a2hsBtn').onclick=()=>{set(/Android/i.test(navigator.userAgent)?'android':'ios'); setB(/CriOS/i.test(navigator.userAgent)?'chrome':'safari'); openModal('a2hsModal')};
 })();
