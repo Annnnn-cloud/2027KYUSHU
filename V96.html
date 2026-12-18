@@ -3572,6 +3572,13 @@ button.nv-nm:active{opacity:.6}
   .nv-done:not(.alt){animation:nvDoneGlow 1.8s ease-in-out infinite,nvDoneTone 1.8s ease-in-out infinite}
 }
 </style>
+<style id="v96-pref">
+.rm-pref{font:600 12px/1 var(--sans,system-ui,sans-serif);letter-spacing:2px;fill:#6F8470;opacity:.28;pointer-events:none;user-select:none;-webkit-user-select:none}
+</style>
+<style id="v96-hol">
+.hol-note{margin:0 0 10px;padding:7px 12px;border-radius:10px;background:rgba(88,107,92,.09);color:#586B5C;font:500 12.5px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.04em}
+.hol-note[hidden]{display:none}
+</style>
 </head>
 
 <body>
@@ -3770,7 +3777,7 @@ button.nv-nm:active{opacity:.6}
 
 <div id="insuranceReminder"></div>
 
-<section class="sec"><div class="sec-h"><span class="eyebrow">ITINERARY</span></div><div class="timeline" id="timeline"></div></section>
+<section class="sec"><div class="hol-note" id="holNote" hidden>🔔 3/20–3/22 日本「春分之日」三連休</div><div class="sec-h"><span class="eyebrow">ITINERARY</span></div><div class="timeline" id="timeline"></div></section>
 
 <section class="sec" id="backupSec" hidden><div class="sec-h"><span class="eyebrow">BACKUP</span><span class="p">備案景點</span></div><div id="backupBox"></div></section>
 
@@ -3948,7 +3955,7 @@ const HOTELS = {
         bullets:['上下行李動線：先開到飯店後方的臨停上下客空間卸行李、辦理入住，再前往停車場。','收費與折抵：住宿持票至櫃檯消磁或購買合作停車券享優惠（部分住客回饋為每晚 500 或 600 日圓，且多反映中途進出限制較嚴格，建議入住時先向櫃檯確認）。','導航可搜「鶴見停車場」或「つるみカーパーク」。']}]
     }},
 
-  'KOKO HOTEL Premier Kumamoto':{short:'KOKO HOTEL熊本',address:'',phone:'096-355-6700',checkin:'15:00～24:00',checkout:'11:00',nav:'KOKO HOTEL Premier Kumamoto',ll:[32.8,130.7036],
+  'KOKO HOTEL Premier Kumamoto':{short:'KOKO HOTEL熊本',address:'熊本縣熊本市中央區櫻町 3-20（〒860-0805）',phone:'096-355-6700',checkin:'15:00～24:00',checkout:'11:00',nav:'KOKO HOTEL Premier Kumamoto',ll:[32.8,130.7036],
     parking:{
       intro:'有兩處特約停車場：',
       warn:'注意：停車場須付費但有優惠價格，且無法事前預約。',
@@ -4003,6 +4010,10 @@ const HOTELS = {
 // 景點縮圖：'景點名稱':'圖片網址'。名稱要與行程卡片上的名稱完全一致。
 
 const STOP_IMAGES = {
+
+  'CHEz Le Pain': 'https://tblg.k-img.com/restaurant/images/Rvw/360981/640x640_rect_b7db59de362e60d946cb1a580660c608.jpg',
+
+  '熊本熊廣場': 'https://static.gltjp.com/glt/data/directory/13000/12795/20220215_143621_63b545c7_w1920.webp',
 
   '水田天滿宮 戀木神社': 'https://www.crossroadfukuoka.jp/storage/tourism_attractions/10299/responsive_images/rpvTS2mzKVQe77lwAaVJcViKrGR36BPSWimCRXxh__1673_1115.jpg',
 
@@ -4208,7 +4219,7 @@ const DAY_0320 = (ret) => { const keep = !!(ret && ret.keepCar);  /* keepCar:tru
 
     "划船：理想預約 10:30 場次。網路預約於乘船日前 2 週開放（約 3/6 起），3/18 上午 9:00 截止，請務必提早訂好。假日停車位少，9:15 前進場，第1御鹽井客滿就改停第2〜第4停車場。",
 
-    "3/20 為週六，且依我推算 3/21 為春分之日、3/22 補假（出發前請再對一下日曆），屬於連假，高千穗峽與小火車都會比平常更擠；時間表保留的緩衝不多。",
+    "3/20 為週六，且依我推算 3/21 為春分之日、3/22 補假，屬於連假，高千穗峽與小火車都會比平常更擠；時間表保留的緩衝不多。",
 
     keep
 
@@ -4296,7 +4307,7 @@ const DAY_0318 = (startDrive) => {
 
     {name:"太宰府天滿宮",type:"main",time:"08:30",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家在太宰府集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 開門）；10:10 前離開",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府商店街美食地圖",src:"https://r2.uploads.tw/2026/12/2MG25jSjFX.webp"}]},
 
-    {name:"九重夢大吊橋",type:"flex",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布；12:40 離開，接著去桂茶屋午餐",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312]},
+    {name:"九重夢大吊橋",type:"flex",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布；12:40 離開，接著去桂茶屋午餐\n《天候不佳取消》",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312],links:[["🔍本日渡橋状況","https://www.yumeooturihashi.com"]],maps:[{label:"景點地圖",src:"https://www.yumeooturihashi.com/cms/wp-content/uploads/2026/12/zyonai-map.jpg"}]},
 
     {name:"桂茶屋",type:"flex",tag:"午餐",time:"12:45",duration:"60分鐘",drive:"約30分鐘",note:"九酔渓的蕎麥麵・地雞烏龍麵老店，午餐時段約 11:00–14:30、不定休；13:45 前離開。與大吊橋連動：不去大吊橋就不用特地繞過來",nav:"桂茶屋 953 Tano, Kokonoe, Kusu District, Oita 879-4911"},
 
@@ -4900,7 +4911,8 @@ function goNav(s){const q=navQuery(s);if(q)openMapsUrl(mapsUrl(q))}
 
 // ---------- 渲染 ----------
 
-function renderAll(){paintFamilyButtons();renderTabs();renderBackToday();renderDay();renderNav();renderRoute()}
+function renderAll(){paintFamilyButtons();renderTabs();renderBackToday();renderDay();renderNav();renderRoute();renderHolNote()}
+function renderHolNote(){const el=document.getElementById('holNote');if(!el)return;const d=curDay();el.hidden=!(d&&(d.date==='2027-03-20'||d.date==='2027-03-21'))}
 
 function renderTabs(){
 
@@ -4938,7 +4950,8 @@ function staySplit(d){d=String(d||'').trim();if(!d)return null;let m=/^(\d+)\s*�
 
 const stayChip=s=>{const x=staySplit(s.duration);return x&&x.n!==null?`<div class="stay" title="預計停留 ${x.n} 分鐘"><span class="stay-k">停留</span><span class="stay-v">${x.n}<small>分</small></span></div>`:''};
 
-const stayNote=s=>{const x=staySplit(s.duration);return x&&x.note?`<span class="stay-badge">※ ${esc(plain(x.note))}</span>`:''};
+const mealNote=s=>{const x=staySplit(s.duration);return x&&x.note&&/午餐/.test(x.note)?x.note:''};
+const stayNote=s=>{const x=staySplit(s.duration);return x&&x.note&&!mealNote(s)?`<span class="stay-badge">※ ${esc(plain(x.note))}</span>`:''};
 
 const spaceNum=t=>String(t||'').replace(/([^\d\s])(\d)/g,'$1 $2').replace(/(\d)([^\d\s:.%])/g,'$1 $2');
 
@@ -5176,13 +5189,13 @@ function stopCardInner(s){
 
   const hasDetail=s.detail&&s.detail.length, op=openGuides.has(s.key), alt=s.alt&&s.alt.q;
 
-  const th=thumbHtml(s), hasTags=!!(s.type||s.tag);
+  const th=thumbHtml(s), hasTags=!!(s.type||s.tag||mealNote(s));
 
   const goBtn=navQuery(s)?`<div class="go" data-act="nav" role="button" tabindex="0" title="Google Maps 導航">GO${ic('go')}</div>`:'';
 
   return `<div class="card-head${hasTags?' has-tags':''}">${th?`<div class="card-side">${goBtn}${th}</div>`:''}<div class="card-text">
 
-        ${hasTags?`<div class="tagrow">${pillHtml(s)}${s.tag?`<span class="tag">${esc(plain(s.tag))}</span>`:''}</div>`:''}
+        ${hasTags?`<div class="tagrow">${pillHtml(s)}${mealNote(s)?`<span class="tag">${esc(plain(mealNote(s)))}</span>`:''}${s.tag?`<span class="tag">${esc(plain(s.tag))}</span>`:''}</div>`:''}
 
         <div class="name-row"><div class="name">${esc(plain(s.name))}</div>${th?'':goBtn}</div>
 
@@ -5594,6 +5607,67 @@ function rmSegPath(P,i){
 
 }
 
+/* 今日路線地圖：依站點座標標示所在縣名（很淡的背景文字，放在路線與站點下方） */
+function rmPref(ll){
+  const la=ll[0],lo=ll[1];
+  if(la>=33.0) return lo<131.05?'福岡縣':'大分縣';
+  if(lo<131.2) return '熊本縣';
+  return la>=32.85?'大分縣':'宮崎縣';
+}
+/* 只經過一個縣的日子：改標市區／町名（依座標粗略判斷） */
+function rmCity(ll,pref){
+  const la=ll[0],lo=ll[1];
+  if(pref==='熊本縣'){
+    if(lo<130.80) return '熊本市';
+    if(lo<130.95&&la>32.7) return '益城町';
+    if(la>=32.86&&lo>=130.95) return '阿蘇市';
+    if(lo>=131.1&&la<32.86&&la>=32.78) return '高森町';
+    return '山都町';
+  }
+  if(pref==='福岡縣'){
+    if(la<33.25) return lo<130.53?'筑後市':'八女市';
+    if(la<33.45) return '久留米市';
+    if(la>=33.7) return lo>130.7?'北九州市':'福津市';
+    if(lo<130.47) return '福岡市';
+    if(la<33.55) return '太宰府市';
+    return lo<130.52?'久山町':'篠栗町';
+  }
+  if(pref==='大分縣'){
+    if(la<33.05) return '竹田市';
+    if(lo>=131.52) return '大分市';
+    if(lo>=131.4) return '別府市';
+    if(lo>=131.3) return '由布市';
+    return '九重町';
+  }
+  return '高千穗町';
+}
+function rmPrefLabels(st,pos,W,H){
+  try{
+    const g={};
+    const ps=new Set(); st.forEach(s=>{if(s&&s.ll) ps.add(rmPref(s.ll))}); const one=ps.size===1;
+    st.forEach((s,i)=>{if(s&&s.ll&&pos[i]){const pf=rmPref(s.ll),k=one?rmCity(s.ll,pf):pf;(g[k]=g[k]||[]).push(pos[i])}});
+    const keys=Object.keys(g); if(!keys.length) return '';
+    const obs=pos.map(p=>p.slice());
+    for(let i=0;i<pos.length-1;i++){
+      const a=pos[i],b=pos[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8));
+      for(let k=1;k<n;k++) obs.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);
+    }
+    const placed=[]; let out='';
+    keys.forEach(k=>{
+      const pts=g[k], cx=pts.reduce((s,p)=>s+p[0],0)/pts.length, cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+      const w=k.length*12+(k.length-1)*2, h=12; let best=null;
+      for(let y=16;y<=H-10;y+=6) for(let x=w/2+8;x<=W-w/2-8;x+=8){
+        let m=1e9;
+        for(const o of obs){const dx=Math.max(Math.abs(o[0]-x)-w/2,0),dy=Math.max(Math.abs(o[1]-y)-h/2,0);m=Math.min(m,Math.hypot(dx,dy))}
+        for(const q of placed){const dx=Math.max(Math.abs(q.x-x)-(q.w+w)/2,0),dy=Math.max(Math.abs(q.y-y)-h,0);m=Math.min(m,dx===0&&dy===0?-50:Math.hypot(dx,dy))}
+        const sc=Math.min(m,16)*8-Math.hypot(x-cx,(y-cy)*1.3);
+        if(!best||sc>best.s) best={x,y,s:sc};
+      }
+      if(best){placed.push({x:best.x,y:best.y,w});out+=`<text class="rm-pref" x="${best.x.toFixed(1)}" y="${(best.y+4).toFixed(1)}" text-anchor="middle">${k}</text>`}
+    });
+    return `<g class="rm-prefs" aria-hidden="true">${out}</g>`;
+  }catch(e){return ''}
+}
 function rmBg(seed,W,H,pos){
 
   const r=rmRng(seed), f=v=>v.toFixed(1);
@@ -5712,7 +5786,7 @@ function renderRoute(){
 
     <div class="rm-head"><div><div class="eyebrow">ROUTE</div><div class="rm-title">今日路線</div></div><div class="rm-now" id="rmNow"></div></div>
 
-    <div class="rm-map"><svg id="rmSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="今天行程的示意地圖，指標停在目前預計所在的站點">${rmBg(d.date,W,H,pos)}<g class="rm-segs">${segs}</g><g class="rm-nodes">${nodes}</g>
+    <div class="rm-map"><svg id="rmSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="今天行程的示意地圖，指標停在目前預計所在的站點">${rmBg(d.date,W,H,pos)}${rmPrefLabels(st,pos,W,H)}<g class="rm-segs">${segs}</g><g class="rm-nodes">${nodes}</g>
 
       <g id="rmNext" class="rm-nextl"><rect rx="9" height="18"/><text y="12.8"></text></g>
 
