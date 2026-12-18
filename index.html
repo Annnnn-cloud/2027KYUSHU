@@ -3579,6 +3579,41 @@ button.nv-nm:active{opacity:.6}
 .hol-note{margin:0 0 10px;padding:7px 12px;border-radius:10px;background:rgba(88,107,92,.09);color:#586B5C;font:500 12.5px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:.04em}
 .hol-note[hidden]{display:none}
 </style>
+<style id="v96-note">
+/* 景點資訊便簽：淡化陰影、移除膠帶、摺角只在收合時顯示（僅外觀，不動內容／排版／收合功能） */
+.guide{filter:drop-shadow(0 1px 2px rgba(85,67,63,.03))}
+.guide.open{filter:drop-shadow(0 1px 3px rgba(85,67,63,.035))}
+.guide.imgmap{filter:drop-shadow(0 1px 2px rgba(105,84,62,.04))}
+.guide.imgmap.open{filter:drop-shadow(0 1px 3px rgba(105,84,62,.045))}
+.guide::before,.guide.imgmap::before,.guide.open::before{display:none!important}
+.guide::after{box-shadow:-1px -1px 2px rgba(85,67,63,.02)}
+.guide.imgmap::after{box-shadow:-1px -1px 2px rgba(105,84,62,.025)}
+.guide.open::after{display:none!important}
+.guide.open .guide-sheet{clip-path:none}
+.guide-sheet{box-shadow:inset 0 0 0 1px rgba(85,67,63,.045)}
+.guide.imgmap .guide-sheet{box-shadow:inset 0 0 0 1px rgba(91,74,59,.05)}
+</style>
+<style id="v96-guide-layout">
+/* 景點照片與資訊便簽排版：
+   收合＝便簽緊接在左側文字下方（可延伸到照片左側）；展開＝移到照片＋文字下方、整行寬度 */
+.card{display:flow-root}
+.card-head::after{display:none}
+.card>.live{clear:both}
+.card>.guide.open{clear:both}
+.card>.mapnotes:has(.guide.open){clear:both}
+/* V97：停車場示意圖、筆記捷徑按鈕、美食筆記地圖 */
+.pk-pics b{display:block;margin-bottom:2px}
+.pk-pic{display:block;margin-top:6px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:rgba(85,67,63,.04);-webkit-tap-highlight-color:transparent}
+.pk-pic[hidden]{display:none}
+.pk-pic img{display:block;width:100%;height:auto}
+.attraction-details .pk-pics{margin-top:8px}
+.btn13.note-btn{display:inline-flex;align-items:center;gap:6px;background:#B98F93;border-color:#B98F93;color:#fff;box-shadow:rgba(150,112,116,.28) 0 2px 5px 0}
+.btn13.note-btn:hover{background:#AD8387}.btn13.note-btn:active{background:#A27A7E}
+.btn13.note-btn svg{width:14px;height:14px;flex:none;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round}
+.fd-map{display:block;margin:8px 0 10px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:rgba(85,67,63,.04);-webkit-tap-highlight-color:transparent}
+.fd-map[hidden]{display:none}
+.fd-map img{display:block;width:100%;height:auto}
+</style>
 </head>
 
 <body>
@@ -4169,7 +4204,7 @@ const SPOT_INFO = {
 
   "白野江植物公園":{detail:[["營業時間","約 9:00–17:00（依季節與活動可能調整）"],["費用","待確認"],["特色","北九州市營花卉公園，有櫻花、牡丹、繡球等"],["注意","3 月下旬為賞櫻期，花況每年不同"]],parking:"園內有停車場（資料未載明費用與台數，請確認）。"},
 
-  "荘八幡神社":{detail:[["地址","〒800-0235 福岡縣北九州市小倉南區中貫本町3-1"],["特色","相傳創建於平安時代元慶7年（884年），以境內一分為二的巨岩「鈴石」及神祕靜謐的氛圍聞名。"],["營業時間","境內自由；授與所服務時間多為9:00～17:00"]],parking:"停車場沒有明確地標，位置在入口車道旁，請直接導航神社位置。"},
+  "荘八幡神社":{detail:[["地址","〒800-0235 福岡縣北九州市小倉南區中貫本町3-1"],["特色","相傳創建於平安時代元慶7年（884年），以境內一分為二的巨岩「鈴石」及神祕靜謐的氛圍聞名。"],["營業時間","境內自由；授與所服務時間多為9:00～17:00"]],parking:"停車場位置查不太到，可能有兩處（見下方示意圖）：①進神社前右手邊的一處空地（圖中 1）；②境內，衛星圖看得到停放車輛，但不確定是否開放（圖中 2）。建議先導航神社，到現場再確認。",parkImgs:["https://r2.uploads.tw/2026/12/e3ZPA7JkPo.webp"]},
 
   "太宰府天滿宮":{detail:[["參拜時間","6:30–18:30（春分日前；春分日之後 6:00 開門）"],["費用","境內免費（寶物殿、菅公歷史館另收費）"],["建議停留","90–120 分鐘（含參道吃梅ヶ枝餅）"],["參道美食","太宰府參道（表參道）沿路有多家梅枝餅（梅ヶ枝餅）店，現烤的外皮微脆、內包紅豆餡，是必吃名物"],["特色","梅花名所（花期約 1 月下旬–3 月上旬）；參道名物梅ヶ枝餅"],["注意","本殿「令和大改修」預計 2026 年春完工，請確認當時參拜動線"]],parking:"天滿宮沒有一般參拜者專用停車場，請停周邊收費停車場（太宰府駐車センター等，約 500 日圓/日；其他約 40 分 200 日圓起）。"},
 
@@ -4191,7 +4226,7 @@ const SPOT_INFO = {
 
   "高千穗小火車":{detail:[["營業時間","9:25–15:25（最終入場）"],["費用","駅構內入場 100 日圓；超級卡丁車（高千穗鐵橋來回）約 2,000 日圓（以車或人計價請查官網）"],["建議停留","約 60 分鐘（乘車約 30 分鐘）"],["注意","鐵橋無法通行時會退款 500 日圓；人氣班次建議預約"]]},
 
-  "扇森稲荷神社":{detail:[["說明","九州三大稲荷之一，位於大分縣竹田市，國道57號旁有高約17m的大鳥居；朱紅鳥居連著長石階通往社殿"],["地址","大分縣竹田市拝田原桜瀬811"],["參拜費","免費"],["石階","從大型停車場爬約 100 級石階，石階步道上有兩條長型的紅色千鳥居；帶小孩、長輩較吃力，可改停本殿附近的小型停車場"],["建議停留","約30分鐘"]],parking:"優先導航小型停車場：沿裏參道右側車道上行，可直達拜殿附近，適合平日及一般週末使用。（沒有地標！直接導航本殿，請注意行駛⚠️）\n大型停車場：穿過國道57號旁的大鳥居後即可抵達，可容納約 200 台車；需爬約 100 級石階。\n注意：新年祭期間小型停車場不開放。"},
+  "扇森稲荷神社":{detail:[["說明","九州三大稲荷之一，位於大分縣竹田市，國道57號旁有高約17m的大鳥居；朱紅鳥居連著長石階通往社殿"],["地址","大分縣竹田市拝田原桜瀬811"],["參拜費","免費"],["石階","從大型停車場爬約 100 級石階，石階步道上有兩條長型的紅色千鳥居；帶小孩、長輩較吃力，可改停本殿附近的小型停車場"],["建議停留","約30分鐘"]],parking:"優先導航小型停車場：沿裏參道右側車道上行，可直達拜殿附近，適合平日及一般週末使用。（沒有地標！直接導航本殿，請注意行駛⚠️）\n大型停車場：穿過國道57號旁的大鳥居後即可抵達，可容納約 200 台車；需爬約 100 級石階。\n注意：新年祭期間小型停車場不開放。",parkImgs:["https://xn--gpuz1m79owd17b268a.net/wp-content/uploads/2025/12/2025png.png"]},
 
   "Cipollino チポリーノ":{detail:[["店家簡介","Bread&Cake Cipollino，1988 年創業的山都町麵包店，使用縣產麵粉與山都町在地食材，每天約 50 種麵包，另有蛋糕與披薩"],["推薦","硬式麵包（法棍）、烤餅乾與丹麥麵包、使用山都町番茄醬的現烤披薩；季節限定商品也很受歡迎"],["地址","熊本県上益城郡山都町入佐81-1（國道218號沿線，靠近山都町畑路口）"],["電話","0967-72-0150"],["營業時間","約 9:00–18:00（各網站記載略有出入，部分寫 7:00–19:00；賣完會提早關店）"],["休息日","各網站記載為週一或週二；3/20 為週六，仍建議出發前確認"],["建議停留","30–40 分鐘（買麵包外帶，或坐下來吃披薩配咖啡）"],["資料來源","整理自 Tabelog、熊本在地媒體與店家 Facebook，時間與休息日可能調整，出發前請再確認"]],parking:"店家附設停車場，有車位。"},
 
@@ -4413,7 +4448,7 @@ liu:{
 
     {name:"加藤神社",type:"main",time:"14:20",duration:"20分鐘",drive:"步行約5分鐘",note:"位於熊本城園區內，供奉築城者加藤清正",nav:"加藤神社 熊本城"},
 
-    {name:"櫻之馬場 城彩苑",type:"main",time:"14:45",duration:"60分鐘",drive:"約10分鐘",note:"熊本城腳下的觀光商店街，可逛伴手禮與小吃",nav:"櫻之馬場 城彩苑"},
+    {name:"櫻之馬場 城彩苑",type:"main",time:"14:45",duration:"60分鐘",drive:"約10分鐘",note:"熊本城腳下的觀光商店街，可逛伴手禮與小吃",nav:"櫻之馬場 城彩苑",walkHead:{t:"城彩苑必吃美食",id:"fd-kumamoto-0"}},
 
     {name:"CHEz Le Pain",tag:"人氣麵包",time:"15:55",duration:"15分鐘",drive:"步行約5分鐘（粗估）",note:"先把車停在 NPC24H 熊本縣營停車場，步行買麵包；買完再步行到熊本熊廣場。熊本人氣麵包店（位置與營業時間待確認）",nav:"CHEz Le Pain 熊本",park:{q:"NPC24H 熊本県営駐車場 熊本市中央区安政町3-9",label:"NPC24H 熊本縣營停車場（步行約 3 分鐘）",alts:[]},alt:{label:"改導航至麵包店",q:"CHEz Le Pain 熊本"},detail:[["停車場","NPC24H 熊本縣營停車場（步行約 3 分鐘）"],["位置","熊本市中央區安政町 3-9（就在廣場對面一帶）"],["營業與規模","24 小時、約 288 台自走式立體車位"],["費率參考","日間（7:00–19:00）約 ¥200/60 分鐘、之後 ¥100/30 分鐘"]]},
 
@@ -4785,7 +4820,7 @@ function prep(){
 
         if(s.tag==='住宿'&&HOTELS[s.name]&&HOTELS[s.name].parking){ if(!s.refs){const hr=hotelParkRefs(s.name); if(hr){s.refs=hr;s.refsHead='停車導航'}} s.hotelPark=s.name }
 
-        const si=SPOT_INFO[s.name]; if(si){ if(!s.detail&&si.detail) s.detail=si.detail; if(!s.parking&&si.parking) s.parking=si.parking; }
+        const si=SPOT_INFO[s.name]; if(si){ if(!s.detail&&si.detail) s.detail=si.detail; if(!s.parking&&si.parking) s.parking=si.parking; if(!s.parkImgs&&si.parkImgs) s.parkImgs=si.parkImgs; }
 
         const pn=PARK_NAV[s.name];
 
@@ -5009,6 +5044,14 @@ function parkHtml(s){
 
 }
 
+function parkImgHtml(s){
+
+  const a=[].concat(s.parkImgs||[]).filter(Boolean);
+
+  return a.length?`<div class="row pk-pics"><b>停車場參考示意圖</b>${a.map(u=>`<a class="pk-pic" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="點開看大圖"><img src="${esc(u)}" alt="停車場參考示意圖" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.hidden=true"></a>`).join('')}</div>`:'';
+
+}
+
 function refsHtml(s){
 
   if(!s.refs||!s.refs.length||s.hotelPark) return '';
@@ -5205,13 +5248,13 @@ function stopCardInner(s){
 
         ${alt?`<div><button type="button" class="altgo" data-act="alt">${esc(s.alt.label||'導航至備案')}${ic('go')}</button></div>`:''}
 
-        ${s.walkHead?`<div class="altrow walkhead"><span>${esc(s.walkHead.t)}</span><button type="button" class="btn13" data-act="food" data-id="${esc(s.walkHead.id)}">筆記捷徑</button></div>${s.walkFoot?`<div class="walkfoot">${esc(s.walkFoot)}</div>`:''}`:''}${(s.links||[]).map(l=>`<div><a class="altgo" href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}${ic('go')}</a></div>`).join('')}${(s.walks||[]).map((w,i)=>`<div><button type="button" class="altgo" data-act="walk" data-i="${i}">地圖：${esc(w[0])}${ic('go')}</button></div>`).join('')}
+        ${s.walkHead?`<div class="altrow walkhead"><span>${esc(s.walkHead.t)}</span><button type="button" class="btn13 note-btn" data-act="food" data-id="${esc(s.walkHead.id)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.2 5.2"/></svg>筆記捷徑</button></div>${s.walkFoot?`<div class="walkfoot">${esc(s.walkFoot)}</div>`:''}`:''}${(s.links||[]).map(l=>`<div><a class="altgo" href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}${ic('go')}</a></div>`).join('')}${(s.walks||[]).map((w,i)=>`<div><button type="button" class="altgo" data-act="walk" data-i="${i}">地圖：${esc(w[0])}${ic('go')}</button></div>`).join('')}
 
         ${stayNote(s)}</div></div>
 
         ${liveHtml(s)}
 
-        ${hasDetail?`<div class="guide${op?' open':''}"><div class="guide-sheet"><button type="button" class="guidebtn${op?' open':''}" data-act="guide" aria-expanded="${op}"><span class="gl">${esc(s.guideLabel||'Information')}</span><span class="gh">${op?'收合':'展開'}</span><span class="gp" aria-hidden="true"></span></button><div class="guide-body"><div class="guide-in"><div class="guide-card">${s.detail.map(r=>`<div class="row"><b>${esc(r[0])}</b>${linkify(r[1])}</div>`).join('')}</div></div></div></div></div>`:''}
+        ${hasDetail?`<div class="guide${op?' open':''}"><div class="guide-sheet"><button type="button" class="guidebtn${op?' open':''}" data-act="guide" aria-expanded="${op}"><span class="gl">${esc(s.guideLabel||'Information')}</span><span class="gh">${op?'收合':'展開'}</span><span class="gp" aria-hidden="true"></span></button><div class="guide-body"><div class="guide-in"><div class="guide-card">${s.detail.map(r=>`<div class="row"><b>${esc(r[0])}</b>${linkify(r[1])}</div>`).join('')}${parkImgHtml(s)}</div></div></div></div></div>`:''}
 
         ${mapNotes(s)}`;
 
@@ -6146,7 +6189,7 @@ function showInfo(){
 
     const rows=d.all.concat(d.backup||[]).filter(s=>s.detail&&s.detail.length);
 
-    return rows.length?`<div class="attraction-section" id="info-d${i}"><div class="attraction-day pk-day"><span class="pk-n">Day ${i+1}</span><span class="pk-date">${fmtDate(d.date).replace('.','/')}（${esc(d.wd)}）</span><span class="pk-ttl">${esc(d.title)}</span></div>${rows.map(s=>`<div class="attraction-item">${thumbHtml(s)}<div class="attraction-name">${esc(plain(s.name))}${s.backup?'（備案）':''}</div><div class="attraction-details">${s.detail.map(r=>`<div><span class="k">${esc(r[0])}</span>${linkify(r[1])}</div>`).join('')}</div></div>`).join('')}</div>`:'';
+    return rows.length?`<div class="attraction-section" id="info-d${i}"><div class="attraction-day pk-day"><span class="pk-n">Day ${i+1}</span><span class="pk-date">${fmtDate(d.date).replace('.','/')}（${esc(d.wd)}）</span><span class="pk-ttl">${esc(d.title)}</span></div>${rows.map(s=>`<div class="attraction-item">${thumbHtml(s)}<div class="attraction-name">${esc(plain(s.name))}${s.backup?'（備案）':''}</div><div class="attraction-details">${s.detail.map(r=>`<div><span class="k">${esc(r[0])}</span>${linkify(r[1])}</div>`).join('')}${parkImgHtml(s)}</div></div>`).join('')}</div>`:'';
 
   }).join('');
 
@@ -6353,6 +6396,20 @@ const FOOD_KOKURA=[
 ];
 
 const FOOD_KUMAMOTO=[
+
+  {title:"櫻之馬場 城彩苑必吃美食",cap:"熊本城腳下・5 類必吃",links:[["城彩苑園內地圖（原網頁）","http://1592.jp/wp/wp-content/uploads/2016/11/ennaimap-2301.png"]],map:"http://1592.jp/wp/wp-content/uploads/2016/11/ennaimap-2301.png",items:[
+
+    {n:"馬肉料理（菅乃屋）",d:"馬肉握壽司／刺身、馬肉可樂餅（炸丸子）、馬肉咖哩麵包與馬肉香腸，炸物外酥內嫩，生馬肉口感軟嫩且具在地特色。"},
+
+    {n:"海膽可樂餅（天草海食）",d:"酥脆外皮包覆濃郁海膽內餡，海味十足（另也有馬鈴薯、奶油等口味可選）。"},
+
+    {n:"即食糰子（いきなり団子）",d:"地瓜搭配紅豆餡的熊本傳統點心，口感軟糯香甜。"},
+
+    {n:"熊本熊造型點心",d:"像是熊本熊人形燒（常見奶油、巧克力、草莓、起司或季節限定口味）與加入赤牛餡的熊本熊蒸包，可愛又好拍。"},
+
+    {n:"在地小吃與冰品",d:"高田蒲鉾的竹輪／馬鈴薯竹輪、五木屋本舖的炸豆腐，以及抹茶霜淇淋（如綠茶泉園可選不同濃度）、陣太鼓霜淇淋或杉養蜂園蜂蜜霜淇淋。"}
+
+  ]},
 
   {title:"ASO MILK 哪裡買？（阿部牧場）",cap:"阿蘇乳製品・多處據點",lead:"阿蘇知名酪農品牌，主打濃醇卻不膩口的鮮乳、霜淇淋、起司蛋糕與瓶裝優酪乳，很適合當阿蘇自駕或熊本市區逛街的點心～",items:[
 
@@ -6646,6 +6703,16 @@ function foodItem(it){
 
 const FOOD_CHEV='<svg class="ov-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 
+function foodMap(u){
+
+  if(!u) return '';
+
+  const s=u.replace(/^http:/,'https:');
+
+  return `<a class="fd-map" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="點開看大圖"><img src="${esc(s)}" data-alt="${esc(u)}" alt="園內地圖" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.f&&this.dataset.alt!==this.src){this.dataset.f=1;this.src=this.dataset.alt}else{this.parentNode.hidden=true}"></a>`;
+
+}
+
 function foodSection(c,id,no,openIt){
 
   const n=(c.items||[]).filter(x=>!x.group).length;
@@ -6656,7 +6723,7 @@ function foodSection(c,id,no,openIt){
 
   return `<details class="fd-sec" id="${id}"${openIt?' open':''}><summary><span class="fd-no">${no}</span><div class="fd-ttl"><b>${esc(c.title)}</b>${cap?`<small>${esc(cap)}</small>`:''}</div>${FOOD_CHEV}</summary><div class="fd-body">`
 
-   +(c.lead?`<div class="fd-lead">${esc(c.lead)}</div>`:'')+foodLinks(c.links)
+   +(c.lead?`<div class="fd-lead">${esc(c.lead)}</div>`:'')+foodLinks(c.links)+foodMap(c.map)
 
    +(c.aside?`<div class="fd-note">${esc(c.aside)}</div>`:'')
 
@@ -6698,7 +6765,7 @@ function showFood(){
 
 function goFoodItem(id){
 
-  foodRegion='fukuoka'; showFood();
+  const rm=/^fd-([a-z]+)-/.exec(id); foodRegion=rm?rm[1]:'fukuoka'; showFood();
 
   setTimeout(()=>{
 
