@@ -4361,7 +4361,7 @@ const DAY_0318 = (startDrive) => {
 
   stops:[
 
-    {name:"太宰府天滿宮",type:"main",time:"08:30",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家在太宰府集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 開門）；10:10 前離開",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府商店街美食地圖",src:"https://r2.uploads.tw/2026/12/2MG25jSjFX.webp"}]},
+    {name:"太宰府天滿宮",type:"main",time:"08:30",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家在太宰府集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 開門）；10:10 前離開",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府表參道美食地圖",src:"https://r2.uploads.tw/2026/12/RlofQfDQLP.webp"}]},
 
     {name:"九重夢大吊橋",type:"flex",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布\n《天候不佳取消》",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312],links:[["🔍本日渡橋状況","https://www.yumeooturihashi.com"]],maps:[{label:"景點地圖",src:"https://www.yumeooturihashi.com/cms/wp-content/uploads/2026/12/zyonai-map.jpg"}]},
 
@@ -4786,7 +4786,7 @@ function prep(){
 
       // 每天的起點：前一晚住的飯店（第一天則是抵達機場），起點不需要導航
 
-      if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',time:d.startTime||'',note:d.startNote||'退房出發',detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
+      if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
 
       if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
 
