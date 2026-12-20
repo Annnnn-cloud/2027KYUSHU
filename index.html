@@ -3634,6 +3634,45 @@ button.nv-nm:active{opacity:.6}
 /* 時間軸時間下方的小標籤（例：集合） */
 .time-tag{display:inline-block;padding:0 9px;border-radius:9px;background:#B98F93;color:#fff;font:500 10px/1.8 var(--sans);letter-spacing:.16em;white-space:nowrap}
 </style>
+
+/* ===== 雜誌風格：螢光筆劃記 ===== */
+
+.marker-gold {
+  background: linear-gradient(
+    transparent 58%,
+    #E9D9A9 58%,
+    #E9D9A9 88%,
+    transparent 88%
+  );
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marker-green {
+  background: linear-gradient(
+    transparent 58%,
+    #DCE6D5 58%,
+    #DCE6D5 88%,
+    transparent 88%
+  );
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.marker-pink {
+  background: linear-gradient(
+    transparent 58%,
+    #F0DAD7 58%,
+    #F0DAD7 88%,
+    transparent 88%
+  );
+  padding: 0 2px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 </head>
 
 <body>
@@ -4218,7 +4257,7 @@ const SPOT_INFO = {
 
   "阿蘇神社":{detail:[["參拜時間","約 6:00–18:00（授與所時間依社務所公告）"],["費用","免費"],["建議停留","約 30–45 分鐘"],["特色","肥後國一之宮，祭祀阿蘇開拓祖神「健磐龍命」等 12 神，是全國約 500 間阿蘇神社的總本社；楼門為日本三大楼門之一，2016 年熊本地震受損後已於 2023 年修復完成"],["看點","境內有傳說可結良緣的「高砂之松（縁結びの松）」，以及楼門前參道旁、傳說能長壽的湧泉「神之泉」"],["注意","3 月中旬會舉行火振り神事（重要無形民俗文化財），日期與時間依神社公告"],["資料來源","整理自日本旅遊網站（るるぶ、まっぷる等），時間與狀況可能調整，出發前請再確認"]],parking:"神社周邊有停車場，台數與費用資料未載明，請現場確認；假日與祭典期間可能客滿。"},
   "阿蘇門前町商店街":{detail:[["特色","沿著阿蘇神社旁的橫參道延伸的商店街，適合步行逛街；街上約有 30 多處湧泉「水基（みずき）」，可邊走邊找、取水飲用，也有咖啡館、現烤點心、可樂餅、阿蘇赤牛料理與伴手禮店"],["建議停留","約 60–90 分鐘（可與阿蘇神社一起安排）"],["營業時間","各店不同，部分店家有公休日，想吃的店建議出發前先確認"],["注意","水基請依現場標示取用；假日人潮較多，街上多為步行空間，開車請放慢"],["資料來源","整理自日本旅遊網站與觀光資料（國土交通省多語言資料、るるぶ等），出發前請再確認"]],parking:"請利用神社或商店街周邊的停車場，台數與費用資料未載明，請現場確認。"},
-  "熊本城":{detail:[["營業時間","9:00–17:00（最終入園 16:00；旺季或活動期間可能延長）"],["費用","高中生以上 800 日圓；中小學生 300 日圓；學齡前免費"],["建議停留","90–120 分鐘"],["注意","2016 年地震後仍有區域在修復，目前以天守閣與特別見學通路為主；2026/7 地震後曾暫時休園，請查官網最新公告"]],parking:"二の丸（約 210 台）、三の丸第1（約 123 台）、三の丸第2（約 231 台）、宮内（約 41 台）、桜の馬場城彩苑（約 58 台），皆為收費。2026/4 起普通車 2 小時內 400 日圓，之後每小時 200 日圓。建議停二の丸駐車場，走路約 5 分鐘到入口；假日與櫻花季請早點到。"},
+  "熊本城":{detail:[["營業時間","9:00–17:00（最終入園 16:00；旺季或活動期間可能延長）"],["費用","高中生以上 800 日圓；中小學生 300 日圓；學齡前免費"],["建議停留","90–120 分鐘"],["注意","2016 年地震後仍有區域在修復，目前以~~天守閣~~與~~特別見學通路~~為主；2026/7 地震後曾暫時休園，請查官網最新公告"]],parking:"二の丸（約 210 台）、三の丸第1（約 123 台）、三の丸第2（約 231 台）、宮内（約 41 台）、桜の馬場城彩苑（約 58 台），皆為收費。2026/4 起普通車 2 小時內 400 日圓，之後每小時 200 日圓。建議停二の丸駐車場，走路約 5 分鐘到入口；假日與櫻花季請早點到。"},
 
   "上色見熊野座神社":{detail:[["營業時間","境內自由（全天開放）"],["費用","免費"],["建議停留","參道＋穿戶岩（往返約 20–30 分鐘）合計約 60–90 分鐘"],["注意","參道石階多、青苔濕滑，建議穿防滑鞋；神社無常駐宮司，御朱印需到高森町觀光案內所領取"]],parking:"神社附設停車場約 40 台（資料未載明費用，請現場確認）；周邊道路狹窄，會車請慢行。"},
 
@@ -4392,7 +4431,7 @@ const DAY_0318 = (startDrive) => {
 
     {name:"九重夢大吊橋",type:"flex",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布\n《天候不佳取消》",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312],links:[["🔍本日渡橋状況","https://www.yumeooturihashi.com"]],maps:[{label:"景點地圖",src:"https://www.yumeooturihashi.com/cms/wp-content/uploads/2026/12/zyonai-map.jpg"}]},
 
-    {name:"桂茶屋",pending:true,type:"flex",tag:"午餐",time:"12:45",duration:"60分鐘",drive:"約30分鐘",note:"(還不確定吃什麼~~先暫時找的~~再討論)九酔渓的蕎麥麵・地雞烏龍麵老店，午餐時段約 11:00–14:30、不定休。這邊如果不去大吊橋就不用特地繞過來",nav:"桂茶屋 953 Tano, Kokonoe, Kusu District, Oita 879-4911"},
+    {name:"桂茶屋",pending:true,type:"flex",tag:"午餐",time:"12:45",duration:"60分鐘",drive:"約30分鐘",note:"(==還不確定吃什麼~先暫時找的~再討論==)九酔渓的蕎麥麵・地雞烏龍麵老店，午餐時段約 11:00–14:30、不定休。這邊如果不去大吊橋就不用特地繞過來",nav:"桂茶屋 953 Tano, Kokonoe, Kusu District, Oita 879-4911"},
 
     {name:"由布院",type:"main",time:"14:15",duration:"195分鐘",drive:"約40分鐘",note:"遊覽由布院：湯之坪街道、金鱗湖、花卉村；店家傍晚陸續打烊",nav:"由布院駅",ll:[33.2644,131.3547]},
 
@@ -4436,7 +4475,7 @@ const DAY_0317 = (startDrive, endDrive) => ({
 
     {name:"宮地嶽神社",type:"main",time:"09:15",duration:"60分鐘",drive:"約65分鐘",nav:"宮地嶽神社",ll:[33.7994,130.4817]},
 
-    {name:"小倉城",pending:true,type:"main",time:"11:20",duration:"150分鐘（含午餐）",drive:"約30分鐘",note:"融合歷史與現代感，被譽為全日本最有趣的城堡；午餐還不知道吃什麼～～可考慮選 Riverwalk 北九州購物城或魚町銀天街一帶",nav:"小倉城",walks:[["Riverwalk 北九州（午餐可選）","リバーウォーク北九州"],["魚町銀天街（午餐可選）","魚町銀天街 北九州"]],ll:[33.8847,130.8737]},
+    {name:"小倉城",pending:true,type:"main",time:"11:20",duration:"150分鐘（含午餐）",drive:"約30分鐘",note:"融合歷史與現代感，被譽為全日本最有趣的城堡；==午餐還不知道吃什麼～==可考慮選 Riverwalk 北九州購物城或魚町銀天街一帶",nav:"小倉城",walks:[["Riverwalk 北九州（午餐可選）","リバーウォーク北九州"],["魚町銀天街（午餐可選）","魚町銀天街 北九州"]],ll:[33.8847,130.8737]},
 
     {name:"荘八幡神社",type:"flex",time:"14:30",duration:"30分鐘",drive:"約80分鐘",note:"境內的「鈴石」神似《鬼滅》炭治郎劈開的岩石，也是象徵長壽與良緣的神石",nav:"荘八幡神社 福岡県北九州市小倉南区中貫本町3-1",ll:[33.81115, 130.931841]},
 
@@ -4885,7 +4924,21 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 
 const nl=t=>esc(t).replace(/\r?\n/g,'<br>');
 
-const linkify=t=>String(t==null?'':t).split(/(\[\[.+?\|https?:\/\/[^\]\s]+\]\])/).map(p=>{const m=/^\[\[(.+?)\|(https?:\/\/[^\]\s]+)\]\]$/.exec(p);return m?`<a class="lnk" target="_blank" rel="noopener noreferrer" href="${esc(m[2])}">${esc(m[1])}</a>`:esc(p).replace(/(https?:\/\/[^\s<]+)/g,'<a class="lnk" target="_blank" rel="noopener noreferrer" href="$1">$1</a>')}).join('');
+const linkify=t=>String(t==null?'':t)
+  .split(/(\[\[.+?\|https?:\/\/[^\]\s]+\]\])/)
+  .map(p=>{
+    const m=/^\[\[(.+?)\|(https?:\/\/[^\]\s]+)\]\]$/.exec(p);
+
+    if(m) {
+      return `<a class="lnk" target="_blank" rel="noopener noreferrer" href="${esc(m[2])}">${esc(m[1])}</a>`;
+    }
+
+    return esc(p)
+      .replace(/==(.+?)==/g, '<span class="marker-gold">$1</span>')
+      .replace(/~~(.+?)~~/g, '<span class="marker-green">$1</span>')
+      .replace(/!!(.+?)!!/g, '<span class="marker-pink">$1</span>')
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a class="lnk" target="_blank" rel="noopener noreferrer" href="$1">$1</a>');
+  }).join('');
 
 const days=()=>FAMILY_DATA[fam].days;
 
