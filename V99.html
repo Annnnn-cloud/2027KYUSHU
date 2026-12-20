@@ -3481,7 +3481,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none}
 .nv-to-t{min-width:0;word-break:break-word}
 
 /* V73: 飯店停車資訊快捷鍵、彈性時間參考停車場 */
-.hotel-park{flex:none;display:inline-flex;align-items:center;gap:6px;height:28px;margin-left:2px;padding:0 10px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink2);font:500 11px/1 var(--sans);letter-spacing:.14em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s ease}
+.hotel-park{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;margin-left:2px;padding:0 13px;border:1px solid var(--line2);border-radius:4px;background:transparent;color:var(--ink2);font:500 11px/1 var(--sans);letter-spacing:.14em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s ease}
 .hotel-info .hotel-park svg{width:15px;height:15px;flex:none;color:var(--ink2);stroke-width:1.5}
 .hotel-park:active{background:var(--sage-l)}
 .hp-hotel{font:500 15px/1.5 var(--serif);letter-spacing:.04em;margin-bottom:6px}
@@ -3525,7 +3525,7 @@ button.nv-nm:active{opacity:.6}
 
 /* V88：飯店卡片停車資訊（輕量版） */
 .hp-wrap{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2)}
-.hotel-park.in-card{height:28px;margin:0;padding:0 9px 0 10px;gap:6px;border-radius:4px;background:rgba(229,221,209,.4);font:500 11.5px/1 var(--sans);letter-spacing:.14em}
+.hotel-park.in-card{height:36px;margin:0;padding:0 12px 0 13px;gap:6px;border-radius:4px;background:rgba(229,221,209,.4);font:500 11.5px/1 var(--sans);letter-spacing:.14em}
 .hotel-park.in-card svg{width:15px;height:15px}.hotel-park.in-card svg:last-child{width:11px;height:11px;margin-left:1px;color:var(--soft)}
 .hp-r{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:8px;align-items:start;margin-top:10px}
 .hp-gt{padding-top:7px;font:400 11px/1.4 var(--sans);letter-spacing:.1em;color:var(--soft)}
@@ -3616,6 +3616,24 @@ button.nv-nm:active{opacity:.6}
 /* 暫定待討論小標籤 */
 .pend{display:inline-block;margin-left:8px;padding:0 8px;border:1px solid rgba(185,143,147,.55);border-radius:10px;background:rgba(185,143,147,.1);color:#A27A7E;font:500 10px/1.7 var(--sans);letter-spacing:.14em;vertical-align:1px;white-space:nowrap}
 </style>
+<style id="v97-parkalt">
+/* 備案停車場按鈕：文字較長時換行顯示，不再被截斷 */
+.parkalt-item{height:auto;min-height:36px;padding-top:6px;padding-bottom:6px;text-align:left}
+.parkalt-item span{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+.parkalt-item svg{flex:none}
+</style>
+<style id="v97-parknotes">
+.parknotes{margin-top:14px}
+.parknotes+.guide{margin-top:10px}
+</style>
+<style id="v97-north">
+.rm-north{fill:#6F8470;opacity:.34;pointer-events:none}
+.rm-north text{font:600 8.5px/1 var(--sans,system-ui,sans-serif);letter-spacing:.5px}
+/* 飯店停車群組備註標籤（例：需預約） */
+.hp-need{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid rgba(185,143,147,.55);border-radius:9px;background:rgba(185,143,147,.1);color:#A27A7E;font:500 10px/1.7 var(--sans);letter-spacing:.12em;white-space:nowrap;vertical-align:1px}
+/* 時間軸時間下方的小標籤（例：集合） */
+.time-tag{display:inline-block;padding:0 9px;border-radius:9px;background:#B98F93;color:#fff;font:500 10px/1.8 var(--sans);letter-spacing:.16em;white-space:nowrap}
+</style>
 </head>
 
 <body>
@@ -3624,8 +3642,7 @@ button.nv-nm:active{opacity:.6}
 
 
 
-<div class="notice" role="region" aria-label="公告"><div class="notice-track"><span class="notice-group"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）</span><span class="notice-group" aria-hidden="true"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）</span><span class="notice-group" aria-hidden="true"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）</span><span class="notice-group" aria-hidden="true"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）</span></div></div>
-
+<div class="notice" role="region" aria-label="公告"><div class="notice-track"><span class="notice-group"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）本網站以手機瀏覽為主要設計，建議使用手機觀看，體驗更佳～</span><span class="notice-group" aria-hidden="true"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）本網站以手機瀏覽為主要設計，建議使用手機觀看，體驗更佳～</span><span class="notice-group" aria-hidden="true"><svg class="notice-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2.5l6.2 4.2a.8.8 0 0 0 1.3-.6V5.4a.8.8 0 0 0-1.3-.6L6.5 9H4a1 1 0 0 0-1 1z"/><path d="M17 8.5a5 5 0 0 1 0 7"/><path d="M19.6 6a8.6 8.6 0 0 1 0 12"/></svg>大家好～有任何想法都歡迎一起討論哦！行程只是旅行的小小參考，最重要的是大家玩得開心！：）本網站以手機瀏覽為主要設計，建議使用手機觀看，體驗更佳～</span></div></div>
 
 
 <header class="cover" id="cover">
@@ -3890,7 +3907,7 @@ button.nv-nm:active{opacity:.6}
 
 <div id="a2hsModal" class="modal-bg"><div class="modal"><button class="modal-close" data-close type="button" aria-label="關閉"><svg class="i" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
 
-  <h2>如何加入手機主畫面?</h2><div class="a2-lead">跟著圖示一步一步點，讓行程像 App 一樣放在手機桌面。</div>
+  <h2>如何加入手機主畫面?</h2><div class="a2-lead">動動手指～讓行程網頁像 App 一樣放在手機桌面。</div>
 
   <div class="a2-seg" role="tablist" aria-label="選擇手機類型"><button type="button" class="on" role="tab" aria-selected="true" data-v="ios"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>iPhone<small>蘋果手機</small></button><button type="button" role="tab" aria-selected="false" data-v="android"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>Android<small>安卓手機</small></button></div>
 
@@ -4010,11 +4027,11 @@ const HOTELS = {
 
   'Cross Life 博多天神':{short:'CrossLife天神',address:'〒810-0003 福岡市中央区春吉三丁目26番30号',phone:'092-733-0130',checkin:'15:00~ 25:00',checkout:'11:00',nav:'Cross Life 博多天神',ll:[33.58771,130.406658],
     parking:{
-      onsite:true,
+      onsite:true,onsiteTag:'需預約',
       intro:'飯店停車位：機械式停車場，僅限事先預約，名額有限。',
       rows:[['地圖代碼','13 319 121*53'],['預約電話','092-733-0130','tel'],['停車費','每晚 JPY 1,700'],['開放時間','入住日下午 3 點 ～ 退房當天上午 11 點'],['位置','飯店停車場位於主入口後方；停車場是單行道'],['車輛尺寸限制','高度 2.1 公尺／寬度 1.80 公尺／全長 5.00 公尺']],
       warn:'若超過尺寸限制，飯店可能會介紹前往附近的投幣式停車場。',
-      img:'https://crosslife-hakatatenjin.orixhotelsandresorts.com/uploads/2023/06/c33be4030b5451955867d11ce2a58ce8.jpg',
+      img:'https://r2.uploads.tw/2026/12/BEqw3kO2uL.webp',
       nearbyTitle:'周邊停車場',
       nearby:[{name:'タイムスペース春吉第2駐車場',addr:'〒810-0003 Fukuoka, Chuo Ward, Haruyoshi, 3 Chome−16−17 エステートモア天神アトリエ',desc:'周邊還有其他小型停車場。',q:'福岡市中央区春吉3-16-17 タイムスペース春吉第2駐車場'}],
       tipsTitle:'停周邊的小提醒',
@@ -4035,7 +4052,7 @@ const HOTELS = {
     }},
 
   'Suikouen Hotel':{short:'Suikouen Hotel',address:'〒830-0013 福岡縣久留米市櫛原町87',phone:'0942-35-5351',checkin:'15:00 - 23:00',checkout:'11:00',nav:'Suikouen Hotel 久留米市櫛原町87',ll:[33.3175,130.5155],llApprox:true,
-    parking:{intro:'飯店駐車場 70 台（無料）。直接導航到飯店即可。',img:'https://suikoyen.jp/wp-content/uploads/2025/01/map_detail.webp',hotelNav:true}},
+    parking:{intro:'飯店駐車場 70 台（無料）。直接導航到飯店即可。',img:'https://r2.uploads.tw/2026/12/tA7qx6OlPi.webp',hotelNav:true}},
 
   'demachi4-60':{short:'demachi4-60',address:'〒860-0074 熊本，出町4-60',phone:'+819090716309',checkin:'15:00～18:00',checkout:'06:00～10:00',nav:'〒860-0074 熊本県熊本市出町4-60',ll:[32.822518,130.706627],llApprox:true,
     parking:{intro:'民宿附停車位。直接導航到民宿即可。',hotelNav:true}}
@@ -4048,41 +4065,39 @@ const HOTELS = {
 
 const STOP_IMAGES = {
 
-  'CHEz Le Pain': 'https://tblg.k-img.com/restaurant/images/Rvw/360981/640x640_rect_b7db59de362e60d946cb1a580660c608.jpg',
+  'CHEz Le Pain': 'https://r2.uploads.tw/2026/12/OCBVYEPSX4.webp',
 
   '熊本熊廣場': 'https://static.gltjp.com/glt/data/directory/13000/12795/20220215_143621_63b545c7_w1920.webp',
 
-  '水田天滿宮 戀木神社': 'https://www.crossroadfukuoka.jp/storage/tourism_attractions/10299/responsive_images/rpvTS2mzKVQe77lwAaVJcViKrGR36BPSWimCRXxh__1673_1115.jpg',
+  '水田天滿宮 戀木神社': 'https://r2.uploads.tw/2026/12/PKVWbccOUv.webp',
 
   '熊本城': 'https://castle.kumamoto-guide.jp/about/img/img_zone02_03.jpg',
 
   '上色見熊野座神社': 'https://kumamoto.guide/files/3e1a9ce1-8c72-4820-853a-12795772bb83_l.jpg',
 
-  '草千里之濱': 'https://ak-d.tripcdn.com/images/0HJ5l12000plgmqfpDBFF_Q90.jpg',
-
-  "Jirobei's Farm": 'https://city-uto.com/wp-content/uploads/2024/11/k.jpeg',
+  '草千里之濱': 'https://r2.uploads.tw/2026/12/TdAKrIhkQU.webp',
 
   "宮地嶽神社": 'https://asset.japan.travel/image/upload/v1666333981/fukuoka/Fukuoka_t_id208_1.jpg',
 
-  "小倉城": 'https://www.crossroadfukuoka.jp/storage/tourism_attractions/13192/responsive_images/2u8QnFndHRNS8c4OHltp0lFwmDb43z6GeEbo0PlM__1682_1121.jpg',
+  "小倉城": 'https://r2.uploads.tw/2026/12/6S4ljEMCcc.webp',
 
-  "荘八幡神社": 'https://kitakyushukokuraminami.goguynet.jp/wp-content/uploads/sites/123/2021/01/Photo_21-01-03-21-11-44.212.jpg',
+  "荘八幡神社": 'https://r2.uploads.tw/2026/12/vziWokBd54.webp',
 
-  "炭火燒肉 AGITO HIRAO": 'https://tblg.k-img.com/resize/640x360c/restaurant/images/Rvw/108945/108945896.jpg',
+  "炭火燒肉 AGITO HIRAO": 'https://r2.uploads.tw/2026/12/Vtux4xyop0.webp',
 
-  "太宰府天滿宮": 'https://hk.wamazing.com/media/wp-content/uploads/sites/5/2024/12/dazaifutenmangu_pixta_91824971_M.jpg',
+  "太宰府天滿宮": 'https://r2.uploads.tw/2026/12/VLPj7yHCOr.webp',
 
   "福島八幡宮": 'https://upload.wikimedia.org/wikipedia/commons/1/1f/%E7%A6%8F%E5%B3%B6%E5%85%AB%E5%B9%A1%E5%AE%AE.jpg',
 
   "扇森稲荷神社": 'https://xn--gpuz1m79owd17b268a.net/wp-content/uploads/2022/03/koutousama_sakura4.jpg',
 
-  "南藏院": 'https://peikie.com/wp-content/uploads/IMG_2834.jpeg',
+  "南藏院": 'https://r2.uploads.tw/2026/12/gthiL6p6ma.webp',
 
-  "由布院": 'https://img.activityjapan.com/wi/yufuin-tourist-spot3.jpg',
+  "由布院": 'https://r2.uploads.tw/2026/12/vjUCxqjEVW.webp',
 
-  "九重夢大吊橋": 'https://content.fun-japan.jp/renewal-prod/cms/articles/content/18jpg_2021-04-22-05-03-16.jpg',
+  "九重夢大吊橋": 'https://r2.uploads.tw/2026/12/IJkKxeAayX.webp',
 
-  "大分海洋宮殿": 'https://svcstrg.cld.navitime.jp/travelguide/p44010001/p44010001_01.jpg',
+  "大分海洋宮殿": 'https://r2.uploads.tw/2026/12/hs0vpmVBYi.webp',
 
   "貴船城": 'https://beppu-tourism.com/wp-content/uploads/2022/12/%E8%B2%B4%E8%88%B9%E5%9F%8E1.jpg',
 
@@ -4092,21 +4107,21 @@ const STOP_IMAGES = {
 
   "天岩戶神社": 'https://www.kanko-miyazaki.jp/storage/tourism_attractions/1033/responsive_images/md63yw9kc65nCP5fPp44rTl0MIVatlGMDyVD9uE8__1800_1200.jpg',
 
-  "Torius Petting Zoo（トリアスふれあい動物園）": 'https://i.pinimg.com/736x/0d/13/46/0d13463fbaf4a2fccc0821dba1cee390.jpg',
+  "Torius Petting Zoo（トリアスふれあい動物園）": 'https://r2.uploads.tw/2026/12/hJVzNQ2h2P.webp',
 
-  "溝口竈門神社": 'https://chikugo.net/media/20201217-07.jpg',
+  "溝口竈門神社": 'https://r2.uploads.tw/2026/12/SPJn3eDfNP.webp',
 
-  "ひらい観光農園": 'https://image.walkerplus.com/wpimg/walkertouch/wtd/event/73/l2/328573_2.jpg',
+  "ひらい観光農園": 'https://r2.uploads.tw/2026/12/l3SSZaDV80.webp',
 
-  "かつきや 八女本店": 'https://www.legnatec.co.jp/wp-content/uploads/2026/09/katsukiyaweb-002-1024x683.jpg',
+  "かつきや 八女本店": 'https://r2.uploads.tw/2026/12/9sJxG17kc5.webp',
 
-  "八女中央大茶園": 'https://www.crossroadfukuoka.jp/storage/tourism_attractions/12916/responsive_images/GUJJnI0CZoXoDtLDOYsJBlq8JLBeBIaAhQ0x2pr9__1673_1116.jpg',
+  "八女中央大茶園": 'https://r2.uploads.tw/2026/12/gcGFAuMaFo.webp',
 
-  "八女福島白壁街道": 'https://kumataiwan.com/wp_7/wp-content/uploads/2026/07/%E5%85%AB%E5%A5%B3%E7%A6%8F%E5%B3%B61s.jpg',
+  "八女福島白壁街道": 'https://r2.uploads.tw/2026/12/YMmKbj3DaI.webp',
 
-  "久留米市鳥類中心": 'https://doubutsuen.net/years/img/zoo84-photo01.webp',
+  "久留米市鳥類中心": 'https://r2.uploads.tw/2026/12/u5UsUFYl1Q.webp',
 
-  "阿蘇卡德利動物樂園": 'https://img.letsgojp.com/2025/01/67850d3089e89-870x500.webp',
+  "阿蘇卡德利動物樂園": 'https://r2.uploads.tw/2026/12/Wr0CQydPEn.webp',
 
   "Cipollino チポリーノ": 'https://akumamoto.jp/wp/wp-content/uploads/2018/02/cipollinoIMG_0351.jpg',
 
@@ -4114,7 +4129,19 @@ const STOP_IMAGES = {
 
   "高千穗神社": 'https://www.ana.co.jp/japan-travel-planner/area/kyushu/miyazaki/0000001/img004.jpg',
 
-  "地熱觀光蒸煮 緣間": 'https://www.jeffiafang.com/wp-content/uploads/image/63154/005.jpg',
+  "地熱觀光蒸煮 緣間": 'https://r2.uploads.tw/2026/12/BnP4y6Kokd.webp',
+
+  "阿蘇神社": 'https://r2.uploads.tw/2026/12/YlQXqGkmAR.webp',
+
+  "阿蘇門前町商店街": 'https://r2.uploads.tw/2026/12/YAJyGkb0kg.webp',
+
+  "加藤神社": 'https://r2.uploads.tw/2026/12/miaN3cT9HT.webp',
+
+  "白野江植物公園": 'https://r2.uploads.tw/2026/12/wF7c5q8JMT.webp',
+
+  "別府塔": 'https://r2.uploads.tw/2026/12/O7mkNxC2At.webp',
+
+  "高良大社": 'https://r2.uploads.tw/2026/12/WE8QxToXeC.webp',
 
   // 如果未來還有其他景點，可以繼續往下加：
 
@@ -4153,6 +4180,7 @@ const PARK_NAV = {
   "溝口竈門神社":["溝口竈門神社駐車場","神社停車場"],
 
   "福島八幡宮":["福島八幡宮 駐車場 八女","神社停車場"],
+  "かつきや 八女本店":["福島八幡宮 駐車場 八女","神社停車場"],
 
   "宮地嶽神社":["宮地嶽神社 駐車場","免費停車場"],
 
@@ -4180,7 +4208,7 @@ const PARK_NAV = {
 
   "高千穗小火車":["高千穂あまてらす鉄道 駐車場","高千穗駅停車場"],
 
-  "高千穗划船":["高千穂峡 御塩井駐車場","御鹽井停車場"],
+  "高千穗划船":["高千穂峡 御塩井駐車場","御鹽井停車場",{alts:[["第2あららぎ（1,000 日圓）","高千穂峡 あららぎ駐車場"],["第3大橋（800 日圓，60 分內免費）","高千穂峡 第3大橋駐車場"],["第4押方（500 日圓）","高千穂峡 第4押方駐車場"],["第5田口野（免費）","高千穂峡 第5田口野駐車場"]]}],
 
   "天岩戶神社":["天岩戸神社 駐車場","神社停車場"]
 
@@ -4220,11 +4248,9 @@ const SPOT_INFO = {
 
   "かつきや 八女本店":{detail:[["地址","福岡県八女市本町104-1 1F（福島八幡宮境內）"],["營業時間"," 11:00–17:00（週三公休）"],["主打品項","現蒸油飯定食/托盤料理，搭配八女茶甜點，如八女抹茶あんみつ、八女ほうじ茶あんみつ、八女抹茶パフェ、八女ほうじ茶パフェ（含迷你款）。"]]},
 
-  "旦過市場":{detail:[["營業時間","約 10:00–18:00（各店不同，定休日也依店家而異）"],["特色","百年歷史的市場，被稱為「北九州的廚房」；有鮮魚、青果、熟食，以及在地傳統的「ぬか炊き」，也有名物「旦過うどん」"],["建議停留","約 50–60 分鐘"],["注意","市場通道狹窄、假日人多；店家營業時間與公休日不同，午餐想吃的店建議出發前先查"],["資料來源","整理自福岡縣觀光網站與停車資訊網站，價格與時間可能調整，出發前請再確認"]],parking:"沒有專用停車場，周邊都是投幣式停車場：古船場ワイドパーキング（約 29 台，60 分 100 日圓，7–19 時最大 600 日圓，步行約 3 分）；Times 小倉紺屋町第2（8 台，60 分 220 日圓，步行約 2 分）；中央第一駐車場（30 分 100 日圓，步行約 4 分）。"},
-
   "小倉城":{detail:[["營業時間","天守閣約 9:00–17:00（11–3 月），入館至閉館前 30 分；小倉城庭園營業時間較長，請查官網"],["費用","天守閣一般約 350–500 日圓（來源不一）；與小倉城庭園共通券約 560 日圓"],["建議停留","60–90 分鐘"],["資料來源","整理自日本旅遊網站與官方公告（2026 年資料），價格與時間可能調整，出發前請再確認官網"]],parking:"無專用大型停車場。勝山公園地下駐車場約 500 台（30 分 150 日圓，白天最大約 1,000 日圓）；勝山公園有料駐車場（松本清張記念館旁，約 25 台，首 1 小時 200 日圓，之後每 20 分 100 日圓）。"},
 
-  "白野江植物公園":{detail:[["營業時間","約 9:00–17:00（依季節與活動可能調整）"],["費用","待確認"],["特色","北九州市營花卉公園，有櫻花、牡丹、繡球等"],["注意","3 月下旬為賞櫻期，花況每年不同"]],parking:"園內有停車場（資料未載明費用與台數，請確認）。"},
+  "白野江植物公園":{detail:[["營業時間","約 9:00–17:00（依季節與活動可能調整）"],["費用","待確認"],["特色","北九州市營花卉公園，有櫻花、牡丹、繡球等"],["注意","3 月下旬為賞櫻期，花況每年不同"],["花況追蹤","可看社群媒體 IG：https://www.instagram.com/shiranoebotanicalgardens/"]],parking:"園內有停車場（資料未載明費用與台數，請確認）。"},
 
   "荘八幡神社":{detail:[["地址","〒800-0235 福岡縣北九州市小倉南區中貫本町3-1"],["特色","相傳創建於平安時代元慶7年（884年），以境內一分為二的巨岩「鈴石」及神祕靜謐的氛圍聞名。"],["營業時間","境內自由；授與所服務時間多為9:00～17:00"]],parking:"停車場位置查不太到，可能有兩處（見下方示意圖）：①進神社前右手邊的一處空地（圖中 1）；②境內，衛星圖看得到停放車輛，但不確定是否開放（圖中 2）。建議先導航神社，到現場再確認。",parkImgs:["https://r2.uploads.tw/2026/12/e3ZPA7JkPo.webp"]},
 
@@ -4248,11 +4274,11 @@ const SPOT_INFO = {
 
   "買小火車車票":{detail:[["說明","早起日先到高千穗あまてらす鉄道（高千穗駅）購票或預約場次"],["營業時間","9:25–15:25（最終入場）"],["資料來源","整理自日本旅遊網站與官方公告（2026 年資料），價格與時間可能調整，出發前請再確認官網"]]},
 
-  "高千穗划船":{detail:[["營業時間","8:30–17:00（最終受理 16:30）；河川增水、荒天停航"],["費用","30 分鐘 1 艇約 4,100 日圓起（約 4,100–5,100，依日期而異）；定員 3 人，學齡前兒童 2 人算 1 人"],["預約","以網路預約為主：乘船日前 2 週開放，至前 2 日上午 9:00 截止；可能另有當日名額，建議先預約"],["建議停留","約 2–2.5 小時（含遊步道）"]],parking:"第1御鹽井 1,000、第2あららぎ 1,000、第3大橋 800（60 分內免費）、第4押方 500 日圓，第5田口野免費；沒有貸船專用停車場，旺季容易客滿。"},
+  "高千穗划船":{detail:[["營業時間","8:30–17:00（最終受理 16:30）；河川增水、荒天停航"],["費用","30 分鐘 1 艇約 4,100 日圓起（約 4,100–5,100，依日期而異）；定員 3 人，學齡前兒童 2 人算 1 人"],["預約","以網路預約為主：乘船日前 2 週開放，至前 2 日上午 9:00 截止；可能另有當日名額，建議先預約"],["建議停留","約 2–2.5 小時（含遊步道）"]],parking:"第1御鹽井 1,000、第2あららぎ 1,000、第3大橋 800（60 分內免費）、第4押方 500 日圓，第5田口野免費；沒有貸船專用停車場，旺季容易客滿。",parkImgs:["https://r2.uploads.tw/2026/12/6UttIO2LcD.webp"]},
 
   "高千穗小火車":{detail:[["營業時間","9:25–15:25（最終入場）"],["費用","駅構內入場 100 日圓；超級卡丁車（高千穗鐵橋來回）約 2,000 日圓（以車或人計價請查官網）"],["建議停留","約 60 分鐘（乘車約 30 分鐘）"],["注意","鐵橋無法通行時會退款 500 日圓；人氣班次建議預約"]]},
 
-  "扇森稲荷神社":{detail:[["說明","九州三大稲荷之一，位於大分縣竹田市，國道57號旁有高約17m的大鳥居；朱紅鳥居連著長石階通往社殿"],["地址","大分縣竹田市拝田原桜瀬811"],["參拜費","免費"],["石階","從大型停車場爬約 100 級石階，石階步道上有兩條長型的紅色千鳥居；帶小孩、長輩較吃力，可改停本殿附近的小型停車場"],["建議停留","約30分鐘"]],parking:"優先導航小型停車場：沿裏參道右側車道上行，可直達拜殿附近，適合平日及一般週末使用。（沒有地標！直接導航本殿，請注意行駛⚠️）\n大型停車場：穿過國道57號旁的大鳥居後即可抵達，可容納約 200 台車；需爬約 100 級石階。\n注意：新年祭期間小型停車場不開放。",parkImgs:["https://xn--gpuz1m79owd17b268a.net/wp-content/uploads/2025/12/2025png.png"]},
+  "扇森稲荷神社":{detail:[["說明","九州三大稲荷之一，位於大分縣竹田市，國道57號旁有高約17m的大鳥居；朱紅鳥居連著長石階通往社殿"],["地址","大分縣竹田市拝田原桜瀬811"],["參拜費","免費"],["石階","從大型停車場爬約 100 級石階，石階步道上有兩條長型的紅色千鳥居；帶小孩、長輩較吃力，可改停本殿附近的小型停車場"],["建議停留","約30分鐘"]],parking:"優先導航小型停車場：沿裏參道右側車道上行，可直達拜殿附近，適合平日及一般週末使用。（沒有地標！直接導航本殿，請注意行駛⚠️）\n大型停車場：穿過國道57號旁的大鳥居後即可抵達，可容納約 200 台車；需爬約 100 級石階。\n注意：新年祭期間小型停車場不開放。",parkImgs:["https://r2.uploads.tw/2026/12/1Q3SRp8TTB.webp"]},
 
   "Cipollino チポリーノ":{detail:[["店家簡介","Bread&Cake Cipollino，1988 年創業的山都町麵包店，使用縣產麵粉與山都町在地食材，每天約 50 種麵包，另有蛋糕與披薩"],["推薦","硬式麵包（法棍）、烤餅乾與丹麥麵包、使用山都町番茄醬的現烤披薩；季節限定商品也很受歡迎"],["地址","熊本県上益城郡山都町入佐81-1（國道218號沿線，靠近山都町畑路口）"],["電話","0967-72-0150"],["營業時間","約 9:00–18:00（各網站記載略有出入，部分寫 7:00–19:00；賣完會提早關店）"],["休息日","各網站記載為週一或週二；3/20 為週六，仍建議出發前確認"],["建議停留","30–40 分鐘（買麵包外帶，或坐下來吃披薩配咖啡）"],["資料來源","整理自 Tabelog、熊本在地媒體與店家 Facebook，時間與休息日可能調整，出發前請再確認"]],parking:"店家附設停車場，有車位。"},
 
@@ -4272,7 +4298,7 @@ const DAY_0320 = (ret) => { const keep = !!(ret && ret.keepCar);  /* keepCar:tru
 
   date:"2027-03-20",wd:"六",title:"早起出發高千穗(變數太多~等搶完船再定案",
 
-  startTime:"06:00",startDrive:"約1小時10分鐘",startNote:"6:00 退房出發（天剛亮，山路請慢行；早餐前一晚先買好車上吃）",
+  startTime:"06:00",startDrive:"約1小時10分鐘",startNote:"6:00 退房（天剛亮，山路請慢行；早餐前一晚先買好車上吃）",
 
   notes:[
 
@@ -4344,7 +4370,7 @@ const DAY_0318 = (startDrive) => {
 
   date:"2027-03-18",wd:"四",title:"太宰府・九重町・由布院",hotel:"AMANEK BEPPU YULA-RE Beppu Hotel",
 
-  startTime:_dep,startDrive:startDrive,startNote:_dep+" 出發（8:30 太宰府集合）",
+  startTime:_dep,startDrive:startDrive,startNote:"",
 
   notes:[
 
@@ -4362,13 +4388,13 @@ const DAY_0318 = (startDrive) => {
 
   stops:[
 
-    {name:"太宰府天滿宮",type:"main",time:"08:30",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家在太宰府集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 開門）；10:10 前離開",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府商店街美食地圖",src:"https://r2.uploads.tw/2026/12/2MG25jSjFX.webp"}]},
+    {name:"太宰府天滿宮",type:"main",time:"08:30",timeTag:"集合",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家在太宰府集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 開門）",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府表參道美食地圖",src:"https://r2.uploads.tw/2026/12/RlofQfDQLP.webp"}]},
 
     {name:"九重夢大吊橋",type:"flex",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布\n《天候不佳取消》",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312],links:[["🔍本日渡橋状況","https://www.yumeooturihashi.com"]],maps:[{label:"景點地圖",src:"https://www.yumeooturihashi.com/cms/wp-content/uploads/2026/12/zyonai-map.jpg"}]},
 
-    {name:"桂茶屋",pending:true,type:"flex",tag:"午餐",time:"12:45",duration:"60分鐘",drive:"約30分鐘",note:"九酔渓的蕎麥麵・地雞烏龍麵老店，午餐時段約 11:00–14:30、不定休；13:45 前離開。這邊如果不去大吊橋就不用特地繞過來",nav:"桂茶屋 953 Tano, Kokonoe, Kusu District, Oita 879-4911"},
+    {name:"桂茶屋",pending:true,type:"flex",tag:"午餐",time:"12:45",duration:"60分鐘",drive:"約30分鐘",note:"(還不確定吃什麼~~先暫時找的~~再討論)九酔渓的蕎麥麵・地雞烏龍麵老店，午餐時段約 11:00–14:30、不定休。這邊如果不去大吊橋就不用特地繞過來",nav:"桂茶屋 953 Tano, Kokonoe, Kusu District, Oita 879-4911"},
 
-    {name:"由布院",type:"main",time:"14:15",duration:"195分鐘",drive:"約40分鐘",note:"遊覽由布院：湯之坪街道、金鱗湖、花卉村；店家傍晚陸續打烊，建議 17:30 前離開",nav:"由布院駅",ll:[33.2644,131.3547]},
+    {name:"由布院",type:"main",time:"14:15",duration:"195分鐘",drive:"約40分鐘",note:"遊覽由布院：湯之坪街道、金鱗湖、花卉村；店家傍晚陸續打烊",nav:"由布院駅",ll:[33.2644,131.3547]},
 
     {name:"回別府吃晚餐",pending:true,tag:"餐廳",time:"18:10",duration:"90分鐘",drive:"約10分鐘",note:"回飯店別府吃飯",nav:false}
 
@@ -4396,7 +4422,7 @@ const DAY_0317 = (startDrive, endDrive) => ({
 
   date:"2027-03-17",wd:"三",title:"北九州一日遊",
 
-  startTime:"08:30",startDrive:startDrive,startNote:"退房出發",
+  startTime:"08:30",startDrive:startDrive,startNote:"",
 
   notes:[
 
@@ -4488,7 +4514,7 @@ liu:{
 
   ]},
 
-  {date:"2027-03-14",wd:"日",title:"阿蘇一日遊",hotel:"fav KUMAMOTO",startTime:"06:50",startDrive:"約70分鐘",startNote:"6:30 退房，6:50 出發（退房時間 06:00～10:00）",
+  {date:"2027-03-14",wd:"日",title:"阿蘇一日遊",hotel:"fav KUMAMOTO",startTime:"06:50",startDrive:"約70分鐘",startNote:"6:30 退房（退房時間 06:00～10:00）",
 
     notes:[
 
@@ -4513,7 +4539,7 @@ liu:{
     {name:"阿蘇門前町商店街",duration:"75分鐘",note:"備案：阿蘇神社旁的橫參道商店街，邊走邊找水基、吃小吃；可與阿蘇神社安排在一起",nav:"阿蘇門前町商店街"}
   ]},
 
-  {date:"2027-03-15",wd:"一",title:"草莓・八女茶茶鄉散策",hotel:"Suikouen Hotel",hotelTime:"16:40",startTime:"08:15",startDrive:"約70分鐘",startNote:"8:15 出發（預留約 15 分鐘機動時間）",
+  {date:"2027-03-15",wd:"一",title:"草莓・八女茶茶鄉散策",hotel:"Suikouen Hotel",hotelTime:"16:20",startTime:"08:15",startDrive:"約70分鐘",startNote:"預留約 15 分鐘機動時間",
 
     notes:[
 
@@ -4521,7 +4547,7 @@ liu:{
 
       "午餐安排在かつきや 八女本店，請出發前確認營業資訊；晚餐還沒安排，回飯店周邊再慢慢吃。",
 
-      "白壁街道逛完約 16:10 回飯店；若想多逛，可從備案景點（牛島製茶、水田天滿宮 戀木神社、高良大社）挑選。"
+      "白壁街道逛完約 15:50 回飯店；若想多逛，可從備案景點（牛島製茶、水田天滿宮 戀木神社、高良大社）挑選。"
 
     ], stops:[
 
@@ -4529,13 +4555,13 @@ liu:{
 
     {name:"ひらい観光農園",type:"main",time:"10:40",duration:"90分鐘",drive:"約15分鐘（粗估）",note:"草莓採摘（需預約）：預計預約 11:00 場次，提早抵達先停車、報到；40 分鐘吃到飽，營業 10:00–14:00（最終受付 13:00）",nav:"ひらい観光農園"},
 
-    {name:"かつきや 八女本店",tag:"午餐",time:"12:25",duration:"60分鐘",drive:"約25分鐘（粗估）",note:"午餐；營業時間與公休日請出發前確認",nav:"かつきや 八女本店"},
+    {name:"八女中央大茶園",type:"flex",time:"12:25",duration:"40分鐘",drive:"約10分鐘",note:"彈性行程：占地面積約 70 公頃的丘陵茶園，「八女茶」的重要產地；周邊有小型神社「五社神」與洗手間，以及可喝茶或吃茶冰淇淋的咖啡館（ Green Monster）",nav:"33.238729,130.601676",ll:[33.238729,130.601676]},
 
-    {name:"八女中央大茶園",type:"flex",time:"13:50",duration:"40分鐘",drive:"約25分鐘",note:"彈性行程：占地面積約 70 公頃的丘陵茶園，「八女茶」的重要產地；周邊有小型神社「五社神」與洗手間，以及可喝茶或吃茶冰淇淋的咖啡館（ Green Monster）",nav:"33.238729,130.601676",ll:[33.238729,130.601676]},
+    {name:"かつきや 八女本店",tag:"午餐",time:"13:15",duration:"75分鐘",drive:"步行約2分鐘",note:"午餐；就在福島八幡宮境內，吃完直接步行參拜；營業時間與公休日請出發前確認",nav:"かつきや 八女本店",alt:{label:"改導航到景點本身",q:"かつきや 八女本店"},ll:[33.20955673691213,130.55940445767212]},
 
-    {name:"福島八幡宮",type:"main",time:"14:55",duration:"20分鐘",drive:"步行約5分鐘",note:"祈求「勝利」「成功」「幸福」的能量神社✨",nav:"福島八幡宮 八女"},
+    {name:"福島八幡宮",type:"main",time:"14:35",duration:"20分鐘",drive:"步行約5分鐘",note:"祈求「勝利」「成功」「幸福」的能量神社✨",nav:"福島八幡宮 八女"},
 
-    {name:"八女福島白壁街道",type:"main",time:"15:25",duration:"45分鐘",drive:"約30分鐘（粗估）",note:"保留了江戶時代至昭和初期的防火白壁町屋、倉庫式建築與職人老店，是 2002 年 5 月獲選的「國家重要傳統建築群保存地區」。補充：百年茶舖「矢部屋許斐本家」可從下方按鈕導航。",nav:"八女福島の白壁町並み",alt:{label:"導航至矢部屋許斐本家",q:"矢部屋許斐本家"}}
+    {name:"八女福島白壁街道",type:"main",time:"15:05",duration:"45分鐘",drive:"約30分鐘（粗估）",note:"保留了江戶時代至昭和初期的防火白壁町屋、倉庫式建築與職人老店，是 2002 年 5 月獲選的「國家重要傳統建築群保存地區」。補充：百年茶舖「矢部屋許斐本家」可從下方按鈕導航。",nav:"八女福島の白壁町並み",alt:{label:"導航至矢部屋許斐本家",q:"矢部屋許斐本家"}}
 
   ],
 
@@ -4549,7 +4575,7 @@ liu:{
 
   ]},
 
-  {date:"2027-03-16",wd:"二",title:"久留米・福岡市區會合",hotel:"vessel 貝塚",hotelTime:"16:00",hotelNote:"南藏院、Torius 後先到飯店 check in 休息（check-in 時間請再確認）",hotelDrive:"約25分鐘（粗估）",startTime:"09:30",startDrive:"約15分鐘",startNote:"9:15 退房，9:30 出發",
+  {date:"2027-03-16",wd:"二",title:"久留米・福岡市區會合",hotel:"vessel 貝塚",hotelTime:"16:00",hotelNote:"南藏院、Torius 後先到飯店 check in 休息（check-in 時間請再確認）",hotelDrive:"約25分鐘（粗估）",startTime:"09:30",startDrive:"約15分鐘",startNote:"9:15 退房",
 
     notes:[
 
@@ -4585,11 +4611,11 @@ liu:{
 
   DAY_0318("約35分鐘"),
 
-  {date:"2027-03-19",wd:"五",title:"大分海洋宮殿・地獄巡禮",hotel:"AMANEK BEPPU YULA-RE Beppu Hotel",startTime:"09:00",startDrive:"約20分鐘",startNote:"09:00 出門",notes:[], stops:[
+  {date:"2027-03-19",wd:"五",title:"大分海洋宮殿・地獄巡禮",hotel:"AMANEK BEPPU YULA-RE Beppu Hotel",startTime:"09:00",startDrive:"約20分鐘",startNote:"",notes:[], stops:[
 
     {name:"大分海洋宮殿",type:"main",time:"09:20",duration:"180分鐘",drive:"約20分鐘（粗估）",nav:"うみたまご",ll:[33.2643,131.5326],links:[["活動時間表","https://www.umitamago.jp/show_schedule-tc/"]]},
 
-    {name:"地熱觀光蒸煮 緣間",pending:true,tag:"午餐",time:"12:40",duration:"120分鐘",drive:"約10分鐘（粗估）",note:"地獄蒸體驗餐廳，有同時體驗「足湯餐桌」的選擇，有兒童餐。\n有另一家名店「地獄蒸工房 鐵」，但可能要等一小時以上，可以考慮吃這家～",nav:"地熱觀光蒸煮 緣間 大分縣別府市鐵輪風呂本228-1"},
+    {name:"地熱觀光蒸煮 緣間",pending:true,tag:"午餐",time:"12:40",duration:"120分鐘",drive:"約10分鐘（粗估）",note:"地獄蒸體驗餐廳，有同時體驗「足湯餐桌」的選擇，有兒童餐。\n有另一家名店「地獄蒸工房 鐵」，但可能要等一小時以上，可以考慮吃這家～",nav:"地熱觀光蒸煮 緣間 大分縣別府市鐵輪風呂本228-1",ll:[33.3148824906411,131.4773372531716]},
 
     {name:"血池地獄・龍卷地獄",type:"flex",time:"14:50",duration:"75分鐘",drive:"約20分鐘",nav:"血の池地獄",ll:[33.3157,131.4731]},
 
@@ -4647,11 +4673,11 @@ pan:{
 
   DAY_0318("約30分鐘"),
 
-  {date:"2027-03-19",wd:"五",title:"大分海洋宮殿・地獄巡禮",hotel:"AMANEK BEPPU YULA-RE Beppu Hotel",startTime:"09:00",startDrive:"約20分鐘",startNote:"09:00 出門",notes:[], stops:[
+  {date:"2027-03-19",wd:"五",title:"大分海洋宮殿・地獄巡禮",hotel:"AMANEK BEPPU YULA-RE Beppu Hotel",startTime:"09:00",startDrive:"約20分鐘",startNote:"",notes:[], stops:[
 
     {name:"大分海洋宮殿",type:"main",time:"09:20",duration:"180分鐘",drive:"約20分鐘（粗估）",nav:"うみたまご",ll:[33.2643,131.5326],links:[["活動時間表","https://www.umitamago.jp/show_schedule-tc/"]]},
 
-    {name:"地熱觀光蒸煮 緣間",pending:true,tag:"午餐",time:"12:40",duration:"120分鐘",drive:"約10分鐘（粗估）",note:"地獄蒸體驗餐廳，有同時體驗「足湯餐桌」的選擇，有兒童餐。\n有另一家名店「地獄蒸工房 鐵」，但可能要等一小時以上，可以考慮吃這家～",nav:"地熱觀光蒸煮 緣間 大分縣別府市鐵輪風呂本228-1"},
+    {name:"地熱觀光蒸煮 緣間",pending:true,tag:"午餐",time:"12:40",duration:"120分鐘",drive:"約10分鐘（粗估）",note:"地獄蒸體驗餐廳，有同時體驗「足湯餐桌」的選擇，有兒童餐。\n有另一家名店「地獄蒸工房 鐵」，但可能要等一小時以上，可以考慮吃這家～",nav:"地熱觀光蒸煮 緣間 大分縣別府市鐵輪風呂本228-1",ll:[33.3148824906411,131.4773372531716]},
 
     {name:"血池地獄・龍卷地獄",type:"flex",time:"14:50",duration:"75分鐘",drive:"約20分鐘",nav:"血の池地獄",ll:[33.3157,131.4731]},
 
@@ -4667,11 +4693,11 @@ pan:{
 
   {...DAY_0320({keepCar:true}),hotel:"熊本市區（飯店待補）"},
 
-  {date:"2027-03-21",wd:"日",title:"熊本城・機場還車・返程",hotel:"",hotelStop:false,startNote:"退房出發（車子還在身上，今天開去熊本機場還車）",startDrive:"約10分鐘（開車，車程為推估）",notes:[
+  {date:"2027-03-21",wd:"日",title:"熊本城・機場還車・返程",hotel:"",hotelStop:false,startNote:"退房出發",startDrive:"約10分鐘（開車，車程為推估）",notes:[
 
       "今天開車直接去機場還車（租車公司待訂），確定後請確認還車營業時間，以及還車點到航廈是步行或接駁。",
 
-      "航班 18:35，國際線建議 16:30 前到航廈；市區到機場約 30〜40 分，最晚約 15:15 離開市區（含還車，為系統推估，如果擔心還車手續拖到時間，建議還是提早）。"
+      "航班 18:35，國際線建議 16:30 前到航廈；市區到機場約 30〜40 分，最晚約 15:15 離開市區（含還車，為系統推估，如果擔心還車手續或退稅手續可能多花時間，建議還是提早）。"
 
     ], stops:[
 
@@ -4787,7 +4813,7 @@ function prep(){
 
       // 每天的起點：前一晚住的飯店（第一天則是抵達機場），起點不需要導航
 
-      if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',time:d.startTime||'',note:d.startNote||'退房出發',detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
+      if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
 
       if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
 
@@ -5009,6 +5035,15 @@ function driveRow(t){
 
 }
 
+/* 停車場示意圖：獨立收合／展開，放在 Information 便簽上方 */
+function parkImgNotes(s){
+  const a=[].concat(s.parkImgs||[]).filter(Boolean);
+  if(!a.length) return '';
+  return `<div class="mapnotes parknotes">${a.map((u,i)=>{
+    const k=s.key+'#park'+i, op=openGuides.has(k), label=a.length>1?'停車場示意圖 '+(i+1):'停車場示意圖';
+    return `<div class="guide imgmap${op?' open':''}"><div class="guide-sheet"><button type="button" class="guidebtn${op?' open':''}" data-act="parkimg" data-i="${i}" aria-expanded="${op}"><span class="gl">${esc(label)}</span><span class="gh">${op?'收合':'展開'}</span><span class="gp" aria-hidden="true"></span></button><div class="guide-body"><div class="guide-in"><div class="guide-card"><a class="mapimg" href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="開啟大圖"><img alt="${esc(label)}" ${op?'src':'data-src'}="${esc(u)}" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.mapimg').hidden=true"></a><div class="mapimg-note">點圖片可開大圖放大；圖片需要網路才能載入。</div></div></div></div></div></div>`;
+  }).join('')}</div>`;
+}
 function mapNotes(s){
 
   if(!s.maps||!s.maps.length) return '';
@@ -5123,7 +5158,7 @@ function renderDay(){
 
     return `<div class="stop-wrapper${last?' last':''}${dr?' has-drive':''}"><div class="stop t-${s.type||'x'}" data-key="${esc(s.key)}">
 
-      <div class="timecol">${s.time?`<span class="time">${esc(s.time)}</span>`:''}${stayChip(s)}</div>
+      <div class="timecol">${s.time?`<span class="time">${esc(s.time)}</span>`:''}${s.timeTag?`<span class="time-tag">${esc(s.timeTag)}</span>`:''}${stayChip(s)}</div>
 
       <div class="railcol"><div class="node"></div></div>
 
@@ -5231,6 +5266,13 @@ function bindStopEl(el,s){
 
     });
 
+    el.querySelectorAll('[data-act="parkimg"]').forEach(b=>b.onclick=()=>{
+      const k=s.key+'#park'+b.dataset.i, o=!openGuides.has(k), box=b.closest('.guide');
+      o?openGuides.add(k):openGuides.delete(k);
+      box.classList.toggle('open',o); b.classList.toggle('open',o); b.setAttribute('aria-expanded',o);
+      const gh=b.querySelector('.gh'); if(gh) gh.textContent=o?'收合':'展開';
+      const im=box.querySelector('img'); if(o&&im&&!im.getAttribute('src')) im.src=im.dataset.src;
+    });
     const g=q('guide'); if(g) g.onclick=()=>{const o=!openGuides.has(s.key);o?openGuides.add(s.key):openGuides.delete(s.key);g.classList.toggle('open',o);g.closest('.guide').classList.toggle('open',o);g.setAttribute('aria-expanded',o);const gh=g.querySelector('.gh');if(gh)gh.textContent=o?'收合':'展開'};
 
 }
@@ -5263,7 +5305,9 @@ function stopCardInner(s){
 
         ${liveHtml(s)}
 
-        ${hasDetail?`<div class="guide${op?' open':''}"><div class="guide-sheet"><button type="button" class="guidebtn${op?' open':''}" data-act="guide" aria-expanded="${op}"><span class="gl">${esc(s.guideLabel||'Information')}</span><span class="gh">${op?'收合':'展開'}</span><span class="gp" aria-hidden="true"></span></button><div class="guide-body"><div class="guide-in"><div class="guide-card">${s.detail.map(r=>`<div class="row"><b>${esc(r[0])}</b>${linkify(r[1])}</div>`).join('')}${parkImgHtml(s)}</div></div></div></div></div>`:''}
+        ${parkImgNotes(s)}
+
+        ${hasDetail?`<div class="guide${op?' open':''}"><div class="guide-sheet"><button type="button" class="guidebtn${op?' open':''}" data-act="guide" aria-expanded="${op}"><span class="gl">${esc(s.guideLabel||'Information')}</span><span class="gh">${op?'收合':'展開'}</span><span class="gp" aria-hidden="true"></span></button><div class="guide-body"><div class="guide-in"><div class="guide-card">${s.detail.map(r=>`<div class="row"><b>${esc(r[0])}</b>${linkify(r[1])}</div>`).join('')}</div></div></div></div></div>`:''}
 
         ${mapNotes(s)}`;
 
@@ -5578,73 +5622,47 @@ function rmSchedule(st){
 }
 
 function rmLayout(st,W,H){
-
   const n=st.length, pad=26, PT=58, PB=24, MIN=30;
-
   const known=[]; st.forEach((s,i)=>{if(s.ll) known.push(i)});
-
   const P=new Array(n).fill(null);
-
   if(known.length<2){
-
     for(let i=0;i<n;i++){const u=n>1?i/(n-1):.5;P[i]=[pad+u*(W-2*pad),(PT+H-PB)/2+Math.sin(u*Math.PI*2)*((H-PT-PB)/2)*.8]}
-
     return P;
-
   }
-
-  /* 路線盡量鋪滿整張地圖：座標各軸獨立拉伸，再與「依序平均分布」混合，避免站點擠在同一角落 */
-
+  /* 方位正確：上＝北、右＝東。經緯度以「同一比例」縮放（不各軸拉伸），站點彼此的方位角因此維持正確，
+     距離只是大致比例；站點太近時，沿著彼此「真實方位」的方向推開，不改變相對方位。 */
   const k=Math.cos(33*Math.PI/180);
-
   const xs=known.map(i=>st[i].ll[1]*k), ys=known.map(i=>-st[i].ll[0]);
-
-  const nrm=a=>{const lo=Math.min(...a),r=Math.max(...a)-lo;return a.map(v=>r<.01?.5:(v-lo)/r)};
-
-  const rnk=a=>{const u=[...new Set(a.map(v=>+v.toFixed(3)))].sort((p,q)=>p-q);return a.map(v=>u.length>1?u.indexOf(+v.toFixed(3))/(u.length-1):.5)};
-
-  const ux=nrm(xs),uy=nrm(ys),rx=rnk(xs),ry=rnk(ys);
-
-  known.forEach((i,j)=>{P[i]=[pad+(.5*ux[j]+.5*rx[j])*(W-2*pad),PT+(.5*uy[j]+.5*ry[j])*(H-PT-PB)]});
-
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const bw=W-2*pad, bh=H-PT-PB, rx=Math.max(x1-x0,.04), ry=Math.max(y1-y0,.04);
+  const sc=Math.min(bw/rx,bh/ry), ox=pad+(bw-(x1-x0)*sc)/2, oy=PT+(bh-(y1-y0)*sc)/2;
+  known.forEach((i,j)=>{P[i]=[ox+(xs[j]-x0)*sc, oy+(ys[j]-y0)*sc]});
+  const G=new Array(n).fill(null); known.forEach(i=>{G[i]=P[i].slice()});
   for(let i=0;i<n;i++) if(!P[i]){
-
     const pk=known.filter(j=>j<i).pop(), nk=known.find(j=>j>i), sg=(i%2?1:-1);
-
     if(pk!=null&&nk!=null){
-
       const f=(i-pk)/(nk-pk), a=P[pk], b=P[nk], dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy)||1;
-
       P[i]=[a[0]+dx*f-dy/L*16*sg, a[1]+dy*f+dx/L*16*sg];
-
     }else if(pk!=null){const a=P[pk];P[i]=[a[0]+26*(i-pk),a[1]+16*sg*(i-pk)]}
-
     else{const b=P[nk];P[i]=[b[0]-26*(nk-i),b[1]+16*sg*(nk-i)]}
-
   }
-
-  for(let it=0;it<80;it++){
-
+  for(let it=0;it<120;it++){
     let moved=false;
-
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
-
       let dx=P[j][0]-P[i][0],dy=P[j][1]-P[i][1],d=Math.hypot(dx,dy);
-
-      if(d<MIN){if(d<.01){dx=1;dy=.3;d=1.044}const m=(MIN-d)/2/d;P[i][0]-=dx*m;P[i][1]-=dy*m;P[j][0]+=dx*m;P[j][1]+=dy*m;moved=true}
-
+      if(d<MIN){
+        const gi=G[i],gj=G[j];
+        if(gi&&gj){const gx=gj[0]-gi[0],gy=gj[1]-gi[1],gd=Math.hypot(gx,gy);if(gd>1e-6){dx=gx/gd;dy=gy/gd}}
+        else if(d<.01){dx=1;dy=.3}
+        const dd=Math.hypot(dx,dy)||1, m=(MIN-d)/2/dd;
+        P[i][0]-=dx*m;P[i][1]-=dy*m;P[j][0]+=dx*m;P[j][1]+=dy*m;moved=true;
+      }
     }
-
     P.forEach(p=>{p[0]=Math.min(W-pad+10,Math.max(pad-10,p[0]));p[1]=Math.min(H-PB+4,Math.max(PT,p[1]))});
-
     if(!moved)break;
-
   }
-
   return P;
-
 }
-
 function rmSegPath(P,i){
 
   const p1=P[i],p2=P[i+1],p0=P[i-1]||p1,p3=P[i+2]||p2;
@@ -5660,6 +5678,8 @@ function rmSegPath(P,i){
 }
 
 /* 今日路線地圖：依站點座標標示所在縣名（很淡的背景文字，放在路線與站點下方） */
+/* 今日路線地圖：右上角淡淡的「北」標記（地圖上方＝北方） */
+function rmNorth(W,H){return `<g class="rm-north" aria-hidden="true" transform="translate(${W-17},17)"><path d="M0 -7L3.4 2L0 0L-3.4 2Z"/><text y="12" text-anchor="middle">N</text></g>`}
 function rmPref(ll){
   const la=ll[0],lo=ll[1];
   if(la>=33.0) return lo<131.05?'福岡縣':'大分縣';
@@ -5838,7 +5858,7 @@ function renderRoute(){
 
     <div class="rm-head"><div><div class="eyebrow">ROUTE</div><div class="rm-title">今日路線</div></div><div class="rm-now" id="rmNow"></div></div>
 
-    <div class="rm-map"><svg id="rmSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="今天行程的示意地圖，指標停在目前預計所在的站點">${rmBg(d.date,W,H,pos)}${rmPrefLabels(st,pos,W,H)}<g class="rm-segs">${segs}</g><g class="rm-nodes">${nodes}</g>
+    <div class="rm-map"><svg id="rmSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="今天行程的示意地圖，指標停在目前預計所在的站點">${rmBg(d.date,W,H,pos)}${rmPrefLabels(st,pos,W,H)}${rmNorth(W,H)}<g class="rm-segs">${segs}</g><g class="rm-nodes">${nodes}</g>
 
       <g id="rmNext" class="rm-nextl"><rect rx="9" height="18"/><text y="12.8"></text></g>
 
@@ -6010,7 +6030,7 @@ function hotelParkRefs(name){
 
   const r=[];
 
-  if((pk.onsite||pk.hotelNav)&&h.nav) r.push(['飯店停車場',name,h.nav]);
+  if((pk.onsite||pk.hotelNav)&&h.nav) r.push(['飯店停車場',name,h.nav,pk.onsiteTag||'']);
 
   (pk.lots||[]).forEach(l=>{if(l.q) r.push(['合作停車場',l.name,l.q])});
 
@@ -6026,9 +6046,9 @@ function hpHtml(s){
 
   const g=[];
 
-  (s.refs||[]).forEach((r,i)=>{let x=g.find(y=>y.t===r[0]); if(!x){x={t:r[0],it:[]};g.push(x)} x.it.push([r[1],i])});
+  (s.refs||[]).forEach((r,i)=>{let x=g.find(y=>y.t===r[0]); if(!x){x={t:r[0],it:[],tag:''};g.push(x)} if(r[3]) x.tag=r[3]; x.it.push([r[1],i])});
 
-  return `<div class="hp-wrap"><button type="button" class="hotel-park in-card" data-act="hpark">${ic('car')}<span>停車資訊</span>${ic('chev')}</button>${g.map(x=>`<div class="hp-r"><div class="hp-gt">${esc(x.t)}</div><div class="hp-bs">${x.it.map(p=>`<button type="button" class="hp-go" data-act="ref" data-i="${p[1]}"><span>導航：${esc(p[0])}</span>${ic('go')}</button>`).join('')}</div></div>`).join('')}</div>`;
+  return `<div class="hp-wrap"><button type="button" class="hotel-park in-card" data-act="hpark">${ic('car')}<span>停車資訊</span>${ic('chev')}</button>${g.map(x=>`<div class="hp-r"><div class="hp-gt">${esc(x.t)}${x.tag?`<span class="hp-need">${esc(x.tag)}</span>`:''}</div><div class="hp-bs">${x.it.map(p=>`<button type="button" class="hp-go" data-act="ref" data-i="${p[1]}"><span>導航：${esc(p[0])}</span>${ic('go')}</button>`).join('')}</div></div>`).join('')}</div>`;
 
 }
 
@@ -6058,7 +6078,7 @@ function showHotelParking(name){
 
     if(pk.warn) html+=`<div class="note-block hp-warn">${esc(pk.warn)}</div>`;
 
-    if(pk.img) html+=`<a class="hp-img" href="${esc(pk.img)}" target="_blank" rel="noopener noreferrer"><img src="${esc(pk.img)}" alt="停車場示意圖" loading="lazy"></a>`;
+    if(pk.img) html+=`<a class="hp-img" href="${esc(pk.img)}" target="_blank" rel="noopener noreferrer"><img src="${esc(pk.img)}" alt="停車場示意圖" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`;
 
     html+=(pk.lots||[]).map(l=>`<section class="hp-lot"><div class="hp-name">${esc(l.name)}</div>${l.tag?`<div class="hp-tag">${esc(l.tag)}</div>`:''}${dl(l.rows||[])}${(l.bullets||[]).length?`<ul class="hp-list">${l.bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}${l.q?nb(l.q):''}</section>`).join('');
 
@@ -6192,13 +6212,18 @@ function addJumpBar(body,pfx){
 
 }
 
+/* 景點資訊：在每個景點下方補上停車資訊（有文字說明用說明；沒有就顯示導航的停車場名稱） */
+function parkRowHtml(s){
+  const txt=s.parking||((s.park&&s.park.label)?('導航至「'+s.park.label+'」'):'');
+  return txt?`<div><span class="k">停車</span>${linkify(txt)}</div>`:'';
+}
 function showInfo(){
 
   const secs=days().map((d,i)=>{
 
     const rows=d.all.concat(d.backup||[]).filter(s=>s.detail&&s.detail.length);
 
-    return rows.length?`<div class="attraction-section" id="info-d${i}"><div class="attraction-day pk-day"><span class="pk-n">Day ${i+1}</span><span class="pk-date">${fmtDate(d.date).replace('.','/')}（${esc(d.wd)}）</span><span class="pk-ttl">${esc(d.title)}</span></div>${rows.map(s=>`<div class="attraction-item">${thumbHtml(s)}<div class="attraction-name">${esc(plain(s.name))}${s.backup?'（備案）':''}</div><div class="attraction-details">${s.detail.map(r=>`<div><span class="k">${esc(r[0])}</span>${linkify(r[1])}</div>`).join('')}${parkImgHtml(s)}</div></div>`).join('')}</div>`:'';
+    return rows.length?`<div class="attraction-section" id="info-d${i}"><div class="attraction-day pk-day"><span class="pk-n">Day ${i+1}</span><span class="pk-date">${fmtDate(d.date).replace('.','/')}（${esc(d.wd)}）</span><span class="pk-ttl">${esc(d.title)}</span></div>${rows.map(s=>`<div class="attraction-item">${thumbHtml(s)}<div class="attraction-name">${esc(plain(s.name))}${s.backup?'（備案）':''}</div><div class="attraction-details">${s.detail.map(r=>`<div><span class="k">${esc(r[0])}</span>${linkify(r[1])}</div>`).join('')}${parkRowHtml(s)}${parkImgHtml(s)}</div></div>`).join('')}</div>`:'';
 
   }).join('');
 
@@ -6234,11 +6259,11 @@ const FOOD_FUKUOKA=[
 
   {id:"bread",no:"02",title:"人氣麵包店",cap:"6 間・附分店導航",items:[
 
-    {n:"AMAM DACOTAN",img:"https://tblg.k-img.com/restaurant/images/Rvw/326836/640x640_rect_bfc61822a96459130517ebc760eb52e5.jpg",tag:"六本松",d:"歐式鹹甜麵包、生乳包、漢堡肉麵包",navs:[["AMAM DACOTAN 六本松","AMAM DACOTAN 六本松 福岡"]]},
+    {n:"AMAM DACOTAN",img:"https://r2.uploads.tw/2026/12/tOdwlDXuLg.webp",tag:"六本松",d:"歐式鹹甜麵包、生乳包、漢堡肉麵包",navs:[["AMAM DACOTAN 六本松","AMAM DACOTAN 六本松 福岡"]]},
 
-    {id:"bk-dacomecca",n:"Dacomecca",img:"https://aileelife.com/wp-content/uploads/2026/08/IMG_9192-1024x683.jpg",tag:"博多站前",d:"AMAM DACOTAN 的姊妹店；炭烤香腸堡、明太子法國麵包、生乳包",navs:[["Dacomecca 博多站前","Dacomecca 博多駅前 福岡"]]},
+    {id:"bk-dacomecca",n:"Dacomecca",img:"https://r2.uploads.tw/2026/12/64J9cD9ifJ.webp",tag:"博多站前",d:"AMAM DACOTAN 的姊妹店；炭烤香腸堡、明太子法國麵包、生乳包",navs:[["Dacomecca 博多站前","Dacomecca 博多駅前 福岡"]]},
 
-    {id:"bk-fullfull",n:"The Full Full Hakata",img:"https://bobbytravel.tw/wp-content/uploads/2025/07/20250714011107_0_63fde0.jpg",tag:"五家門市",d:"博多名物明太法國麵包。其中博多或天神門市提供 LINE 預約。",rows:[["官方 LINE ID","@240rrhis"]],links:[["加入官方 LINE","https://line.me/R/ti/p/%40240rrhis"]],branches:[
+    {id:"bk-fullfull",n:"The Full Full Hakata",img:"https://r2.uploads.tw/2026/12/tcecYJPq8V.webp",tag:"五家門市",d:"博多名物明太法國麵包。其中博多或天神門市提供 LINE 預約。",rows:[["官方 LINE ID","@240rrhis"]],links:[["加入官方 LINE","https://line.me/R/ti/p/%40240rrhis"]],branches:[
 
       {n:"THE FULL FULL HAKATA（博多分店）",rows:[["營業時間","10:00～19:00（週二公休）"]],navs:[["博多分店","THE FULL FULL HAKATA 博多"]]},
 
@@ -6248,9 +6273,9 @@ const FOOD_FUKUOKA=[
 
     ]},
 
-    {id:"bk-painstock",n:"Pain Stock",img:"https://tblg.k-img.com/restaurant/images/Rvw/329930/640x640_rect_c660876f2bead35d9f3855d508de52aa.jpg",tag:"天神店・箱崎本店",d:"明太子法國麵包、歐式麵包＋咖啡",rows:[["營業時間","8:00–19:00（每週一，以及第一、第三週的週二休）"]],navs:[["天神店","PAIN STOCK 天神店 福岡"],["箱崎本店","PAIN STOCK 箱崎本店 福岡"]]},
+    {id:"bk-painstock",n:"Pain Stock",img:"https://r2.uploads.tw/2026/12/D6j56X0oua.webp",tag:"天神店・箱崎本店",d:"明太子法國麵包、歐式麵包＋咖啡",rows:[["營業時間","8:00–19:00（每週一，以及第一、第三週的週二休）"]],navs:[["天神店","PAIN STOCK 天神店 福岡"],["箱崎本店","PAIN STOCK 箱崎本店 福岡"]]},
 
-    {n:"BOUL'ANGE",img:"https://marukoblog.tw/wp-content/uploads/2025/01/BOULANGE%E7%A6%8F%E5%B2%A1-_1.jpg",tag:"博多站前",d:"酥脆可頌",navs:[["BOUL'ANGE 博多站前","BOUL'ANGE 博多駅 福岡"]]},
+    {n:"BOUL'ANGE",img:"https://r2.uploads.tw/2026/12/Msj7FRB8e4.webp",tag:"博多站前",d:"酥脆可頌",navs:[["BOUL'ANGE 博多站前","BOUL'ANGE 博多駅 福岡"]]},
 
     {n:"Loop a Bread（ループ・ア・ブレッド）",img:"https://www.nishitetsu.jp/nishitetsu_news/wp-content/uploads/2023/08/loop5.jpg",tag:"太宰府",rows:[["營業時間","8:00–17:00（週一、二休息）"]],navs:[["Loop a Bread 太宰府","ループ・ア・ブレッド 太宰府"]]}
 
@@ -6444,7 +6469,7 @@ const FOOD_KOKURA=[
 
 const FOOD_KUMAMOTO=[
 
-  {title:"櫻之馬場 城彩苑必吃美食",cap:"熊本城腳下・5 類必吃",links:[["城彩苑園內地圖（原網頁）","http://1592.jp/wp/wp-content/uploads/2016/11/ennaimap-2301.png"]],map:"http://1592.jp/wp/wp-content/uploads/2016/11/ennaimap-2301.png",items:[
+  {title:"櫻之馬場 城彩苑必吃美食",cap:"熊本城腳下・5 類必吃",links:[["城彩苑園內地圖（開大圖）","https://r2.uploads.tw/2026/12/dx6Q4rpDev.webp"]],map:"https://r2.uploads.tw/2026/12/dx6Q4rpDev.webp",items:[
 
     {n:"馬肉料理（菅乃屋）",d:"馬肉握壽司／刺身、馬肉可樂餅（炸丸子）、馬肉咖哩麵包與馬肉香腸，炸物外酥內嫩，生馬肉口感軟嫩且具在地特色。"},
 
