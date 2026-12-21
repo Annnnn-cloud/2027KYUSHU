@@ -55,17 +55,13 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg);}
 
 *{box-sizing:border-box;}html,body{margin:0;padding:0;}
 
-body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;}
-
-::selection{}button{font-family:inherit;}
+body{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden;}button{font-family:inherit;}
 
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;flex:none;}
 
 .wrap{max-width:640px;margin:0 auto;background:var(--bg);overflow-x:hidden;}
 
-@media(min-width:700px){html{}.wrap{box-shadow:0 0 0 1px var(--line);}}
-
-.eyebrow,.k{}
+@media(min-width:700px){.wrap{box-shadow:0 0 0 1px var(--line);}}
 
 .k{
   margin-right:.6em;
@@ -73,7 +69,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .k:not(:first-child){
   margin-left:1em;
 }
-
 
 
 /* ===== Cover ===== */
@@ -94,44 +89,25 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 
 .cover h1 span{display:block;}
 
-.cover .rule{}
-
-.cover-places{}
-
-.cover .title{}
-
 .cover-bot{display:flex;justify-content:space-between;gap:14px;}
 
 .cover-bot .cover-row{letter-spacing:.14em;}
 
-.a2sq{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-
-.a2sq svg.i{}.a2sq:active{transform:scale(.96);}
+.a2sq{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}.a2sq:active{transform:scale(.96);}
 
 .a2sq span{display:block;text-align:center;}
 
 
-
 /* ===== Family switch ===== */
-
-.famsw{}
 
 .famsw-row{display:grid;grid-template-columns:1fr 1fr;}
 
 .fam{cursor:pointer;-webkit-tap-highlight-color:transparent;}
 
-.fam.on{}
-
-
-
-
 
 .concierge{display:grid;grid-template-columns:repeat(5,1fr);padding:4px 10px;border-bottom:1px solid var(--line);}
 
 .iconbtn-top{display:flex;flex-direction:column;align-items:center;padding:12px 0 10px;background:none;border:0;cursor:pointer;}
-
-.iconbtn-top svg{}.iconbtn-top:active{}
-
 
 
 /* ===== Sticky tabs ===== */
@@ -142,22 +118,15 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 
 .minifam button{cursor:pointer;-webkit-tap-highlight-color:transparent;}
 
-.minifam button.on{}
-
 .tabs{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}.tabs::-webkit-scrollbar{display:none;}
 
 .tab{flex:none;position:relative;text-align:center;cursor:pointer;color:var(--soft);}
-
-.tab .wd{}
-
-.tab .num{}
 
 .tab.selected{color:var(--ink);}.tab.selected::after{content:"";position:absolute;}
 
 .tab.today::before{content:"";position:absolute;top:8px;right:10px;width:6px;height:6px;border-radius:50%;}
 
 .backtoday{display:none;cursor:pointer;}.backtoday.show{display:block;}
-
 
 
 /* ===== Day head ===== */
@@ -169,22 +138,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .daydate{color:var(--soft);}
 
 
-
-
-
-
-
-
-
-
-
 .overview{margin:26px var(--s) 0;}
 
 .ovgrid{display:grid;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);}
 
 .ov{min-width:0;}.ov+.ov{border-left:1px solid var(--line);}
 
-.ov .k{color:var(--soft);}.ov .v{}.ov .s{color:var(--soft);}
+.ov .k{color:var(--soft);}.ov .s{color:var(--soft);}
 
 .hotel-info{margin:20px var(--s) 0;padding:14px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;cursor:pointer;}
 
@@ -195,7 +155,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .insurance-reminder a,.lnk{color:var(--sage-d);text-decoration:underline;text-underline-offset:3px;}
 
 .sec{margin:42px var(--s) 0;}.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;gap:10px;}.sec-h .p{font-size:11.5px;color:var(--soft);letter-spacing:.1em;}
-
 
 
 /* ===== Timeline ===== */
@@ -219,21 +178,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .stop.t-flex .node{border-style:dashed;border-color:var(--mute);}
 
 
-
-
-
-
-
 .timecol{display:flex;flex-direction:column;align-items:flex-start;gap:7px;}
-
-
-
-
-
-
-
-
-
 
 
 .stay{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:40px;padding:6px 0 5px;border-radius:5px;background:var(--sage-l);color:var(--sage-d);}
@@ -243,7 +188,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .stay-v{letter-spacing:0;}.stay-v small{margin-left:1px;}
 
 
-
 .card{padding:0 0 30px 12px;min-width:0;}
 
 .card-head{align-items:flex-start;gap:var(--space-3);}.card-text{flex:1;}
@@ -251,7 +195,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .thumb{flex:none;width:84px;height:84px;margin-top:2px;border:1px solid var(--line);border-radius:6px;background:var(--sage-l);overflow:hidden;}
 
 .thumb img{display:block;width:100%;height:100%;object-fit:cover;}.thumb[hidden]{display:none;}
-
 
 
 @media(max-width:360px){.thumb{width:68px;height:68px;}}
@@ -265,7 +208,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .pill.flex{background:transparent;color:var(--mute);border:1px dashed var(--line2);}
 
 .tag{font:500 10px/1.6 var(--sans);color:var(--soft);}
-
 
 
 .name{font:500 17.5px/1.5 var(--serif);letter-spacing:.03em;word-break:break-word;}
@@ -284,39 +226,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 
 .go{display:inline-flex;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 
-.go svg.i{}.go:active{}
-
-
-
-.stop.t-flex .go{}
-
 .guidebtn{margin-top:12px;}
-
-.guidebtn svg.i{}.guidebtn.open{}
 
 .altgo{display:inline-flex;align-items:center;margin-top:10px;cursor:pointer;}
 
 .guide-body{margin-top:14px;border-left:3px solid var(--peach);font-size:13px;line-height:1.9;color:var(--ink2);}
 
 .guide-body[hidden]{display:none!important;}
-
-.guide-body .row{
-  display:grid;
-  grid-template-columns:64px minmax(0,1fr);
-  column-gap:var(--space-2);
-  align-items:start;
-  margin-bottom:4px;
-  white-space:pre-line;
-}
-
-.guide-body .row b{
-  font-weight:500;
-  color:var(--sage-d);
-  margin-right:0;
-  letter-spacing:.1em;
-  font-size:12px;
-  text-align:center;
-}
 
 .guide-body .src{font-size:11.5px;color:var(--soft);}
 
@@ -331,13 +247,11 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .drive-val svg.i{width:18px;height:18px;}
 
 
-
 /* ===== Day notes ===== */
 
 .daynotes{padding:16px 18px 10px;background:var(--butter);border-radius:var(--rad);font-size:13px;line-height:1.85;color:var(--ink2);}
 
 .daynotes ul{margin:6px 0 0;padding-left:18px;}.daynotes li{margin-bottom:4px;}
-
 
 
 /* ===== Map ===== */
@@ -353,8 +267,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .maptools{display:flex;gap:10px;margin:10px 0 0;flex-wrap:wrap;}
 
 .maptools button{border:1px solid var(--line2);border-radius:6px;background:var(--paper);color:var(--ink2);font:500 11.5px var(--sans);letter-spacing:.1em;cursor:pointer;}
-
-.leaflet-tile-pane{}
 
 .leaflet-popup-content-wrapper{border-radius:6px;}.leaflet-popup-content{font:400 12.5px/1.5 var(--sans);margin:10px 14px;}
 
@@ -379,11 +291,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .mapfail{padding:60px 20px;text-align:center;color:var(--soft);font-size:13px;}
 
 
-
 .footnote{padding:30px var(--s) 56px;text-align:center;font-size:11px;line-height:1.9;letter-spacing:.06em;color:var(--soft);}
 
 .footnote::before{content:"";display:block;}
-
 
 
 /* ===== Modals ===== */
@@ -422,19 +332,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
   margin-bottom:2px;
 }
 
-.attraction-details div:has(>.k){
-  display:grid;
-  grid-template-columns:64px minmax(0,1fr);
-  column-gap:var(--space-2);
-  align-items:start;
-}
-
-.attraction-details .k{
-  color:var(--rose);
-  margin-left:0;
-  text-align:center;
-}
-
 .attraction-details{
   white-space:pre-line;
 }
@@ -459,8 +356,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 
 .hotel-act{margin-top:18px;}
 
-.a2-lead{}
-
 .a2-steps{list-style:none;margin:6px 0 0;padding:0;counter-reset:a;}
 
 .a2-steps li{position:relative;counter-increment:a;padding:16px 0 16px 38px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.85;color:var(--soft);}
@@ -470,7 +365,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 .a2-steps li b{display:block;font:500 15px/1.6 var(--serif);letter-spacing:.04em;color:var(--ink);margin-bottom:2px;}
 
 .a2-steps svg.sh{display:inline-block;vertical-align:-4px;width:17px;height:17px;color:var(--ink);}
-
 
 
 /* ===== Packing ===== */
@@ -501,13 +395,9 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 
 .pack-tip-lead{margin:12px 0 0;font-size:13px;line-height:1.6;color:var(--ink2);}
 
-.tax-tip{}
-
 .tax-tip .pack-tip-title,.tax-tip .pack-tip-sub{color:var(--butter-d);}
 
 .tax-tip .pack-tip-title em::after{border-color:var(--butter-d);}
-
-.tax-tip .pack-tip-body{}
 
 .tax-list,.tax-links{list-style:none;padding-left:0!important;}
 
@@ -523,8 +413,6 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 
 .pack-box{flex:none;position:relative;width:20px;height:20px;margin-top:2px;border:1px solid var(--line2);border-radius:4px;background:var(--paper);}
 
-.pack-item input:checked+.pack-box{}
-
 .pack-item input:checked+.pack-box::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);}
 
 .pack-item input:checked~.pack-txt{color:var(--soft);}
@@ -536,26 +424,14 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
 
 
-
 /* ===== K2 theme: V12 typography + soft washi palette ===== */
 
 body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 
-@media(min-width:700px){html{}}
-
 .eyebrow,.k{font:500 10.5px/1.4 var(--sans);letter-spacing:.26em;}
-
-.leaflet-tile-pane{}
-
-.modal-bg{}
-
 
 
 /* cover */
-
-.cover{}
-
-.cover::after{}
 
 .cover-sun{stroke:var(--coral);stroke-width:.35;opacity:.55;}
 
@@ -572,21 +448,9 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .a2sq{font:600 11.5px/1.25 var(--sans);}
 
 
-
 /* family switch / nav / tabs */
 
-.fam{}
-
-.minifam button{}
-
-.iconbtn-top{}
-
-.tab .wd{}
-
 .tab .num{font-feature-settings:"lnum";}
-
-.tab.selected::after{}
-
 
 
 /* day head */
@@ -596,19 +460,12 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .daydate{font:italic 500 17px var(--disp);letter-spacing:.08em;font-feature-settings:"lnum";}
 
 
-
-
-
 .ov .v{font:500 30px/1.1 var(--disp);font-feature-settings:"lnum";}
-
-.ov .s{}
-
 
 
 /* timeline */
 
 .time{font:500 18px/1.3 var(--disp);font-feature-settings:"lnum";}
-
 
 
 .stay-k{font:500 9px/1 var(--sans);}
@@ -621,12 +478,8 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 
 .tag{font-size:10.5px;letter-spacing:.2em;}
 
-.go{}
-
-
 
 .stop.t-flex .note,.pill.flex,.altgo,.maplegend li.miss{color:var(--soft);}
-
 
 
 /* map */
@@ -638,11 +491,9 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .maplegend .n.main{color:#fff;}.maplegend .n.flex{line-height:18px;}
 
 
-
 /* modals / lists */
 
 .a2-steps li::before{font:500 22px/1.4 var(--disp);font-feature-settings:"lnum";}
-
 
 
 /* ===== K4: one unified button system on top of K2 (hand-drawn kept to a few illustrations) ===== */
@@ -652,31 +503,15 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .fam,.minifam button,.tab,.iconbtn-top,.go,.guidebtn,.altgo,.maptools button,.modal-close,.hotel-info,.a2sq,.backtoday{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 
 
-
 /* family switch: clean two-segment selector */
-
-.famsw{}
-
-.famsw-row{}
 
 .fam{font:600 20px/1 var(--disp);
 
  }
 
-.fam.on{}
-
-.fam:active{}
-
-@media(hover:hover){}
-
-.minifam{}
-
 .minifam button{
 
  transition:background-color .28s ease,color .28s ease,border-color .28s ease;}
-
-
-
 
 
 /* day tabs: quiet soft-sage selection */
@@ -684,8 +519,6 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .tab{isolation:isolate;transition:color .2s ease;}
 
 .tab.selected .num{font-weight:600;}
-
-.tab.selected .wd{}
 
 .tab.selected::after{left:4px;right:4px;top:5px;bottom:5px;height:auto;z-index:-1;border-radius:var(--rad);}
 
@@ -698,7 +531,6 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .backtoday:active{background:var(--sage-l);}
 
 
-
 /* primary: GO */
 
 .go{min-width:92px;height:44px;padding:0 18px;justify-content:center;gap:var(--space-2);border:1px solid var(--acc);border-radius:var(--rad);background:var(--acc);color:var(--paper-white);
@@ -709,22 +541,10 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 
 .go:active{transform:scale(.97);box-shadow:none;opacity:1;}
 
-@media(hover:hover){.go:hover{}}
-
-
 
 .stop.t-flex .go{background:var(--paper);border-color:var(--sage);color:var(--sage-d);box-shadow:none;}
 
 .stop.t-flex .go:active{background:var(--sage-l);}
-
-
-
-
-
-
-
-
-
 
 
 /* secondary: guide toggle, map tools */
@@ -732,8 +552,6 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .guidebtn,.maptools button{border:1px solid var(--line2);border-radius:var(--rad);background:var(--paper);color:var(--ink);font:500 12px var(--sans);letter-spacing:.14em;
 
  transition:background-color .25s ease,border-color .25s ease;}
-
-.guidebtn{}
 
 .guidebtn svg.i{width:12px;height:12px;stroke-width:2.2;color:var(--sage-d);transition:transform .3s cubic-bezier(.3,.9,.4,1);}
 
@@ -746,7 +564,6 @@ body{font:400 14px/1.8 var(--sans);letter-spacing:.02em;}
 .guidebtn:active,.maptools button:active{background:var(--sage-l);}
 
 @media(hover:hover){.guidebtn:hover,.maptools button:hover{border-color:var(--sage);}}
-
 
 
 /* tertiary: alternative route (text + line icon) */
@@ -772,17 +589,7 @@ a.altgo{text-decoration:none;}
 .altgo:active{background:var(--sage-l);}
 
 
-
 /* check-in: outline -> soft green with a clear tick */
-
-
-
-
-
-
-
-
-
 
 
 /* utility buttons: one calm outline-circle icon style */
@@ -792,10 +599,6 @@ a.altgo{text-decoration:none;}
 .iconbtn-top svg{box-sizing:content-box;width:22px;height:22px;padding:10px;stroke-width:1.3;border:1px solid var(--line2);border-radius:50%;transition:background-color .2s ease,border-color .2s ease;}
 
 .iconbtn-top:active{opacity:1;}
-
-.iconbtn-top:active svg{}
-
-@media(hover:hover){.iconbtn-top:hover svg{}}
 
 .hotel-info{min-height:56px;transition:opacity .15s ease;}
 
@@ -808,7 +611,6 @@ a.altgo{text-decoration:none;}
 .pack-box{transition:background-color .2s ease,border-color .2s ease;}
 
 
-
 /* the few hand-drawn touches: a light pencil line under section titles, one sprig in the footer */
 
 .sec-h .eyebrow{display:inline-block;padding-bottom:5px;background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%206'%20preserveAspectRatio='none'%3E%3Cpath%20d='M1%203.2C14%201.2%2030%204.6%2050%202.8S85%202.6%2099%203.6'%20fill='none'%20stroke='%23CDB0AD'%20stroke-width='1.3'%20stroke-linecap='round'%20vector-effect='non-scaling-stroke'%20opacity='.7'/%3E%3C/svg%3E") left bottom/100% 4px no-repeat;}
@@ -818,10 +620,7 @@ a.altgo{text-decoration:none;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;}}
 
 
-
 /* ===== K5 refinements: editorial cover, family selector, home-screen identity ===== */
-
-.cover{}
 
 .cover::after{height:5px;}
 
@@ -831,18 +630,9 @@ a.altgo{text-decoration:none;}
 
 .cover>div{z-index:1;}
 
-.cover h1{}
-
-.cover h1 span{}
-
 .cover .title{margin-top:2px;}
 
 .cover-places{position:relative;z-index:2;}
-
-.cover-row{}
-
-.a2sq{}
-
 
 
 .famsw{padding:19px var(--s) 9px;}
@@ -853,16 +643,6 @@ a.altgo{text-decoration:none;}
 
 .fam{font-family:var(--sans);letter-spacing:.08em;text-indent:0;}
 
-.fam .fam-en{}
-
-.fam small{}
-
-.fam.on{}
-
-.fam.on small{}
-
-.fam:active{}
-
 @media(hover:hover){.fam:not(.on):hover{background:var(--sage-l);}}
 
 .minifam{gap:6px;padding-left:10px;padding-right:8px;}
@@ -871,8 +651,7 @@ a.altgo{text-decoration:none;}
 
 .minifam button.on{color:var(--paper-white);}
 
-@media(max-width:360px){.fam .fam-en{}.fam small{}.cover-places{font-size:14px;}}
-
+@media(max-width:360px){.cover-places{font-size:14px;}}
 
 
 /* ===== 每日行程概覽（景點資訊視窗最上方） ===== */
@@ -909,9 +688,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .ov-copy:active{background:var(--sage-l);}
 
-.ov-day{}
-
-
 
 .ov-date{background:var(--butter);}
 
@@ -931,8 +707,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .ov-chip small{color:var(--rose);margin-left:3px;letter-spacing:.04em;}
 
-.ov-sep{}
-
 
 /* ===== 原始 CSS 區塊 02：family-button-inspired-style（保留原順序） ===== */
 
@@ -949,8 +723,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .fam .fam-en,.fam small{position:relative;z-index:3;display:block;text-align:left;transition:color .3s ease;}
 
-.fam .fam-en{}
-
 .fam small{white-space:nowrap;}
 
 .fam.on{border-color:#4F6B49;color:#fff;}
@@ -959,15 +731,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .fam.on::before{left:20px;}
 
-.fam.on .fam-en{}
-
-.fam.on small{}
-
 .fam:active{opacity:1;transform:translateY(1px);}
 
 @media(hover:hover){
-
- .fam:not(.on):hover{}
 
  .fam:not(.on):hover::after{width:100%;height:100%;border-radius:11px;}
 
@@ -975,11 +741,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
  .fam:not(.on):hover .fam-en,.fam:not(.on):hover small{color:#fff;}
 
- .fam.on:hover::after{}
-
 }
 
-@media(max-width:360px){.famsw-row{gap:var(--space-2);}.fam{}.fam::after{width:36px;height:36px;}.fam::before{left:13px;}.fam .fam-en{font-size:11px;letter-spacing:.1em;}.fam small{letter-spacing:.025em;}.fam.on::before{left:17px;}}
+@media(max-width:360px){.famsw-row{gap:var(--space-2);}.fam::after{width:36px;height:36px;}.fam::before{left:13px;}.fam .fam-en{font-size:11px;letter-spacing:.1em;}.fam small{letter-spacing:.025em;}.fam.on::before{left:17px;}}
 
 @media(prefers-reduced-motion:reduce){.fam,.fam::before,.fam::after,.fam span,.fam small{transition:none!important;}}
 
@@ -1003,14 +767,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 /* cover palette: refined ivory-to-blush, dusty rose, champagne accent */
 
-.cover{}
-
-.cover::after{}
-
-.cover h1 span{}
-
-.cover .rule{}
-
 /* add-to-home button: cream with soft coffee border */
 
 .a2sq{font-weight:400;letter-spacing:.1em;}
@@ -1020,47 +776,11 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .a2sq svg.i{stroke-width:1.3;}
 
 
-
 /* ===== Family title row above the dates ===== */
 
 .famtitle{font-feature-settings:"lnum";}
 
-.famtitle b{}
-
-.famtitle span{}
-
 .tabs{padding:0 8px;}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /* ===== rev-3 ===== */
@@ -1072,34 +792,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .famtitle span{color:var(--mute);}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 .fam,.fam.on{border:0;}
 
 .fam{box-shadow:none;}
-
-.fam.on{}
 
 .parkline{display:flex;align-items:center;margin-top:6px;font:400 11.5px/1.5 var(--sans);letter-spacing:.04em;}
 
@@ -1119,13 +814,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 /* ===== rev-4: 景點資訊改為「展開列」（與彈出視窗按鈕區隔） ===== */
 
-.guide{}
-
 .guidebtn{margin:0;border-radius:0;text-align:left;cursor:pointer;transition:none;}
-
-.guidebtn .gl{}
-
-.guidebtn .gh{}
 
 .guidebtn .gp{position:relative;}
 
@@ -1134,12 +823,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .guidebtn .gp::after{transform:rotate(90deg);}
 
 .guidebtn.open{background:none;border-top-color:var(--sage);}
-
-.guidebtn.open .gl{}
-
-.guidebtn.open .gp{}
-
-.guidebtn.open .gp::before,.guidebtn.open .gp::after{}
 
 .guidebtn.open .gp::after{transform:rotate(0);}
 
@@ -1171,8 +854,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .guide{position:relative;display:block;max-width:100%;margin-top:14px;transform-origin:left center;}
 
-.guide.open{}
-
 .guide-sheet{position:relative;overflow:hidden;border-radius:2px;}
 
 .guide::after{content:"";position:absolute;right:0;bottom:0;pointer-events:none;}
@@ -1183,31 +864,21 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .guidebtn{display:flex;align-items:center;width:100%;height:36px;padding:0 14px;border:0;border-top:0;background:none;white-space:nowrap;}
 
-.guidebtn .gl{}
-
 .guidebtn .gh{display:none;}
 
 .guide.open .guidebtn{height:44px;padding:0 16px;}
 
 .guide.open .guidebtn .gh{display:inline;}
 
-.guidebtn .gp{}
-
 .guidebtn .gp::before,.guidebtn .gp::after{width:12px;height:1.5px;margin:-.75px 0 0 -6px;background:#8A6D1F;}
 
 .guidebtn.open,.guidebtn:active,.guidebtn:hover{background:none;border-top:0;border-left:0;border-right:0;}
-
-.guidebtn.open .gl{}
 
 .guidebtn.open .gp{border:0;}
 
 .guidebtn.open .gp::before,.guidebtn.open .gp::after{background:#8A6D1F;}
 
 .guide-card{margin:0;border-radius:0;}
-
-.guide-card .row{margin:0;}
-
-.guide-card .row b{}
 
 @media(prefers-reduced-motion:reduce){.guide,.guide::before{transition:none!important;}}
 
@@ -1217,43 +888,17 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .guide.open{transform:none;}
 
-.guide-sheet{}
-
-.guide::after{}
-
-.guide::before{}
-
 .guidebtn{color:#6F4448;font:500 13px var(--serif);letter-spacing:.22em;}
 
 .guidebtn .gl{color:#6F4448;}
 
 .guidebtn .gh{font:italic 400 12px var(--disp);letter-spacing:.16em;}
 
-.guide.open .guidebtn{}
-
-.guidebtn .gp::before,.guidebtn .gp::after,.guidebtn.open .gp::before,.guidebtn.open .gp::after{}
-
 .guidebtn.open .gl{color:#6F4448;}
-
-.guide-card{}
-
-.guide-card .row b{font:500 12.5px var(--serif);}
 
 /* ===== rev-7: 更淡的低飽和底色、圓圈細線符號移到左側 ===== */
 
-.guide{}
-
 .guide.open{width:100%;}
-
-.guide-sheet{}
-
-.guide::after{}
-
-.guide.open .guidebtn{}
-
-.guide-card{}
-
-.guide::before{}
 
 .guidebtn{gap:10px;}
 
@@ -1265,33 +910,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .guidebtn.open .gp{background:none;border-color:rgba(142,84,89,.5);}
 
-.guidebtn:active .gp{}
-
-.guide-card .row b{font-size:11.5px;letter-spacing:.12em;}
-
 /* ===== rev-8: 景點資訊便條改奶茶色 ===== */
-
-.guide-sheet{}
-
-.guide::after{}
-
-.guide::before{}
-
-.guidebtn,.guidebtn .gl,.guidebtn.open .gl{}
-
-.guidebtn .gh{}
-
-.guide.open .guidebtn{}
-
-.guidebtn .gp,.guidebtn.open .gp{}
-
-.guidebtn .gp::before,.guidebtn .gp::after,.guidebtn.open .gp::before,.guidebtn.open .gp::after{}
-
-.guidebtn:active .gp{}
-
-.guide-card{}
-
-.guide-card .row b{}
 
 /* ===== Information 便簽：手機閱讀空間優化 ===== */
 
@@ -1299,30 +918,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
   padding:6px 8px 22px 0;
 }
 
-.guide.open .guide-body .row{
-  display:grid;
-  grid-template-columns:44px minmax(0,1fr);
-  column-gap:6px;
-  align-items:start;
-  margin:0;
-  white-space:pre-line;
-}
-
-.guide.open .guide-card .row b{
-  margin:0;
-  text-align:center;
-}
-
-
 /* K6: compact cover, title moved to bottom row, slimmer family buttons */
 
 .cover{padding-bottom:18px;}
-
-.cover h1{}
-
-.cover h1 span{}
-
-.cover .rule{}
 
 .cover-places{margin-top:0;}
 
@@ -1330,16 +928,11 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .cover-bot .title{margin:0;padding-bottom:2px;font:500 15px/1.4 var(--serif);letter-spacing:.14em;}
 
-.a2sq{}
-
-.a2sq svg.i{}
-
 .fam{min-height:68px;padding-top:11px;padding-bottom:11px;}
 
 @media(max-width:360px){.fam{min-height:65px;}}
 
 @media(max-width:380px){.cover-places{letter-spacing:.22em;gap:6px 9px;}.cover-places i{width:12px;}}
-
 
 
 /* V03 SAKURA HERITAGE — Sakura White #F5F1EA / Plum Brown #55433F / Dusty Rose var(--rose-line) / Pale Gray Green #B5BBAA */
@@ -1355,11 +948,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .modal-bg{background:rgba(70,52,48,.45);}
 
 
-
-
-
-
-
 /* cover */
 
 .cover{background:linear-gradient(150deg,#FAF7F2 0%,#F5F1EA 50%,#EEE5DC 100%);}
@@ -1368,15 +956,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .cover h1{color:#55433F;}
 
-.cover h1 span{}
-
-.cover .rule{}
-
 .cover-row{color:#70605B;}
-
-.cover-places{}
-
-.cover-places i{}
 
 .a2sq{background:#FBF8F3;color:#64524D;border:1px solid #D9C6C3;box-shadow:0 4px 12px -8px rgba(85,67,63,.3);}
 
@@ -1385,22 +965,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .fam{color:#70605B;}
 
 
-
-.fam small{}
-
-
-
 .fam.on{background:#FBF8F3;}
-
-.fam.on::after{}
-
-.fam.on .fam-en{}
-
-.fam.on small{}
-
-@media(hover:hover){.fam.on:hover::after{}}
-
-.minifam button.on{}
 
 /* concierge icons */
 
@@ -1427,23 +992,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 /* next stop */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* buttons / timeline */
 
 .go{box-shadow:0 1px 2px rgba(60,44,40,.22);}
@@ -1451,9 +999,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .go:active{background:#43342F;}
 
 @media(hover:hover){.go:hover{background:#6A5651;}}
-
-
-
 
 
 .stop.t-flex .name{color:var(--soft);}
@@ -1476,16 +1021,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 /* guide note */
 
-.guide-sheet{}
-
-.guide{}
-
-.guide.open{}
-
-.guide::before{}
-
-.guide::after{}
-
 .guidebtn,.guidebtn .gl,.guidebtn.open .gl{color:#55433F;}
 
 .guidebtn .gh{color:#8A7A74;}
@@ -1498,19 +1033,12 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .guidebtn:active .gp{background:rgba(85,67,63,.1);}
 
-.guide-card{}
-
-.guide-card .row b{color:#84635F;}
-
-
 
 /* ===== V03.1 Sage Accent: sage var(--sage-strong) = selected family; plum = Next Stop; dusty rose = small accents ===== */
 
 .fam{background:#EBE6DC;}
 
 .fam .fam-en{color:#55433F;}
-
-.fam small{}
 
 .fam::after{background:#8F9886;}
 
@@ -1519,8 +1047,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .fam.on{box-shadow:0 4px 12px rgba(70,93,78,.24);}
 
 .fam.on .fam-en{color:#FFFFFF;}
-
-.fam.on small{}
 
 @media(hover:hover){.fam:not(.on):hover{border-color:#7F8A75;box-shadow:0 4px 12px rgba(85,67,63,.10);}.fam:not(.on):hover::after{background:#7F8A75;}.fam.on:hover::after{background:#3A4E41;}}
 
@@ -1535,38 +1061,18 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 /* next stop: keep plum, neutral warm-ivory outlines (no green / pink) */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* dusty-rose small accents */
 
 .pill.flex{border-color:var(--rose-line);}
-
 
 
 .guide-sheet{background:#EDE7DC;}
 
 /* ===== 景點資訊便箋：視覺微調（僅樣式，動畫與結構不變） ===== */
 
-.guide-card{}
-
 .guide-sheet{clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);}
 
 .guide::after{width:11px;height:11px;background:linear-gradient(135deg,#E2D6C8 50%,transparent 50%);}
-
-.guide{}
-
-.guide.open{}
 
 .guide::before{background:rgba(222,200,172,.62);}
 
@@ -1579,7 +1085,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .guide:not(.open) .guidebtn .gp{width:13px;height:13px;}
 
 .guide:not(.open) .guidebtn .gp::before,.guide:not(.open) .guidebtn .gp::after{width:6px;margin-left:-3px;}
-
 
 
 /* ===== Animated cover scene (inspired by the Hokkaido journal recording) ===== */
@@ -1685,7 +1190,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 }
 
 
-
 /* 航班圖示：紙飛機尖端貼近邊界，筆畫會被裁切，改為允許溢出 */
 
 #flightBtn .ibc{display:flex;align-items:center;justify-content:center;width:44px;height:44px;box-sizing:border-box;border:1px solid #DACDC1;border-radius:50%;background:#FBF8F3;color:#64524D;transition:background-color .2s ease,border-color .2s ease;}
@@ -1703,7 +1207,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .tax-linkrow a{margin-right:2px;}
 
 .tax-linkrow i{font-style:normal;color:var(--mute);margin:0 6px;}
-
 
 
 /* ===== 停車資訊／醫療應急資訊：配色與文字層次微調 =====
@@ -1759,7 +1262,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .med-warn{margin:6px 0;padding-left:10px;border-left:2px solid var(--rose-line);}
 
 
-
 /* ===== 景點資訊：同步配色與文字層次 ===== */
 
 #infoModal h2{color:#55433F;}
@@ -1771,8 +1273,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 #infoModal .attraction-name{color:#55433F;font-weight:600;}
 
 #infoModal .attraction-details{color:#70605B;}
-
-#infoModal .attraction-details .k{color:#8E6E69;font-weight:500;}
 
 #infoModal .lnk,#infoModal .attraction-details a{color:var(--sage-strong);text-decoration-color:#B5BBAA;}
 
@@ -1801,7 +1301,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .backup-card .go{background:var(--paper);border-color:var(--sage);color:var(--sage-d);box-shadow:none;}
 
 .backup-card .go:active{background:var(--sage-l);}
-
 
 
 /* ===== 家庭切換按鈕：三層文字（中文提示／英文名稱／日期）=====
@@ -1833,7 +1332,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 @media(prefers-reduced-motion:reduce){.fam .fam-arr{animation:none;}}
 
 
-
 /* ===== 停車導航：標示放大一點、備案停車場收合展開 ===== */
 
 .parkline{gap:var(--space-2);font-size:var(--fs-body);line-height:1.55;color:var(--ink2);}
@@ -1855,7 +1353,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .parkalt-item{margin-top:6px;max-width:100%;font-size:12px;letter-spacing:.06em;}
 
 .parkalt-item span{min-width:0;}
-
 
 
 /* ===== 每日行程概覽：側邊日期方格（縮小）＋行程以箭頭連接 ===== */
@@ -1892,7 +1389,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .ov .s{font-size:11px;margin-top:2px;}
 
 
-
 /* 當日路線地圖：飯店圓點（不標號碼） */
 
 .map-hotel-marker{width:18px;height:18px;border-radius:50%;background:#F5F1EA;border:4px solid #55433F;box-sizing:border-box;box-shadow:0 1px 3px rgba(0,0,0,.3);}
@@ -1910,18 +1406,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .card-text{min-width:0;}
 
 
-
-
-
 .stop .card{transition:opacity .25s ease;}
-
-
-
-
-
-
-
-
 
 
 /* ===== 原始 CSS 區塊 04：v18-concierge（保留原順序） ===== */
@@ -2034,19 +1519,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 /* ===== V25：頂部統計列精簡版（兩行：標籤＋數值／完整說明） ===== */
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 .ovgrid{grid-template-columns:1.1fr 1.05fr 1fr;}
 
 .ovgrid .ov{display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:baseline;padding:8px 0 7px;min-width:0;white-space:nowrap;}
@@ -2066,10 +1538,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 
 /* ===== V26：當日大標題移到 ITINERARY 下方，縮小字級 ===== */
-
-
-
-
 
 
 /* ===== 原始 CSS 區塊 07：v27-driverow（保留原順序） ===== */
@@ -2096,7 +1564,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .dr-v{color:#A99C95;font-weight:500;}
 
 .dr-n{font-size:11px;color:#A99C95;letter-spacing:.02em;}
-
 
 
 .name-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;}
@@ -2182,10 +1649,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .mapimg img{display:block;width:100%;height:auto;}
 
 .mapimg-note{margin-top:8px;font-size:11px;line-height:1.6;color:var(--soft);letter-spacing:.04em;}
-
-.guide.imgmap{}
-
-.guide.imgmap.open{}
 
 .guide.imgmap .guide-sheet{background:#E7DAC6;}
 
@@ -2310,7 +1773,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .fd-chips{position:static;margin:0 0 12px;padding:0;overflow-x:auto;}
 
 
-
 .fd-group{margin:16px 0 0;padding-bottom:6px;border-bottom:1px solid #D6CBBE;font:600 11.5px/1.6 var(--sans);letter-spacing:.14em;color:var(--sage-strong);}
 
 .fd-group+.fd-item{padding-top:10px;}
@@ -2325,19 +1787,11 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 /* ===== 美食筆記：地區分頁改為直式（左側） ===== */
 
-.fd-layout{}
-
-
-
-.fd-tabs{}
-
 .fd-tab{text-align:center;}
 
 .fd-note.fd-first{margin-top:0;}
 
 /* ===== 美食筆記：分頁回到頂部橫排，文字改為直書 ===== */
-
-.fd-layout{}
 
 .fd-tabs{overflow-x:auto;}
 
@@ -2460,7 +1914,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .fd-foot-ic{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--rose);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
 
 
-
 /* ===== 電腦版放大（手機不受影響）：把下面 --dz 改大改小即可（1.25 = 放大 40%；改成 1 就是不放大） ===== */
 
 @media (min-width:900px) and (hover:hover) and (pointer:fine){
@@ -2552,122 +2005,43 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 /* ===== 加入主畫面教學：字級與示意圖縮小，維持精緻感 ===== */
 
 
-
-#a2hsModal h2{}
-
-
-
-#a2hsModal .a2-lead{}
-
-
-
-#a2hsModal .a2-seg{}
-
-
-
 #a2hsModal .a2-seg button{font-size:13.5px;}
-
-
-
-#a2hsModal .a2-seg button svg.i{}
-
-
-
-#a2hsModal .a2-seg button small{}
-
-
-
-#a2hsModal .a2-step{}
-
 
 
 #a2hsModal .a2-step::before{width:4px;}
 
 
-
-
-
-
-
-#a2hsModal .a2-num{}
-
-
-
 #a2hsModal .a2-num.a2-ok svg{stroke-width:3.2;}
-
-
-
-
-
-
-
-#a2hsModal .a2-sd{}
-
-
-
-#a2hsModal .a2-sd em{}
-
-
-
-#a2hsModal .a2-cap{}
-
-
-
-#a2hsModal .a2-cap li{}
-
-
-
-#a2hsModal .a2-cap b{}
-
-
-
-#a2hsModal .a2-shot{}
-
-
-
-#a2hsModal .a2-svg{}
-
 
 
 #a2hsModal .a2-ask{font:600 13.5px/1.6 var(--serif);letter-spacing:.04em;color:var(--ink);}
 
 
-
 #a2hsModal .a2-br{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);}
-
 
 
 #a2hsModal .a2-br button{min-height:42px;border:1px solid var(--line2);border-radius:var(--rad-l);background:var(--paper);color:var(--ink2);font:500 13px var(--sans);letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s ease,color .2s ease,border-color .2s ease;}
 
 
-
 #a2hsModal .a2-br button.on{background:#E1E5D8;border-color:var(--sage);color:var(--sage-strong);font-weight:600;}
-
 
 
 #a2hsModal .a2-bp[hidden]{display:none;}
 
 
-
 #a2hsModal .a2-br button{display:inline-flex;align-items:center;justify-content:center;gap:7px;}
-
 
 
 #a2hsModal .a2-bl{flex:none;width:20px;height:20px;}
 
 
-
 #a2hsModal .a2-note{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:9px 12px;border-radius:var(--rad);background:var(--butter);font-size:var(--fs-body);line-height:1.7;color:var(--ink2);}
-
 
 
 #a2hsModal .a2-note b{font-weight:600;color:var(--ink);}
 
 
-
 #a2hsModal .a2-note .a2-bl{width:18px;height:18px;}
-
-
 
 
 /* ===== 原始 CSS 區塊 11：v50-a2hs（保留原順序） ===== */
@@ -2703,13 +2077,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 #a2hsModal .a2-step{position:relative;counter-increment:a2s;margin:0;padding:0;border:0;border-radius:0;background:none;overflow:visible;}
 
-#a2hsModal .a2-step+.a2-step{}
-
 #a2hsModal .a2-step::before{content:none;}
 
 #a2hsModal .a2-step+.a2-step::after{content:"";position:absolute;border-left:1px dashed #C9B8AB;}
-
-#a2hsModal .a2-sh{}
 
 #a2hsModal .a2-num{background:var(--paper);color:var(--sage-d);border:1px solid var(--sage-d);font:500 17px/1 var(--disp);font-feature-settings:"lnum";}
 
@@ -2755,13 +2125,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 #a2hsModal .a2-done .a2-shot{background:#E3EADB;border-color:#CFD8C6;}
 
-#a2hsModal .a2-done .a2-sd{}
-
-#a2hsModal .a2-step.a2-done{}
-
-#a2hsModal .note-block{}
-
-@media(max-width:360px){#a2hsModal .a2-st{}#a2hsModal .a2-shot{width:min(100%,232px);}}
+@media(max-width:360px){#a2hsModal .a2-shot{width:min(100%,232px);}}
 
 @media(prefers-reduced-motion:reduce){#a2hsModal .a2-ring,#a2hsModal .a2-glow{animation:none;}}
 
@@ -2769,163 +2133,120 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 /* ===== 原始 CSS 區塊 12：v55-a2hs（保留原順序） ===== */
 
 
-
-
 /* ===== V55：加入主畫面教學——整體縮小、示意圖高度約減 30%、修正「步驟 1」被上方按鈕壓到 ===== */
-
 
 
 #a2hsModal h2{margin:4px 0 10px;font-size:19px;}
 
 
-
 #a2hsModal .a2-lead{margin:-2px 0 12px;font-size:var(--fs-body);line-height:1.8;}
-
 
 
 #a2hsModal .a2-seg{padding:4px;gap:4px;border-radius:var(--rad-l);}
 
 
-
 #a2hsModal .a2-seg button{min-height:46px;border-radius:9px;font:500 13.5px/1.3 var(--sans);letter-spacing:.08em;}
-
 
 
 #a2hsModal .a2-seg button svg.i{width:16px;height:16px;}
 
 
-
 #a2hsModal .a2-seg button small{font-size:10px;letter-spacing:.12em;}
-
 
 
 #a2hsModal .a2-pane{padding-top:12px;}
 
 
-
 #a2hsModal .a2-ask{margin:2px 0 8px;}
-
 
 
 #a2hsModal .a2-bp{padding-top:24px;}
 
 
-
 #a2hsModal .a2-note{margin:2px 0 0;}
-
 
 
 #a2hsModal .a2-pane[data-v="android"] .a2-note+.a2-step{margin-top:24px;}
 
 
-
 #a2hsModal .a2-step+.a2-step{margin-top:26px;}
-
 
 
 #a2hsModal .a2-step+.a2-step::after{left:13px;top:-20px;height:14px;}
 
 
-
 #a2hsModal .a2-sh{gap:10px;}
-
 
 
 #a2hsModal .a2-num{width:28px;height:28px;font-size:15px;box-shadow:0 0 0 3px rgba(255,255,255,.9);}
 
 
-
 #a2hsModal .a2-num.a2-ok svg{width:15px;height:15px;}
-
 
 
 #a2hsModal .a2-st{font-size:14.5px;letter-spacing:.03em;}
 
 
-
 #a2hsModal .a2-st::before{font-size:8.5px;margin-bottom:0;}
-
 
 
 #a2hsModal .a2-sd{margin:10px 0 8px;font-size:var(--fs-body);line-height:1.85;}
 
 
-
 #a2hsModal .a2-cap{margin:0 0 9px;}
-
 
 
 #a2hsModal .a2-cap li{padding:3px 10px 3px 5px;font-size:11.5px;}
 
 
-
 #a2hsModal .a2-cap b{width:17px;height:17px;font-size:10px;}
-
 
 
 #a2hsModal .a2-shot{width:fit-content;max-width:100%;margin:10px auto 0;padding:19px 8px 8px;border-radius:13px;}
 
 
-
 #a2hsModal .a2-shot::before{left:11px;top:6px;font-size:8px;}
-
 
 
 #a2hsModal .a2-shot::after{right:11px;top:7px;width:20px;height:5px;}
 
 
-
 #a2hsModal .a2-svg{width:100%;max-width:176px;margin:0 auto;}
-
 
 
 /* 示意圖縮小後，圖內文字等比放大，維持看得清楚 */
 
 
-
 #a2hsModal .a2-svg .m-txt{font-size:18px;}
-
 
 
 #a2hsModal .a2-svg .m-txt-s{font-size:15px;}
 
 
-
 #a2hsModal .a2-svg .m-txt-b{font-size:26px;}
-
 
 
 #a2hsModal .a2-svg .m-badge-t{font-size:12px;}
 
 
-
 #a2hsModal .a2-done{padding:12px 13px 12px;border-radius:14px;}
-
 
 
 #a2hsModal .a2-step.a2-done{margin-top:28px;}
 
 
-
 #a2hsModal .a2-done .a2-sd{margin-top:9px;}
-
 
 
 #a2hsModal .note-block{margin-top:20px;}
 
 
-
 @media(max-width:360px){#a2hsModal .a2-st{font-size:14px;}#a2hsModal .a2-sd{font-size:var(--fs-body);}}
-
 
 
 /* ===== 地圖跟著行程走 ===== */
 
-.rm{}
-
 .rm-head{display:flex;justify-content:space-between;}
-
-.rm-title{}
 
 .rm-now{flex:none;display:inline-flex;align-items:center;gap:6px;border-radius:999px;white-space:nowrap;}
 
@@ -2935,19 +2256,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 #rmSvg{display:block;width:100%;height:auto;}
 
-.rm-land{}
-
-.rm-roads path{fill:none;stroke-linecap:round;}
-
-.rm-park{}
-
-.rm-water{}.rm-shore{fill:none;}
+.rm-roads path{fill:none;stroke-linecap:round;}.rm-shore{fill:none;}
 
 .rm-seg{fill:none;stroke-linejoin:round;}
-
-.rm-seg.done{}
-
-.rm-seg.todo{}
 
 .rm-node{cursor:pointer;outline:none;}
 
@@ -2955,25 +2266,13 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .rm-dotc{transition:fill .3s ease;}
 
-.rm-node.done .rm-dotc{}
+.rm-num{text-anchor:middle;}.rm-node.todo .rm-num,.rm-node.cur .rm-num{fill:#6B5B54;}
 
-.rm-node.todo .rm-dotc{}
-
-.rm-node.cur .rm-dotc{}
-
-.rm-num{text-anchor:middle;}
-
-.rm-node.done .rm-num{}.rm-node.todo .rm-num,.rm-node.cur .rm-num{fill:#6B5B54;}
-
-.rm-home{stroke-linecap:round;stroke-linejoin:round;}
-
-.rm-node.done .rm-home{}.rm-node.todo .rm-home,.rm-node.cur .rm-home{stroke:#6B5B54;}
+.rm-home{stroke-linecap:round;stroke-linejoin:round;}.rm-node.todo .rm-home,.rm-node.cur .rm-home{stroke:#6B5B54;}
 
 .rm-node:focus-visible .rm-dotc{stroke:var(--coral-strong);}
 
 .rm-nextl,.rm-av,.rm-bub{transition:transform .55s cubic-bezier(.4,.1,.2,1);pointer-events:none;}
-
-.rm-nextl rect{}
 
 .rm-nextl text{font-feature-settings:"lnum";}
 
@@ -2983,14 +2282,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .rm-pin>path:first-child{fill:#FBF8F3;stroke:#4A3B35;stroke-width:3;stroke-linejoin:round;}
 
-.rm-pin-in{}
-
-.rm-bub rect{}
-
-.rm-bub text{}
-
-.rm-sl{}
-
 .rm-sl-h{display:flex;justify-content:space-between;align-items:center;gap:10px;}
 
 .rm-livebtn{flex:none;border-radius:999px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;}
@@ -2999,19 +2290,11 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 #rmRange{-webkit-appearance:none;appearance:none;display:block;width:100%;background:transparent;cursor:pointer;touch-action:pan-y;}
 
-#rmRange::-webkit-slider-runnable-track{}
-
-#rmRange::-moz-range-track{}
-
 #rmRange::-webkit-slider-thumb{-webkit-appearance:none;border-radius:50%;}
 
 #rmRange::-moz-range-thumb{border-radius:50%;}
 
 .rm-sl-t{display:flex;justify-content:space-between;}
-
-.rm-tl{}
-
-.rm-tl-t{}
 
 .rm-chips{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
 
@@ -3025,42 +2308,19 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .rm-dot{box-sizing:border-box;border-radius:50%;}
 
-.rm-chip.done .rm-dot{}
-
-.rm-chip.cur .rm-dot{}
-
-.rm-chip.todo .rm-dot{}
-
-.rm-chip.cur{}
-
-.rm-chip.todo{}
-
 .rm-leg{display:flex;justify-content:center;flex-wrap:wrap;}
 
 .rm-leg i{display:inline-block;box-sizing:border-box;border-radius:50%;}
 
-.l-done{}.l-cur{}.l-todo{}
-
-.rm-chip b small{}
-
 .rm-cap{text-align:right;}
-
-.rm-detail{}
-
 
 
 .rm-d-no{flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;}
 
 
-
-
-
 .rm-d-r{display:flex;flex-wrap:wrap;}
 
 .rm-d-r .k{font-weight:500;}
-
-
-
 
 
 .rm-empty{margin:12px 0 0;padding:14px 16px;border-radius:var(--rad-l);line-height:1.8;color:var(--ink2);}
@@ -3100,10 +2360,7 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .rm-ld{width:5px;height:5px;}
 
 
-
 /* map */
-
-.rm-map{}
 
 .rm-land{fill:#F2ECDF;}
 
@@ -3115,26 +2372,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .rm-seg{transition:stroke .3s ease,opacity .3s ease;}
 
-.rm-seg.done{}
-
-.rm-seg.todo{}
-
-.rm-dotc{}
-
-.rm-node.done .rm-dotc{}
-
-.rm-node.todo .rm-dotc{}
-
-.rm-node.cur .rm-dotc{}
-
-.rm-num{}
-
-.rm-node.todo .rm-num{}
-
-.rm-home{}
-
-.rm-node.todo .rm-home{}
-
 .rm-nextl rect{stroke:#DDD3C5;stroke-width:1;}
 
 .rm-nextl text{fill:#7A6A62;font:400 10.5px var(--disp);letter-spacing:.08em;}
@@ -3143,8 +2380,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 /* avatar: slim pin with a round bear paw */
 
-.rm-pin{}
-
 .rm-pin>.rm-pin-o{fill:#FBF8F3;stroke:#6A5953;stroke-linejoin:round;}
 
 .rm-pin-in{fill:#EAEDE0;}
@@ -3152,7 +2387,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .rm-bub rect{fill:#FBF8F3;stroke:#CFC3B5;stroke-width:1;}
 
 .rm-bub text{fill:#5E4D47;font:400 11.5px var(--sans);letter-spacing:.1em;}
-
 
 
 /* slider */
@@ -3174,7 +2408,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 #rmRange::-moz-range-thumb{width:15px;height:15px;background:#FBF8F3;border:1.5px solid #7B8F73;box-shadow:0 1px 3px rgba(60,40,35,.16);}
 
 .rm-sl-t{margin-top:0;font:400 10.5px var(--disp);letter-spacing:.14em;color:var(--mute);font-feature-settings:"lnum";}
-
 
 
 /* timeline: flat, hairline-led */
@@ -3214,7 +2447,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .l-done{background:#869A7E;}.l-cur{border:1.6px solid #6A5953;}.l-todo{border:1.2px solid #B9ADA2;}
 
 .rm-cap{margin:12px 2px 0;font:400 10.5px/1.7 var(--sans);letter-spacing:.08em;color:var(--mute);}
-
 
 
 /* detail card */
@@ -3279,8 +2511,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 #nextPanel,#routePanel{padding:0 var(--s);}
 
-.nv{}
-
 .nv-top{display:flex;align-items:center;gap:10px;}
 
 .nv-k{font:500 10px/1.4 var(--sans);letter-spacing:.3em;color:var(--rose);}
@@ -3290,8 +2520,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .nv-nav button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);border-radius:50%;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 
 .nv-nav button:disabled{opacity:.35;cursor:default;}
-
-.nv-nav button:not(:disabled):active{}
 
 .nv-nav svg.i{stroke-width:1.8;}
 
@@ -3303,15 +2531,9 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .nv-dot i{width:9px;height:9px;box-sizing:border-box;border-radius:50%;border:1.5px solid #B9ADA2;background:transparent;}
 
-
-
-.nv-dot.skip i{}
-
 .nv-dot.next i{width:11px;height:11px;}
 
 .nv-dot.view i{box-shadow:0 0 0 3px rgba(124,145,116,.28);}
-
-.nv-fin{}
 
 .nv-cur{display:flex;align-items:center;gap:var(--space-2);font:400 12.5px/1.5 var(--sans);}
 
@@ -3327,10 +2549,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 
 .nv-main{padding-top:14px;border-top:1px solid var(--line);}
 
-.nv-lb{}
-
-.nv-nm{}
-
 .nv-meta{display:flex;flex-wrap:wrap;}
 
 .nv-meta i{font-style:normal;}
@@ -3338,8 +2556,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .nv-act{margin-top:14px;}
 
 .nv-done{flex:1;min-width:0;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);border:1px solid #5F7F57;border-radius:var(--rad-l);background:#5F7F57;color:var(--paper-white);font:600 14.5px var(--sans);letter-spacing:.14em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease,transform .12s ease;}
-
-.nv-done svg.i{}
 
 .nv-done:active{transform:scale(.98);background:#4C6046;}
 
@@ -3350,8 +2566,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .nv-go{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;}
 
 .nv-go svg.i{width:15px;height:15px;stroke-width:1.8;}
-
-.nv-go:active{}
 
 .nv-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;}
 
@@ -3386,8 +2600,6 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .nv-chip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 
 .nv-chip svg.i{flex:none;width:12px;height:12px;stroke-width:1.9;}
-
-.nv-chip.main{}
 
 .nv-chip:active{background:var(--sage-l);color:var(--ink);}
 
@@ -3567,7 +2779,8 @@ button.nv-nm:active{opacity:.6;}
 @keyframes nvFlash{0%,40%{opacity:1;}100%{opacity:0;}}
 
 .nv-up{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:60;width:42px;height:42px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line2);border-radius:14px;background:rgba(251,248,243,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#6A5953;box-shadow:0 4px 14px rgba(70,52,46,.14);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease,visibility .25s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
-.nv-up.show{opacity:1;visibility:visible;transform:none;}
+.nv-up.show{opacity:.6;visibility:visible;transform:none;}
+.nv-up.show:hover,.nv-up.show:active{opacity:1;}
 .nv-up svg{width:18px;height:18px;stroke-width:1.6;}
 .nv-up:active{background:#E5DDD1;}
 
@@ -3761,15 +2974,15 @@ button.nv-nm:active{opacity:.6;}
 
 /* V100：景點資訊事實表（左欄圖示＋文字標籤、細線分隔、敘述型用襯線段落）與統一的「補充」小字 */
 .guide-card{background:none;padding:0 16px 8px;font-size:13.5px;line-height:1.75;color:#55433F;}
-.ir{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:10px;align-items:start;padding:8px 0 8px 10px;border-top:1px solid rgba(85,67,63,.12);}
+.ir{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:6px;align-items:start;padding:8px 0 8px 4px;border-top:1px solid rgba(85,67,63,.12);}
 .ir:first-child{border-top:0;}
 .ir-k{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sage-d);text-align:center;}
 .ir-k svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
-.ir-k span{font:500 11px/1.3 var(--sans);overflow-wrap:anywhere;}
+.ir-k span{overflow-wrap:anywhere;font:400 10px/1.3 var(--sans);letter-spacing:.04em;color:#A89C92;}
 .ir-v{min-width:0;font-size:13.5px;line-height:1.75;color:#55433F;white-space:pre-line;}
 .ir.warn{box-shadow:inset 2px 0 0 #D9A5A3;background:rgba(217,165,163,.12);}
 .ir.warn .ir-k{color:#A0636A;}
-.ir.nar{display:block;padding:9px 0 9px 10px;}
+.ir.nar{display:block;padding:9px 0 9px 4px;}
 .ir-h{font:500 11.5px/1.4 var(--sans);letter-spacing:.14em;color:var(--sage-d);margin-bottom:2px;}
 .ir-p{font-family:var(--serif);font-size:13.5px;line-height:1.9;color:#55433F;white-space:pre-line;}
 .marker-small,.marker-muted{font-size:12px;line-height:1.7;color:#7D6A62;}
@@ -3779,7 +2992,6 @@ button.nv-nm:active{opacity:.6;}
 /* ===== 原始 CSS 區塊 28：v98-info（保留原順序） ===== */
 
 /* 資訊列：圖示底下的標籤文字再小一點、淡一點 */
-.ir-k span{font-size:10px;font-weight:400;letter-spacing:.04em;line-height:1.3;color:#A89C92;}
 .ir.warn .ir-k span{color:#C49A9C;}
 
 </style>
@@ -4411,11 +3623,11 @@ const SPOT_INFO = {
 
   "由布院":{detail:[["遊覽重點","~~金鱗湖、湯之坪街道、花卉村~~^^（YUFUIN FLORAL VILLAGE）^^"],["建議動線","停好車後步行逛湯之坪街道^^（約 800m 的商店街，伴手禮、甜點多）^^，一路走到金鱗湖；花卉村是仿英國鄉村的購物區，距由布院駅約步行 18 分鐘，可依體力與時間安排"],["營業時間","各店不同，多數約 10:00–17:00"],["建議停留","2–3 小時"],["注意","週末與連假人潮多，停車場容易客滿，建議早點抵達"]],parking:"第一優先：Times Parking Yufuin No.2 ^^（タイムズ湯布院第2，由布市湯布院町川上 1024，約 38 台，平日最大約  ¥300、假日約  ¥700–800）^^，距湯之坪街道步行約 1 分鐘。\n備案 1：Times 湯布院^^（川上 3021，約 67 台，平日  ¥700／假日  ¥1,200）^^。\n備案 2：Times 湯布院金鱗湖^^（川上字嶽本 1600，靠近金鱗湖側）^^。\n ^^%%各停車場費用可能調整，請以現場為準。%%^^"},
 
-  "別府塔":{detail:[["展望台時間","==9:30–21:30==^^（最終入館 ==21:00==）^^"],["費用","大人  ¥800／中高生  ¥600／4 歲–小學生  ¥400"],["建議停留","30–45 分鐘"],["注意","5 樓 Kitahama Deck 另收  ¥200，雨天關閉"]],parking:"別府塔停車場第 1（約 23 台）、第 2（約 81 台），展望台或別府アートミュージアム利用者可免費 1 小時；附近的ヶ浜駐車場為 24 小時營業（約 58 台）。"},
+  "別府塔":{detail:[["展望台","==9:30–21:30==^^（最終入館 ==21:00==）^^"],["費用","大人  ¥800／中高生  ¥600／4 歲–小學生  ¥400"],["建議停留","30–45 分鐘"],["注意","5 樓 Kitahama Deck 另收  ¥200，雨天關閉"]],parking:"別府塔停車場第 1（約 23 台）、第 2（約 81 台），展望台或別府アートミュージアム利用者可免費 1 小時；附近的ヶ浜駐車場為 24 小時營業（約 58 台）。"},
 
   "大分海洋宮殿":{detail:[["營業時間","==9:00–17:00== ^^（最終入場 ==16:30==；暑假與連假會延長）^^"],["費用","高中生以上  ¥3,000／中小學生  ¥1,500／4 歲以上  ¥1,000／3 歲以下免費。^^~~可以先看 KKday 或 Klook 等平台有沒有優惠~~^^"],["建議停留","約 3 小時（含海豚、海象表演與あそびーち）"],["看秀提醒","想坐海豚表演前排，或帶小孩玩戶外淺水區（ASOBEACH），~~建議自備雨衣與毛巾~~；現場也可購買雨衣（約  ¥100）"],["注意","不定休（每年約 3 天維護休館），出發前查營業日"]],parking:"市營停車場約 800 台，普通車  ¥420/次（與高崎山自然動物園共用）。"},
 
-  "高千穗神社":{detail:[["營業時間","境內自由參拜；授與所== 08:00–17:00==（無休）"],["費用","免費"],["地址","宮崎縣西臼杵郡高千穗町三田井 1037"],["電話","0982-72-2413"],["介紹","相傳約 1,900 年前創建的古社，祭祀高千穗皇神與十社大明神，是「高千穗鄉八十八社」的總社，求姻緣、除厄、交通安全都很有名。"],["看點","境內有樹齡約 800 年的「秩父杉」、同根雙生的「夫婦杉」（傳說手牽手繞樹三圈可祈求夫妻和睦、家宅平安），以及神社創立時使用的「鎮石」；本殿為 1778 年所建，一對鐵製狛犬是國家重要文化財。"],["高千穗神樂","每晚 20:00–21:00 在神樂殿演出，成人約  ¥1,000、小學生以下免費。"]],parking:"神社有停車場（免費）。"},
+  "高千穗神社":{detail:[["營業時間","境內自由參拜；授與所== 08:00–17:00==（無休）"],["費用","免費"],["地址","宮崎縣西臼杵郡高千穗町三田井 1037"],["電話","0982-72-2413"],["介紹","相傳約 1,900 年前創建的古社，祭祀高千穗皇神與十社大明神，是「高千穗鄉八十八社」的總社，求姻緣、除厄、交通安全都很有名。"],["看點","境內有樹齡約 800 年的「秩父杉」、同根雙生的「夫婦杉」（傳說手牽手繞樹三圈可祈求夫妻和睦、家宅平安），以及神社創立時使用的「鎮石」；本殿為 1778 年所建，一對鐵製狛犬是國家重要文化財。"],["神樂","每晚 20:00–21:00 在神樂殿演出，成人約  ¥1,000、小學生以下免費。"]],parking:"神社有停車場（免費）。"},
 
   "地熱觀光蒸煮 緣間":{detail:[["營業時間","週二～週日 ==10:00–17:00==^^（週一多為公休）^^"],["地址","大分縣別府市鐵輪風呂本 228-1"],["電話","+81 977-75-9592"],["介紹","位於別府鐵輪溫泉區的地獄蒸體驗餐廳，最大特色是可以邊泡足湯邊吃溫泉蒸料理。"],["足湯用餐","戶外半露天桌位可把腳伸進桌底泡溫泉，自備毛巾較方便，現場也可購毛巾^^（約 ¥200）^^。足湯桌不是強制預約，現場有空位通常可直接入座；不過官方建議事前預約，尤其想指定足湯桌、遇到週末假日或人數較多時。"]]},
 
@@ -5474,7 +4686,7 @@ Object.assign(IR_ICON,{
 
 function irKind(l){
   l=String(l||'').trim();
-  if(/^(營業時間|參拜時間|展望台時間|開放時間|營業)$/.test(l)) return 'clock';
+  if(/^(營業時間|參拜時間|展望台|展望台時間|開放時間|營業)$/.test(l)) return 'clock';
   if(/^(費用|參拜費|門票|入場費)$/.test(l)) return 'yen';
   if(/^(建議停留|停留)$/.test(l)) return 'hour';
   if(/^注意$/.test(l)) return 'alert';
@@ -5488,7 +4700,7 @@ function irKind(l){
   if(/^建議動線$/.test(l)) return 'route';
   if(/^(參道美食|主打品項|足湯用餐)$/.test(l)) return 'food';
   if(/^石階$/.test(l)) return 'stairs';
-  if(/^高千穗神樂$/.test(l)) return 'moon';
+  if(/^(神樂|高千穗神樂)$/.test(l)) return 'moon';
   if(/^看秀提醒$/.test(l)) return 'bell';
   if(/^花況追蹤$/.test(l)) return 'leaf';
   if(/發車$/.test(l)) return 'bus';
@@ -5519,7 +4731,7 @@ function infoRow(label,text){
 /* 欄位固定順序：時間 → 費用 → 停留 → 特色／介紹 → 預約／注意 → 地址／電話 → 停車（停車列由程式排在最後） */
 function irRank(l){
   l=String(l||'').trim();
-  if(/^(營業時間|參拜時間|展望台時間|開放時間|營業)$/.test(l)) return 1;
+  if(/^(營業時間|參拜時間|展望台|展望台時間|開放時間|營業)$/.test(l)) return 1;
   if(/^(費用|參拜費|門票|入場費)$/.test(l)) return 2;
   if(/^(建議停留|停留)$/.test(l)) return 3;
   if(/^(預約|休園|休息日|注意|看秀提醒)$/.test(l)) return 5;
@@ -5733,15 +4945,21 @@ function renderNav(){
 
 }
 
-/* 往下捲、打卡導航離開畫面時，右下角浮出「回到打卡導航」按鈕 */
+/* 打卡導航離開畫面後，往上捲時右下角浮出半透明的「回到打卡導航」按鈕 */
 const nvUp={el:null};
 
 function nvTopOffset(){const sb=document.querySelector('.tabsbar');return sb?(parseFloat(getComputedStyle(sb).top)||0)+sb.offsetHeight:0}
 
+let nvUpY=window.pageYOffset||0;
+
 function nvUpSync(){
   if(!nvUp.el) return;
   const np=document.getElementById('nextPanel'); if(!np) return;
-  nvUp.el.classList.toggle('show',np.getBoundingClientRect().bottom<=nvTopOffset());
+  const out=np.getBoundingClientRect().bottom<=nvTopOffset(), y=window.pageYOffset||0, dy=y-nvUpY;
+  if(!out){nvUp.el.classList.remove('show');nvUpY=y;return}
+  /* 只在「往上捲」時浮出，往下閱讀時收起，避免蓋住文字 */
+  if(dy<-6){nvUp.el.classList.add('show');nvUpY=y}
+  else if(dy>6){nvUp.el.classList.remove('show');nvUpY=y}
 }
 
 function nvUpInit(){
