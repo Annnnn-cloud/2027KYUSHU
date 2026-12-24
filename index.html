@@ -2997,6 +2997,22 @@ button.nv-nm:active{opacity:.6;}
 :root{--rad-xs:4px;--rad-xl:18px;--sp-1:8px;--sp-2:16px;--sp-3:24px;--white:#fff;--brown-m:#8e6e69;--ink-d:#594640;--sage-fill:#7c9174;--sage-mist:#e1e5d8;--ink-3:#7a6a62;--ink-4:#6f5f59;--ink-5:#6a5953;--sage-m:#869a7e;--sage-dd:#4c6046;--sage-g:#586b5c;}
 
 </style>
+<style id="v99-walkhead">
+/* 筆記捷徑列：先顯示按鈕，後面附上精緻小字說明 */
+.walkhead{gap:10px}
+.walkhead .wh-t{font:400 11px/1.4 var(--sans);letter-spacing:.12em;color:#A0948A;padding-left:10px;border-left:1px solid var(--line2)}
+</style>
+<style id="v99-food-off">
+/* 美食筆記：標示不適用的店家（刪除線），導航與提醒標籤維持正常 */
+.fd-item.off .fd-name,.fd-item.off .fd-desc,.fd-item.off .fd-rows{text-decoration:line-through;text-decoration-color:rgba(142,94,88,.5);text-decoration-thickness:1px}
+.fd-item.off .fd-name{color:var(--soft)}
+/* V101：備案卡片之間的間距、資訊便箋底部留白收緊 */
+#backupBox .backup-card+.backup-card,#backupBox>.backup-card~.backup-card{margin-top:14px}
+.guide.open:not(.imgmap) .guide-card{padding:4px 8px 4px 0}
+.guide.open:not(.imgmap) .guide-card .ir:last-child{padding-bottom:6px}
+/* 貼紙標籤：鼠尾草綠細框＋淡綠透明底（例：含早餐） */
+.badge-sage{display:inline-block;margin-left:8px;padding:0 9px;border:1px solid rgba(124,145,116,.62);border-radius:999px;background:rgba(124,145,116,.12);color:#5F7A63;font:500 10.5px/1.8 var(--sans);letter-spacing:.14em;white-space:nowrap;vertical-align:1px}
+</style>
 </head>
 
 <body>
@@ -3360,7 +3376,7 @@ const HOTELS = {
 
   // 目前只有名稱；地址、電話、入住退房時間請之後補上（留空會顯示「待補充」）
 
-  'vessel 貝塚':{short:'vessel貝塚',address:'〒812-0053福岡県福岡市東区箱崎七丁目10番65号',phone:'092-642-0101',checkin:'12:00~ 29:00',checkout:'11:00',nav:'vessel 貝塚 福岡',ll:[33.635323,130.423386],
+  'vessel 貝塚':{short:'vessel貝塚',address:'〒812-0053福岡県福岡市東区箱崎七丁目10番65号',phone:'092-642-0101',checkin:'12:00~ 29:00',checkout:'11:00',nav:'vessel 貝塚 福岡',ll:[33.635323,130.423386],breakfast:'兩晚都含早餐｜自助式，每日 06:00–09:30，於 1 樓早餐休息區供應',breakfastNote:'餐點亮點：設有沙拉角、家常菜與博多特色區，包含明太子、牛腸鍋（もつ鍋）、芝麻鯖魚、鯖魚茶泡飯、豚骨拉麵、筑前煮、高菜、水炊鍋，也有旅客分享能自己搭配的烤咖哩。\n實際菜色與季節限定活動可參考 VESSEL HOTEL FUKUOKA KAIZUKA 早餐頁：https://zh-cht.www.vessel-hotel.jp/hotel/fukuoka/breakfast/',
     parking:{onsite:true,intro:'提供住客免費平面停車場（約 100～140 個車位）。'}},
 
   'AMANEK BEPPU YULA-RE Beppu Hotel':{short:'AMANEK別府',address:'〒874-0934 大分県別府市駅前本町6-35',phone:'0977-76-5566',checkin:'15:00 ～ 24:00',checkout:'12:00',nav:'AMANEK BEPPU YULA-RE Beppu Hotel',ll:[33.280312,131.502627],
@@ -3664,9 +3680,9 @@ const DAY_0320 = (ret) => { const keep = !!(ret && ret.keepCar);  /* keepCar:tru
 
  return ({
 
-  date:"2027-03-20",wd:"六",title:"早起出發高千穗(變數太多~等搶完船再定案",
+  date:"2027-03-20",wd:"六",title:"早起出發高千穗(變數太多~等搶完船再定案)",
 
-  startTime:"06:00",startDrive:"約1小時10分鐘",startNote:"6:00 退房（天剛亮，山路請慢行；早餐前一晚先買好車上吃）",
+  startTime:"06:00",startDrive:"約1小時10分鐘",startNote:"6:00 退房（天剛亮，山路請慢行）",
 
   notes:[
 
@@ -3756,13 +3772,13 @@ const DAY_0318 = (startDrive) => {
 
   stops:[
 
-    {name:"太宰府天滿宮",type:"main",time:"08:30",timeTag:"集合",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 營業）",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府表參道美食地圖",src:"https://r2.uploads.tw/2026/12/RlofQfDQLP.webp"}]},
+    {name:"太宰府天滿宮",type:"main",time:"08:30",timeTag:"集合",duration:"100分鐘",drive:"約1小時40分鐘",note:"8:30 大家集合；參拜、逛參道、吃梅ヶ枝餅（店家約 9:00 營業）",nav:"太宰府天満宮",ll:[33.5214,130.5349],maps:[{label:"太宰府境內地圖",src:"https://r2.uploads.tw/2026/12/jaNdNwTxzU.webp"},{label:"太宰府表參道美食地圖",src:"https://r2.uploads.tw/2026/12/U7AqazYAAs.webp"}]},
 
-    {name:"九重夢大吊橋",type:"flex",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布\n《天候不佳取消》",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312],links:[["🔍本日渡橋状況","https://www.yumeooturihashi.com"]],maps:[{label:"景點地圖",src:"https://www.yumeooturihashi.com/cms/wp-content/uploads/2026/12/zyonai-map.jpg"}]},
+    {name:"九重夢大吊橋",type:"flex",tag:"天候不佳取消",time:"11:50",duration:"50分鐘",drive:"約5分鐘",note:"過橋、看震動瀑布",nav:"九重\"夢\"大吊橋",ll:[33.1801,131.2312],links:[["🔍本日渡橋状況","https://www.yumeooturihashi.com"]],maps:[{label:"景點地圖",src:"https://www.yumeooturihashi.com/cms/wp-content/uploads/2026/12/zyonai-map.jpg"}]},
 
     {name:"桂茶屋",pending:true,type:"flex",tag:"午餐",time:"12:45",duration:"60分鐘",drive:"約30分鐘",note:"(還不確定吃什麼~先暫時找的~再討論)九酔渓的蕎麥麵・地雞烏龍麵老店，午餐時段約 11:00–14:30、不定休。這邊如果不去大吊橋就不用特地繞過來",nav:"桂茶屋 953 Tano, Kokonoe, Kusu District, Oita 879-4911"},
 
-    {name:"由布院",type:"main",time:"14:15",duration:"195分鐘",drive:"約40分鐘",note:"遊覽由布院：湯之坪街道、金鱗湖、花卉村",nav:"由布院駅",ll:[33.2644,131.3547]},
+    {name:"由布院",type:"main",time:"14:15",duration:"195分鐘",drive:"約40分鐘",note:"遊覽由布院：湯之坪街道、金鱗湖、花卉村",nav:"由布院駅",ll:[33.2644,131.3547],walkHead:{t:"甜點與小吃",id:"fd-yufuin-1"},maps:[{label:"由布院示意圖",src:"https://r2.uploads.tw/2026/12/oJCdL8cRGz.webp"}]},
 
     {name:"回別府吃晚餐",pending:true,tag:"餐廳",time:"18:10",duration:"90分鐘",drive:"約10分鐘",note:"",nav:false}
 
@@ -4185,7 +4201,7 @@ function prep(){
 
       // 每天的起點：前一晚住的飯店（第一天則是抵達機場），起點不需要導航
 
-      if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
+      if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',badge:(HOTELS[prev.hotel]&&HOTELS[prev.hotel].breakfast)?'含早餐':'',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
 
       if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
 
@@ -4772,13 +4788,13 @@ function stopCardInner(s){
 
   const hasDetail=(s.detail&&s.detail.length)||s.parking||(s.park&&s.park.label), op=openGuides.has(s.key), alt=s.alt&&s.alt.q;
 
-  const th=thumbHtml(s), hasTags=!!(s.type||s.tag||s.pending||mealNote(s));
+  const th=thumbHtml(s), hasTags=!!(s.type||s.tag||s.badge||s.pending||mealNote(s));
 
   const goBtn=navQuery(s)?`<div class="go" data-act="nav" role="button" tabindex="0" title="Google Maps 導航">GO${ic('go')}</div>`:'';
 
   return `<div class="card-head${hasTags?' has-tags':''}">${th?`<div class="card-side">${goBtn}${th}</div>`:''}<div class="card-text">
 
-        ${hasTags?`<div class="tagrow">${pillHtml(s)}${mealNote(s)?`<span class="tag">${esc(plain(mealNote(s)))}</span>`:''}${s.tag?`<span class="tag">${esc(plain(s.tag))}</span>`:''}${s.pending?'<span class="pend">暫定待討論</span>':''}</div>`:''}
+        ${hasTags?`<div class="tagrow">${pillHtml(s)}${mealNote(s)?`<span class="tag">${esc(plain(mealNote(s)))}</span>`:''}${s.tag?`<span class="tag">${esc(plain(s.tag))}</span>`:''}${s.badge?`<span class="badge-sage">${esc(s.badge)}</span>`:''}${s.pending?'<span class="pend">暫定待討論</span>':''}</div>`:''}
 
         <div class="name-row"><div class="name">${esc(plain(s.name))}</div>${th?'':goBtn}</div>
 
@@ -4788,7 +4804,7 @@ function stopCardInner(s){
 
         ${alt?`<div><button type="button" class="altgo" data-act="alt">${esc(s.alt.label||'導航至備案')}${ic('go')}</button></div>`:''}${(s.moreAlts||[]).map((m,i)=>`<div><button type="button" class="altgo" data-act="alt2" data-i="${i}">${esc(m.label||'導航')}${ic('go')}</button></div>`).join('')}
 
-        ${s.walkHead?`<div class="altrow walkhead"><span>${esc(s.walkHead.t)}</span><button type="button" class="btn13 note-btn" data-act="food" data-id="${esc(s.walkHead.id)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.2 5.2"/></svg>筆記捷徑</button></div>${s.walkFoot?`<div class="walkfoot">${esc(s.walkFoot)}</div>`:''}`:''}${(s.links||[]).map(l=>`<div><a class="altgo" href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}${ic('go')}</a></div>`).join('')}${(s.walks||[]).map((w,i)=>`<div><button type="button" class="altgo" data-act="walk" data-i="${i}">地圖：${esc(w[0])}${ic('go')}</button></div>`).join('')}
+        ${s.walkHead?`<div class="altrow walkhead"><button type="button" class="btn13 note-btn" data-act="food" data-id="${esc(s.walkHead.id)}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.2 5.2"/></svg>筆記捷徑</button><span class="wh-t">${esc(s.walkHead.t)}</span></div>${s.walkFoot?`<div class="walkfoot">${esc(s.walkFoot)}</div>`:''}`:''}${(s.links||[]).map(l=>`<div><a class="altgo" href="${esc(l[1])}" target="_blank" rel="noopener noreferrer">${esc(l[0])}${ic('go')}</a></div>`).join('')}${(s.walks||[]).map((w,i)=>`<div><button type="button" class="altgo" data-act="walk" data-i="${i}">地圖：${esc(w[0])}${ic('go')}</button></div>`).join('')}
 
         ${stayNote(s)}</div></div>
 
@@ -5510,11 +5526,11 @@ function showHotel(name){
 
   const h=HOTELS[name]; document.getElementById('hotelModalTitle').textContent=name;
 
-  const rows=[['地址',h&&h.address],['電話',h&&h.phone],['入住時間',h&&h.checkin],['退房時間',h&&h.checkout]];
+  const rows=[['地址',h&&h.address],['電話',h&&h.phone],['入住時間',h&&h.checkin],['退房時間',h&&h.checkout]].concat(h&&h.breakfast?[['早餐',h.breakfast]]:[]);
 
   const q=h?h.nav:(/待補/.test(name)?'':name);
 
-  document.getElementById('hotelModalContent').innerHTML=`<dl class="hotel-dl" style="margin:0">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]?(r[0]==='電話'&&/^\+?[\d\- ]{8,}$/.test(r[1])?`<a class="lnk" href="tel:${esc((r[1].trim().startsWith('+')?'':'+81')+r[1].replace(/[^\d+]/g,'').replace(/^0/,''))}">${esc(r[1])}</a>`:esc(r[1])):TBD}</dd></div>`).join('')}</dl>${h&&h.note?`<div class="note-block" style="margin-top:18px">${nl(h.note)}</div>`:''}${q?`<div class="hotel-act"><div class="go" id="hotelGo" role="button" tabindex="0">GO 導航到飯店${ic('go')}</div></div>`:'<div class="empty">這間飯店的名稱還沒確定，補上後就能導航。</div>'}`;
+  document.getElementById('hotelModalContent').innerHTML=`<dl class="hotel-dl" style="margin:0">${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]?(r[0]==='電話'&&/^\+?[\d\- ]{8,}$/.test(r[1])?`<a class="lnk" href="tel:${esc((r[1].trim().startsWith('+')?'':'+81')+r[1].replace(/[^\d+]/g,'').replace(/^0/,''))}">${esc(r[1])}</a>`:esc(r[1])):TBD}</dd></div>`).join('')}</dl>${h&&h.breakfastNote?`<div class="note-block" style="margin-top:18px;white-space:pre-line">${linkify(h.breakfastNote)}</div>`:''}${h&&h.note?`<div class="note-block" style="margin-top:18px">${nl(h.note)}</div>`:''}${q?`<div class="hotel-act"><div class="go" id="hotelGo" role="button" tabindex="0">GO 導航到飯店${ic('go')}</div></div>`:'<div class="empty">這間飯店的名稱還沒確定，補上後就能導航。</div>'}`;
 
   const g=document.getElementById('hotelGo'); if(g) g.onclick=()=>openMapsUrl(mapsUrl(q));
 
@@ -5935,37 +5951,37 @@ const FOOD_KOKURA=[
 
   {title:"小倉炒烏龍麵（焼うどん）",lead:"小倉是日本炒烏龍麵的發源地，把烏龍麵與高麗菜、豬肉放上鐵板拌入偏甜口的烏斯特醬快炒，香氣比一般炒麵更厚實～",items:[
 
-    {n:"焼うどん専門店 きつね 小倉南口店",d:"專賣各式鐵板炒烏龍麵，麵條吸飽醬汁帶微焦香氣。",rows:[["營業時間","每日 10:00–23:00"]]},
+    {n:"焼うどん専門店 きつね 小倉南口店",d:"專賣各式鐵板炒烏龍麵，麵條吸飽醬汁帶微焦香氣。",rows:[["營業時間","每日 10:00–23:00"]],navs:[["導航到這間","焼うどん専門店 きつね 小倉南口店"]]},
 
-    {n:"だるま堂（達摩堂）",tag:"魚町銀天街周邊・鳥町食道街",d:"被視為小倉炒烏龍麵的發源老店，使用乾麵條煮熟後上鐵板快炒，口感特別有嚼勁。",aside:"營業狀況與公休日建議出發前再確認。"}
+    {n:"だるま堂（達摩堂）",tag:"魚町銀天街周邊・鳥町食道街",d:"被視為小倉炒烏龍麵的發源老店，使用乾麵條煮熟後上鐵板快炒，口感特別有嚼勁。",aside:"營業狀況與公休日建議出發前再確認。",navs:[["導航到這間","だるま堂 小倉 魚町"]]}
 
   ]},
 
   {title:"北九州烏龍麵",lead:"和博多偏軟綿的烏龍麵一樣走溫柔好入口路線，在地人最常吃的組合就是牛蒡天婦羅烏龍麵配上關東煮與牡丹餅（ぼた餅）～",items:[
 
-    {n:"資さんうどん",tag:"本店・魚町店",d:"發跡於北九州的代表性烏龍麵本店，口味親切、品項豐富；招牌是酥脆長條「肉ごぼてんうどん（牛肉牛蒡天婦羅烏龍麵）」，桌上的とろろ昆布（海帶絲）可依喜好添加。",rows:[["營業時間","每日 07:00–00:00"]]}
+    {n:"資さんうどん",tag:"本店・魚町店",d:"發跡於北九州的代表性烏龍麵本店，口味親切、品項豐富；招牌是酥脆長條「肉ごぼてんうどん（牛肉牛蒡天婦羅烏龍麵）」，桌上的とろろ昆布（海帶絲）可依喜好添加。",rows:[["營業時間","每日 07:00–00:00"]],navs:[["導航到這間","資さんうどん 本店 北九州"]]}
 
   ]},
 
   {title:"鐵鍋煎餃（鉄なべ餃子）",items:[
 
-    {n:"小倉鐵鍋煎餃 總本店",tag:"魚町商店街一帶",d:"用滾燙鑄鐵鍋盛裝現煎小餃子，上桌時底部煎得金黃酥脆、保溫效果很好，搭配柚子胡椒與醋醬油吃特別解膩。",rows:[["營業時間","週一至週五 11:00–15:00、17:00–23:00；週六、週日 11:00–23:00"]]}
+    {n:"小倉鐵鍋煎餃 總本店",tag:"魚町商店街一帶",d:"用滾燙鑄鐵鍋盛裝現煎小餃子，上桌時底部煎得金黃酥脆、保溫效果很好，搭配柚子胡椒與醋醬油吃特別解膩。",rows:[["營業時間","週一至週五 11:00–15:00、17:00–23:00；週六、週日 11:00–23:00"]],navs:[["導航到這間","小倉鉄なべ餃子 総本店"]]}
 
   ]},
 
   {title:"市場與在地小吃",items:[
 
-    {n:"旦過市場（Tanga Ichiba）",d:"有「北九州的廚房」之稱，保留濃厚昭和氛圍，適合白天邊走邊買關東煮、熟食小菜，或是買碗白飯（大學丼）再去各攤位自己挑生魚片與配菜鋪滿。",aside:"（大學丼剛好我們去的時間沒有）"},
+    {n:"旦過市場（Tanga Ichiba）",d:"有「北九州的廚房」之稱，保留濃厚昭和氛圍，適合白天邊走邊買關東煮、熟食小菜，或是買碗白飯（大學丼）再去各攤位自己挑生魚片與配菜鋪滿。",aside:"（大學丼剛好我們去的時間沒有）",navs:[["導航到這間","旦過市場 北九州"]]},
 
-    {n:"辻利茶舗 小倉本店",d:"創業於北九州小倉的抹茶老舖，逛完魚町銀天街想休息吃點甜食時，可以順道來支濃郁抹茶霜淇淋或抹茶聖代。"}
+    {n:"辻利茶舗 小倉本店",d:"創業於北九州小倉的抹茶老舖，逛完魚町銀天街想休息吃點甜食時，可以順道來支濃郁抹茶霜淇淋或抹茶聖代。",navs:[["導航到這間","辻利茶舗 小倉本店"]]}
 
   ]},
 
   {title:"老派麵包與點心",items:[
 
-    {n:"Shiroya（シロヤ）小倉店",tag:"小倉站前",d:"創立於 1950 年代的排隊麵包店，招牌「サニーパン（煉乳麵包）」外皮微脆、內餡擠滿香甜煉乳，另售懷舊奶油小蛋糕（オムレット），價格親民。",rows:[["營業時間","每日 10:00–18:00"]]},
+    {n:"Shiroya（シロヤ）小倉店",tag:"小倉站前",d:"創立於 1950 年代的排隊麵包店，招牌「サニーパン（煉乳麵包）」外皮微脆、內餡擠滿香甜煉乳，另售懷舊奶油小蛋糕（オムレット），價格親民。",rows:[["營業時間","每日 10:00–18:00"]],navs:[["導航到這間","シロヤ 小倉店 北九州"]]},
 
-    {n:"湖月堂 本店",tag:"魚町銀天街",d:"百年和菓子老舖，代表伴手禮是外皮鬆軟、包著微甜栗子餡的「栗饅頭」，店內也有附設喫茶空間可以內用甜點與簡餐。"}
+    {n:"湖月堂 本店",tag:"魚町銀天街",d:"百年和菓子老舖，代表伴手禮是外皮鬆軟、包著微甜栗子餡的「栗饅頭」，店內也有附設喫茶空間可以內用甜點與簡餐。",navs:[["導航到這間","湖月堂 本店 小倉"]]}
 
   ]}
 
@@ -6075,6 +6091,19 @@ const FOOD_KUMAMOTO=[
 
 const FOOD_YUFUIN=[
 
+  {title:"正餐餐廳",cap:"8 間・皆附導航",items:[
+    {n:"由布釜飯「心」",tag:"釜飯",d:"主打砂鍋釜飯（提供豐後牛、地雞、鰻魚等口味），米飯口感溫和、在家庭旅遊中相當好分食；排隊名店，熱門時段建議提早候位。替代方案：提供外帶便當（如豐後牛重、鰻魚重、地雞重）。",branches:[
+      {n:"金鱗湖本店",rows:[["營業時間","每日 10:30–17:30"]],navs:[["金鱗湖本店","由布釜めし 心 金鱗湖本店 湯布院"]]},
+      {n:"湯布院站前店",rows:[["營業時間","每日 10:30–19:00"]],navs:[["站前店","由布釜めし 心 湯布院駅前店"]]}
+    ]},
+    {n:"鰻魚・和牛かねや（Kaneya）",tag:"鰻魚・和牛",d:"主打不經蒸製、直火現烤的「地燒」一本鰻魚御膳，外酥內嫩；另有鰻魚三吃與國產和牛三吃，一次享受香濃燒烤海陸雙味。",aside:"店內空間寬敞、座位舒適，對於帶小孩或無法久站排隊的旅客相當友善。",rows:[["營業時間","每日 10:00–18:00"]],navs:[["導航到這間","鰻・和牛 かねや 湯布院"]]},
+    {n:"史奴比茶屋",tag:"主題茶屋",d:"主題茶屋，位在湯之坪街道一帶，提供以史努比為主題的餐點與甜品，逛街時很適合當作正餐或午茶休息點。",rows:[["營業時間","每日 09:30–17:00"]],navs:[["導航到這間","スヌーピー茶屋 湯布院"]]},
+    {n:"甘味茶屋（Yufuin Amamichaya）",tag:"鄉土料理",d:"主打大分在地鄉土料理定食與手作日式麻糬甜點。",rows:[["營業時間","10:00–17:00（週三公休）"]],navs:[["導航到這間","甘味茶屋 湯布院"]]},
+    {n:"鰻の成瀨湯布院金鱗湖店（Unagi no Naruse Yufuin Kinrinko）",tag:"鰻魚飯",d:"金鱗湖周邊的鰻魚飯選擇，適合安排在白天走完湖區後的用餐時段，因收店時間較早，較適合午餐或早午茶時段。",rows:[["營業時間","每日 10:00–16:00"]],navs:[["導航到這間","鰻の成瀬 湯布院金鱗湖店"]]},
+    {n:"龜之井別莊 湯之岳庵",tag:"日式料理",d:"偏向氣氛較沉穩的日式用餐體驗，營業時間涵蓋到晚間，適合想在由布院吃一頓較正式晚餐且重視環境的家庭。",rows:[["營業時間","每日 11:00–21:00"]],navs:[["導航到這間","亀の井別荘 湯の岳庵"]]},
+    {n:"ゆるりん（YURURIN）",tag:"簡餐",d:"位於由布院川北一帶，營業至晚間，可作為備選的晚餐或簡餐據點。",rows:[["營業時間","每日 11:00–20:00"]],navs:[["導航到這間","ゆるりん 湯布院"]]},
+    {n:"湯布院千家",off:true,flags:[["warn","週四公休（3/18 當天休息）"]],d:"屬於較早營業的店家，適合安排在上午時段前往，需留意週四公休。",rows:[["營業時間","週一至週三、週五至週日 08:30–17:00（週四公休）"]],navs:[["導航到這間","湯布院 千家"]]}
+  ]},
   {title:"甜點與小吃",items:[
 
     {n:"金賞可樂餅"},
@@ -6107,29 +6136,29 @@ const FOOD_BEPPU=[
 
   {title:"雞肉天婦羅（とり天）",lead:"大分縣代表性靈魂美食，雞肉先醃入味再裹薄粉油炸，外酥內嫩、通常搭配柚子醋（ポン酢）與黃芥末享用，比一般唐揚炸雞更爽口～",items:[
 
-    {n:"雞肉天婦羅始祖 東洋軒",d:"創立於大正時期的雞肉天婦羅發源名店，選用國產雞腿肉去皮後裹上特製麵衣現炸，口感輕盈不油膩。招牌雞肉天婦羅搭配醋醬油與芥末吃起來很解膩。",rows:[["營業時間","週一至週五 11:00–15:00、17:00–22:00；週六與週日 11:00–22:00"]]},
+    {n:"雞肉天婦羅始祖 東洋軒",d:"創立於大正時期的雞肉天婦羅發源名店，選用國產雞腿肉去皮後裹上特製麵衣現炸，口感輕盈不油膩。招牌雞肉天婦羅搭配醋醬油與芥末吃起來很解膩。",rows:[["營業時間","週一至週五 11:00–15:00、17:00–22:00；週六與週日 11:00–22:00"]],navs:[["導航到這間","とり天 東洋軒 別府"]]},
 
-    {n:"東洋軒 TOKIWA別府店",tag:"北濱 TOKIWA 別府百貨 B1F 美食街",d:"不想特地繞去本店排隊時很方便，適合逛市區或搭車前後快速解饞。",rows:[["營業時間","每日 11:00–15:55、17:00–18:20"]]}
+    {n:"東洋軒 TOKIWA別府店",tag:"北濱 TOKIWA 別府百貨 B1F 美食街",d:"不想特地繞去本店排隊時很方便，適合逛市區或搭車前後快速解饞。",rows:[["營業時間","每日 11:00–15:55、17:00–18:20"]],navs:[["導航到這間","東洋軒 TOKIWA別府店"]]}
 
   ]},
 
   {title:"天丼／海鮮",items:[
 
-    {n:"天丼 とよ常本店",tag:"北濱",d:"超人氣天丼老店，招牌「特上天丼」放了兩隻大炸蝦與當季蔬菜，淋上微甜醬汁很下飯。也有供應大分名物關竹莢魚、關鯖魚等海鮮料理。",rows:[["營業時間","週一、週四至週日 11:00–20:00（週二、週三公休）"]]}
+    {n:"天丼 とよ常本店",tag:"北濱",d:"超人氣天丼老店，招牌「特上天丼」放了兩隻大炸蝦與當季蔬菜，淋上微甜醬汁很下飯。也有供應大分名物關竹莢魚、關鯖魚等海鮮料理。",rows:[["營業時間","週一、週四至週日 11:00–20:00（週二、週三公休）"]],navs:[["導航到這間","天丼 とよ常 本店 別府"]]}
 
   ]},
 
   {title:"地獄蒸料理",lead:"利用鐵輪溫泉高溫噴氣直接蒸熟海鮮、肉品與根莖蔬菜，保留食材原本的鮮甜與淡淡溫泉硫磺香氣～",items:[
 
-    {n:"地獄蒸工房 鐵輪",d:"最具代表性的地獄蒸體驗設施，可現場購買食材券或自備食材，體驗自己把蒸籠放進溫泉蒸釜計時。熱門時段常需抽號碼牌候位，建議避開正餐尖峰。",rows:[["營業時間","每日 10:00–18:00"]]}
+    {n:"地獄蒸工房 鐵輪",d:"最具代表性的地獄蒸體驗設施，可現場購買食材券或自備食材，體驗自己把蒸籠放進溫泉蒸釜計時。熱門時段常需抽號碼牌候位，建議避開正餐尖峰。",rows:[["營業時間","每日 10:00–18:00"]],navs:[["導航到這間","地獄蒸し工房 鉄輪"]]}
 
   ]},
 
   {title:"鄉土料理與甜點",items:[
 
-    {n:"岡本屋賣店",tag:"明礬溫泉區",d:"招牌「地獄蒸布丁」用溫泉蒸氣慢蒸而成，口感紮實綿密、焦糖微苦不死甜。現場也有溫泉蛋與烏龍麵等熱食，自駕上明礬橋順路停靠很適合。",rows:[["營業時間","每日 08:30–18:30"]]},
+    {n:"岡本屋賣店",tag:"明礬溫泉區",d:"招牌「地獄蒸布丁」用溫泉蒸氣慢蒸而成，口感紮實綿密、焦糖微苦不死甜。現場也有溫泉蛋與烏龍麵等熱食，自駕上明礬橋順路停靠很適合。",rows:[["營業時間","每日 08:30–18:30"]],navs:[["導航到這間","岡本屋売店 明礬 別府"]]},
 
-    {n:"Amamichaya",d:"竹編裝潢的懷舊和風茶屋（甘味茶屋），能一次吃到大分鄉土料理「だんご汁（麵疙瘩味噌湯）」、「やせうま（黃豆粉麵條）」與麻糬甜點。鹹食與日式甜品選擇都很豐富，適合下午茶或輕食正餐。",rows:[["營業時間","每日 10:00–21:00"]]}
+    {n:"Amamichaya",d:"竹編裝潢的懷舊和風茶屋（甘味茶屋），能一次吃到大分鄉土料理「だんご汁（麵疙瘩味噌湯）」、「やせうま（黃豆粉麵條）」與麻糬甜點。鹹食與日式甜品選擇都很豐富，適合下午茶或輕食正餐。",rows:[["營業時間","每日 10:00–21:00"]],navs:[["導航到這間","Amamichaya 別府"]]}
 
   ]},
 
@@ -6145,29 +6174,29 @@ const FOOD_TAKACHIHO=[
 
   {title:"高千穗牛",lead:"高千穗飼養的黑毛和牛油花細緻、油脂帶甜味卻不膩口，當地精肉店直營餐廳的價格比都市親民不少，熱門時段建議先預約～",items:[
 
-    {n:"高千穂牛レストラン和",tag:"三田井一帶",d:"附設大型停車場的高人氣直營餐廳，招牌為高千穗牛牛排與燒肉套餐，白飯可免費續加，店內也有肉品展示櫃。",rows:[["營業時間","11:00–14:30、17:00–21:00（週三公休）"]]},
+    {n:"高千穂牛レストラン和",tag:"三田井一帶",d:"附設大型停車場的高人氣直營餐廳，招牌為高千穗牛牛排與燒肉套餐，白飯可免費續加，店內也有肉品展示櫃。",rows:[["營業時間","11:00–14:30、17:00–21:00（週三公休）"]],navs:[["導航到這間","高千穂牛レストラン和 高千穂"]]},
 
-    {n:"焼肉 初栄（肉工房 初栄）",d:"精肉店直營的燒肉老店，能吃到品質穩定、選擇多元的高千穗牛部位與內臟，也有高千穗牛滿滿的「肉めし定食」（肉飯定食）可選。"}
+    {n:"焼肉 初栄（肉工房 初栄）",d:"精肉店直營的燒肉老店，能吃到品質穩定、選擇多元的高千穗牛部位與內臟，也有高千穗牛滿滿的「肉めし定食」（肉飯定食）可選。",navs:[["導航到這間","焼肉 初栄 高千穂"]]}
 
   ]},
 
   {title:"流水麵（流しそうめん）",lead:"高千穗峽是竹子流水麵的發源地，把細素麵放進引入清水的竹槽裡邊流邊撈，冰鎮後滑順帶微 Q 口感，沒夾到的麵最後也會由出口篩網接起送上，不用怕吃不飽～",items:[
 
-    {n:"千穂の家 元祖流しそうめん",tag:"高千穗峽步道入口旁",d:"元祖名店，沾麵醬汁清爽帶香菇香氣，也可搭配鹽烤山女魚（ヤマメ）或味噌飯糰套餐。",aside:"採現場候位並建議備妥現金。",rows:[["營業時間","11:00–16:00（不定休、遇天候調整）"]]}
+    {n:"千穂の家 元祖流しそうめん",tag:"高千穗峽步道入口旁",d:"元祖名店，沾麵醬汁清爽帶香菇香氣，也可搭配鹽烤山女魚（ヤマメ）或味噌飯糰套餐。",aside:"採現場候位並建議備妥現金。",rows:[["營業時間","11:00–16:00（不定休、遇天候調整）"]],navs:[["導航到這間","千穂の家 元祖流しそうめん 高千穂"]]}
 
   ]},
 
   {title:"宮崎南蠻炸雞與在地定食",lead:"來到宮崎縣境內的高千穗，除了牛肉與流水麵，也別錯過裹上酸甜南蠻醋並淋滿塔塔醬的南蠻炸雞（チキン南蛮）。",items:[
 
-    {n:"ともえまる食堂",tag:"道の駅 高千穂步行約 3 分鐘",d:"招牌是「高千穂牛あぶり丼定食（炙燒高千穗牛丼）」與平價的「チキン南蛮定食」，想一次吃到兩種代表料理很方便。",rows:[["營業時間","11:00–13:45、17:00–19:00"]]}
+    {n:"ともえまる食堂",tag:"道の駅 高千穂步行約 3 分鐘",d:"招牌是「高千穂牛あぶり丼定食（炙燒高千穗牛丼）」與平價的「チキン南蛮定食」，想一次吃到兩種代表料理很方便。",rows:[["營業時間","11:00–13:45、17:00–19:00"]],navs:[["導航到這間","ともえまる食堂 高千穂"]]}
 
   ]},
 
   {title:"炭火地雞與溪邊小吃",items:[
 
-    {n:"高千穂鶏の炭火焼 吾平店",d:"主打以醬汁醃漬後大火炭烤的宮崎縣產雞肉，焦香帶嚼勁、非常下酒，店內同樣有供應高千穗牛料理。",rows:[["營業時間","11:30–14:00、18:00–20:00（週日公休）"]]},
+    {n:"高千穂鶏の炭火焼 吾平店",d:"主打以醬汁醃漬後大火炭烤的宮崎縣產雞肉，焦香帶嚼勁、非常下酒，店內同樣有供應高千穗牛料理。",rows:[["營業時間","11:30–14:00、18:00–20:00（週日公休）"]],navs:[["導航到這間","高千穂鶏の炭火焼 吾平店"]]},
 
-    {n:"鹽烤山女魚＆味噌糰子",tag:"高千穗峽周邊",d:"逛高千穗峽步道或吃流水麵時常見的在地小點，現烤溪魚皮脆肉嫩，刷上微甜味噌醬的炭烤糯米糰子也很適合邊走邊吃。"}
+    {n:"鹽烤山女魚＆味噌糰子",tag:"高千穗峽周邊",d:"逛高千穗峽步道或吃流水麵時常見的在地小點，現烤溪魚皮脆肉嫩，刷上微甜味噌醬的炭烤糯米糰子也很適合邊走邊吃。",navs:[["導航到這間","高千穂峡 山女魚の塩焼き 味噌団子"]]}
 
   ]}
 
@@ -6223,7 +6252,7 @@ const FOODS=[
 
   {id:"kumamoto",tab:"熊本",cats:FOOD_KUMAMOTO},
 
-  {id:"yufuin",tab:"由布院",lead:"由布院美食主要集中在由布院車站到湯之坪街道一帶。應該沒有要在這邊吃正餐～先跳過正餐餐廳。",cats:FOOD_YUFUIN},
+  {id:"yufuin",tab:"由布院",map:"https://r2.uploads.tw/2026/12/oJCdL8cRGz.webp",lead:"由布院美食主要集中在由布院車站到湯之坪街道一帶。多數正餐店約 16:00–18:00 打烊，建議安排在午餐時段；晚間仍營業的有心（站前店）、湯之岳庵與ゆるりん。",cats:FOOD_YUFUIN},
 
   {id:"beppu",tab:"別府",cats:FOOD_BEPPU},
 
@@ -6257,7 +6286,7 @@ function foodItem(it){
 
   if(it.group) return `<div class="fd-group">${esc(it.group)}</div>`;
 
-  return `<div class="fd-item"${it.id?` id="${esc(it.id)}"`:''}><div class="fd-name">${esc(it.n)}${it.tag?`<span class="fd-tag">${esc(it.tag)}</span>`:''}</div>`
+  return `<div class="fd-item${it.off?' off':''}"${it.id?` id="${esc(it.id)}"`:''}><div class="fd-name">${esc(it.n)}${it.tag?`<span class="fd-tag">${esc(it.tag)}</span>`:''}</div>`
 
    +foodImgs(it)
 
@@ -6319,7 +6348,7 @@ function renderFoodPanel(){
 
   document.getElementById('fdPanel').innerHTML=
 
-    (r.lead?`<div class="fd-note fd-first">${esc(r.lead)}</div>`:'')
+    (r.lead?`<div class="fd-note fd-first">${esc(r.lead)}</div>`:'')+foodMap(r.map)
 
     +chips
 
