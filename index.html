@@ -4230,7 +4230,7 @@ pan:{
 
     {name:"取車",tag:"租車",duration:"30分鐘",drive:"約25分鐘",note:"出機場後租車（取車地點待補）",nav:false},
 
-    {name:"Cross Life 博多天神",tag:"住宿",duration:"",drive:"步行約5分鐘",note:"入住",nav:"Cross Life 博多天神"},
+    {name:"Cross Life 博多天神",tag:"住宿",duration:"",drive:"步行約5分鐘",note:"",nav:"Cross Life 博多天神"},
 
     {name:"飯店附近晚餐",tag:"餐廳",time:"20:00",timeTag:"預估",duration:"",note:"看情況討論有無會合吃飯：屋台／一蘭總本店／Taketora 博多一口餃／居酒屋",nav:false,walks:WALKS_0316}
 
@@ -4382,7 +4382,7 @@ function prep(){
 
       if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',badge:(HOTELS[prev.hotel]&&HOTELS[prev.hotel].breakfast)?'含早餐':'',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
 
-      if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',dropNote:(d.date==='2027-03-18'&&/^AMANEK/.test(d.hotel))?'飯店後門臨停區卸行李':'',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
+      if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'',dropNote:(d.date==='2027-03-18'&&/^AMANEK/.test(d.hotel))?'飯店後門臨停區卸行李':'',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
 
       (d.afterHotel||[]).forEach(x=>list.push(x));
 
