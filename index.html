@@ -6013,7 +6013,7 @@ function showInfo(){
 
   }).join('');
 
-  document.getElementById('infoBody').innerHTML=overviewHtml()+'<div class="note-block" style="margin-top:0;margin-bottom:22px">以下資料可在每日行程時間軸的「information」收合查看。</div>'+(secs||'<div class="empty">還沒有景點營業資訊。把景點的 detail 欄位填好，就會自動出現在這裡（也會出現在行程卡片的「景點資訊」）。</div>');
+  document.getElementById('infoBody').innerHTML=overviewHtml()+'<div class="note-block" style="margin-top:0;margin-bottom:22px">以下資料可在每日行程的「information」按鈕查看。</div>'+(secs||'<div class="empty">還沒有景點營業資訊。把景點的 detail 欄位填好，就會自動出現在這裡（也會出現在行程卡片的「景點資訊」）。</div>');
 
   document.querySelectorAll('#infoBody [data-act="info-parkimg"]').forEach(b=>b.onclick=()=>{
     const box=b.closest('.guide'), o=!box.classList.contains('open');
