@@ -1254,6 +1254,8 @@ details.ov-wrap:not([open]) .ov-small-close{display:none;}
 .med-emg{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:2px 0 6px;}
 
 .med-num{font:600 16px/1.6 var(--sans);letter-spacing:.04em;color:var(--sage-strong);}
+.med-num,.med-phone{text-decoration:none;}
+.med-phone{color:var(--sage-strong);}
 
 .med-lbl{font-size:var(--fs-body);color:var(--soft);margin-right:10px;}
 
@@ -4230,7 +4232,7 @@ pan:{
 
     {name:"取車",tag:"租車",duration:"30分鐘",drive:"約25分鐘",note:"出機場後租車（取車地點待補）",nav:false},
 
-    {name:"Cross Life 博多天神",tag:"住宿",duration:"",drive:"步行約5分鐘",note:"",nav:"Cross Life 博多天神"},
+    {name:"Cross Life 博多天神",tag:"住宿",duration:"",drive:"步行約5分鐘",note:"入住",nav:"Cross Life 博多天神"},
 
     {name:"飯店附近晚餐",tag:"餐廳",time:"20:00",timeTag:"預估",duration:"",note:"看情況討論有無會合吃飯：屋台／一蘭總本店／Taketora 博多一口餃／居酒屋",nav:false,walks:WALKS_0316}
 
@@ -4382,7 +4384,7 @@ function prep(){
 
       if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',badge:(HOTELS[prev.hotel]&&HOTELS[prev.hotel].breakfast)?'含早餐':'',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
 
-      if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'',dropNote:(d.date==='2027-03-18'&&/^AMANEK/.test(d.hotel))?'飯店後門臨停區卸行李':'',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
+      if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',dropNote:(d.date==='2027-03-18'&&/^AMANEK/.test(d.hotel))?'飯店後門臨停區卸行李':'',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
 
       (d.afterHotel||[]).forEach(x=>list.push(x));
 
@@ -6735,24 +6737,25 @@ function showMedical(){
   const plan=n<=7?'1～7 天 550 日圓':n<=15?'8～15 天 1,100 日圓':'16～30 天 1,650 日圓';
 
   const A=(h,t)=>`<a class="lnk" href="${h}" target="_blank" rel="noopener noreferrer">${t||h}</a>`;
+  const P=(h,t)=>`<a class="lnk med-phone" href="tel:${h}">${t||h}</a>`;
 
   document.getElementById('medicalBody').innerHTML=`
 
   <div class="attraction-section"><div class="attraction-day">緊急聯絡</div><div class="parking-section">
 
-    <div class="parking-item med-emg"><span class="med-num">🚑 119</span><span class="med-lbl">救護車／火警</span><span class="med-num">🚓 110</span><span class="med-lbl">警察</span><span class="med-sub">24 小時・免費</span></div>
+    <div class="parking-item med-emg"><a class="med-num" href="tel:119">🚑 119</a><span class="med-lbl">救護車／火警</span><a class="med-num" href="tel:110">🚓 110</a><span class="med-lbl">警察</span><span class="med-sub">24 小時・免費</span></div>
 
-    <div class="parking-item"><strong class="med-key">📞 Japan Visitor Hotline：</strong>050-3816-2787（日本政府觀光局，24 小時，可中文，協助找醫院與緊急狀況）</div>
+    <div class="parking-item"><strong class="med-key">📞 Japan Visitor Hotline：</strong>${P('+815038162787','050-3816-2787')}（日本政府觀光局，24 小時，可中文，協助找醫院與緊急狀況）</div>
 
     <div class="parking-item"><strong>🏥 找可中／英文的醫院：</strong>${A('https://www.jnto.go.jp/emergency/chc/mi_guide.html','JNTO 醫療機構查詢')}</div>
 
-    <div class="parking-item"><strong class="med-key">🇹🇼 外交部急難救助：</strong>+886-800-085-095（從日本撥台灣，24 小時）；${A('https://www.boca.gov.tw/','官網')}</div>
+    <div class="parking-item"><strong class="med-key">🇹🇼 外交部急難救助：</strong>${P('+886800085095','+886-800-085-095')}（從日本撥台灣，24 小時）；${A('https://www.boca.gov.tw/','官網')}</div>
 
   </div></div>
 
   <div class="attraction-section"><div class="attraction-day">駐日外交單位（中文協助）</div>
 
-    <div class="parking-section"><div class="parking-title">台北駐福岡辦事處（福岡分處）</div><div class="parking-main">九州最近的駐外據點（正式名稱：台北駐大阪經濟文化辦事處福岡分處）</div><div class="parking-item"><strong>地址：</strong>福岡縣福岡市中央區櫻坂3-12-42</div><div class="parking-item"><strong>電話：</strong>+81-92-734-2810</div><div class="parking-item"><strong class="med-key">緊急電話：</strong>+81-90-1922-9740（生命緊急安全）</div><div class="parking-item"><strong>服務時間：</strong>9:00～12:00，13:00～18:00（收件櫃台16:30止）</div><div class="parking-item"><strong>官網：</strong>${A('https://www.roc-taiwan.org/jpfuk/index.html','https://www.roc-taiwan.org/jpfuk/')}</div></div></div>
+    <div class="parking-section"><div class="parking-title">台北駐福岡辦事處（福岡分處）</div><div class="parking-main">九州最近的駐外據點（正式名稱：台北駐大阪經濟文化辦事處福岡分處）</div><div class="parking-item"><strong>地址：</strong>福岡縣福岡市中央區櫻坂3-12-42</div><div class="parking-item"><strong>電話：</strong>${P('+81927342810','+81-92-734-2810')}</div><div class="parking-item"><strong class="med-key">緊急電話：</strong>${P('+819019229740','+81-90-1922-9740')}（生命緊急安全）</div><div class="parking-item"><strong>服務時間：</strong>9:00～12:00，13:00～18:00（收件櫃台16:30止）</div><div class="parking-item"><strong>官網：</strong>${A('https://www.roc-taiwan.org/jpfuk/index.html','https://www.roc-taiwan.org/jpfuk/')}</div></div></div>
 
   <div class="attraction-section"><div class="attraction-day">保險參考</div><div class="parking-section"><div class="parking-title">東京海上日動（旅日旅客保險）</div><div class="parking-main">僅列出一個選項供參考，是否投保、選哪一家請大家自行評估比較</div>
 
@@ -6760,11 +6763,11 @@ function showMedical(){
 
     <div class="parking-item">• 就醫方式有兩種：自行看診、先墊付再申請理賠；或由保險客服協助安排，醫院直接向保險公司請款（客服約需 2 小時作業）</div>
 
-    <div class="parking-item">• 客服電話：+81 3 6758 2444（網路資料，請以投保 email 為準）；選中文會轉接，須備妥投保資料</div></div></div>
+    <div class="parking-item">• 客服電話：${P('+81367582444','+81 3 6758 2444')}（網路資料，請以投保 email 為準）；選中文會轉接，須備妥投保資料</div></div></div>
 
   <div class="attraction-section"><div class="attraction-day">中文線上看診</div><div class="parking-section"><div class="parking-title">在線日本醫生 (OHDr.)</div><div class="parking-main">日本合法診所・可用 LINE 中文視訊看診（不是保險公司，看診費自付）</div>
 
-    <div class="parking-item">• 繁體中文客服 <strong>09:00～22:00</strong>；深夜緊急狀況請直接叫救護車（119）</div>
+    <div class="parking-item">• 繁體中文客服 <strong>09:00～22:00</strong>；深夜緊急狀況請直接叫救護車（${P('119','119')}）</div>
 
     <div class="parking-item med-warn">• <strong class="med-key">訪日醫療支援方案</strong>（須「出發前」申請並付款，約 3 個工作天內寄付款連結）：1～7 天 <strong>550 日圓</strong>、8～15 天 1,100 日圓、16～30 天 1,650 日圓（${FAMILIES[fam].zh} 本行程 ${n} 天，屬 <strong>${plan}</strong>）</div>
 
@@ -6774,9 +6777,9 @@ function showMedical(){
 
     <div class="parking-item"><strong>官網：</strong>${A('https://oh-doctor.com/zh-tw/oh-traveler-dr-tw/')}　<span style="font-size:11.5px">費用與規則請以官網最新公告為準</span></div></div></div>
 
-  <div class="attraction-section"><div class="attraction-day">租車應急聯絡</div><div class="parking-section"><div class="parking-item">租車公司與電話尚未提供 ${TBD}。車輛故障／無法準時還車／事故，請聯絡租車公司；<strong>發生事故請先通報警察 110</strong></div></div></div>
+  <div class="attraction-section"><div class="attraction-day">租車應急聯絡</div><div class="parking-section"><div class="parking-item">租車公司與電話尚未提供 ${TBD}。車輛故障／無法準時還車／事故，請聯絡租車公司；<strong>發生事故請先通報警察 ${P('110','110')}</strong></div></div></div>
 
-  <div class="note-block"><span class="tip-title">緊急就醫步驟</span>1. 撥打 119（救護車）或 110（警察），或前往附近急診<br>2. 告知位置與症狀（英文或簡單日文）<br>3. 保存診斷書與醫療收據，供保險理賠<br>4. 需要中文協助：Japan Visitor Hotline 或駐福岡辦事處<br><br><span class="tip-title">常用日文</span>• 醫院：病院（びょういん）　• 救護車：救急車（きゅうきゅうしゃ）<br>• 我需要幫助：助けてください（たすけてください）</div>`;
+  <div class="note-block"><span class="tip-title">緊急就醫步驟</span>1. 撥打 ${P('119','119')}（救護車）或 ${P('110','110')}（警察），或前往附近急診<br>2. 告知位置與症狀（英文或簡單日文）<br>3. 保存診斷書與醫療收據，供保險理賠<br>4. 需要中文協助：Japan Visitor Hotline 或駐福岡辦事處<br><br><span class="tip-title">常用日文</span>• 醫院：病院（びょういん）　• 救護車：救急車（きゅうきゅうしゃ）<br>• 我需要幫助：助けてください（たすけてください）</div>`;
 
   
 
