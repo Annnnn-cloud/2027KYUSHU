@@ -3138,6 +3138,20 @@ html body .guide.imgmap .guide-card{padding:4px 2px 14px!important;border-top:1p
 .ovgrid .ov .k{font:500 10.5px/1.5 var(--sans)!important;letter-spacing:.14em!important;color:rgb(132,99,95)!important;}
 .hotel-info .k{letter-spacing:.14em!important;}
 @media (max-width:370px){.ovgrid .ov .k{font-size:9.5px!important;letter-spacing:.14em!important;}}
+/* 每日行程概覽：側欄日期・雜誌段落 */
+.ovm-day{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line2);}
+.ovm-side{flex:0 0 52px;display:flex;flex-direction:column;align-items:flex-start;border-right:1px solid var(--line);line-height:1.35;}
+.ovm-n{font:500 10px/1.6 var(--sans);letter-spacing:.14em;color:rgb(132,99,95);}
+.ovm-d{font:400 22px/1.2 "Cormorant Garamond","Noto Serif TC",serif;color:var(--ink2);}
+.ovm-w{font:400 10.5px/1.6 var(--sans);color:var(--soft);white-space:nowrap;}
+.ovm-main{flex:1;min-width:0;font:400 13px/2 var(--sans);letter-spacing:.04em;color:var(--ink2);}
+.ovm-p{display:inline-block;max-width:100%;}
+.ovm-p.flex{color:var(--soft);}
+.ovm-sl{margin:0 5px;opacity:.35;}
+.ovm-stay{margin-top:2px;font-size:11px;color:var(--soft);}
+.ovm-legend{font:400 11px/1.6 var(--sans);color:var(--soft);}
+.ov-tools.ovm-tools{display:flex;justify-content:space-between;align-items:center;}
+#infoBody .jumpbar{box-shadow:54px 0 0 var(--paper);}
 </style>
 </head>
 
@@ -5910,7 +5924,7 @@ function dayOverview(d){
 
 function dayOverviewItems(d){
 
-  return dayOverview(d).split('－').map(t=>{const m=/^(.*?)\(彈性\)$/.exec(t);return {label:m?m[1]:t,flex:!!m,hotel:/^飯店/.test(t)}});
+  return dayOverview(d).split('－').map(t=>{const m=/^(.*?)\(彈性\)$/.exec(t);return {label:m?m[1]:t,flex:!!m,hotel:/^飯店(\(|$)/.test(t)}});
 
 }
 
@@ -5923,14 +5937,14 @@ function overviewText(){
 function overviewHtml(){
 
   const rows=days().map((d,i)=>{
-
-    const chips=dayOverviewItems(d).map(o=>`<span class="ov-chip${o.flex?' flex':''}${o.hotel?' hotel':''}">${esc(o.label)}${o.flex?'<small>彈性</small>':''}</span>`).join('<span class="ov-sep">→</span>');
-
-    return `<div class="ov-day"><div class="ov-date"><span class="dn">DAY ${i+1}</span><span class="dd">${esc(fmtDate(d.date).replace('.','/'))}</span><span class="dw">（${esc(d.wd)}）</span></div><div class="ov-route">${chips}</div></div>`;
-
+    const it=dayOverviewItems(d);
+    const route=it.filter(o=>!o.hotel).map(o=>`<span class="ovm-p${o.flex?' flex':''}">${esc(o.label)}${o.flex?'°':''}</span>`).join('<span class="ovm-sl">／</span>');
+    const stay=it.filter(o=>o.hotel).map(o=>o.label.replace(/^飯店\(?/,'').replace(/\)$/,'')||'飯店待定').join('、');
+    const [mm,dd]=fmtDate(d.date).replace('.','/').split('/');
+    return `<div class="ovm-day"><div class="ovm-side"><span class="ovm-n">DAY ${i+1}</span><span class="ovm-d">${esc(dd)}</span><span class="ovm-w">${+mm}月・${esc(d.wd)}</span></div><div class="ovm-main">${route}${stay?`<div class="ovm-stay">宿　${esc(stay)}</div>`:''}</div></div>`;
   }).join('');
 
-  return `<details class="ov-wrap"><summary><div class="ov-ttl"><b>每日行程概覽</b><small><span class="ov-small-open">點我看全部　共 ${days().length} 天</span><span class="ov-small-close">點一下收合</span></small></div><svg class="ov-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="ov-body"><div class="ov-tools"><button type="button" class="ov-copy" id="ovCopy">複製文字</button></div>${rows}</div></details>`;
+  return `<details class="ov-wrap"><summary><div class="ov-ttl"><b>每日行程概覽</b><small><span class="ov-small-open">點我看全部　共 ${days().length} 天</span><span class="ov-small-close">點一下收合</span></small></div><svg class="ov-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="ov-body"><div class="ov-tools ovm-tools"><span class="ovm-legend">° 彈性行程</span><button type="button" class="ov-copy" id="ovCopy">複製文字</button></div>${rows}</div></details>`;
 
 }
 
@@ -5978,7 +5992,9 @@ function addJumpBar(body,pfx){
 
   });
 
-  body.insertBefore(bar,body.firstChild);
+  /* 景點資訊：排在提醒卡片下方；沒有提醒卡片（美食筆記）就維持在最上面 */
+  const note=body.querySelector(':scope > .note-block');
+  body.insertBefore(bar,note?note.nextSibling:body.firstChild);
 
 }
 
@@ -6341,8 +6357,8 @@ const FOOD_KUMAMOTO=[
 
     {n:"黑糖甜甜圈棒／現烤點心"}
 
-  ]}
-
+  ]},
+  {"title": "熊本屋台村", "cap": "熊本銀行・17 間小店", "lead": "多數店家營業：平日 15:00–23:30，週末及國定假日 12:00–23:30。", "links": [["熊本屋台村官網", "https://kumamotoyataimura.com/"]], "items": [{"n": "基本資訊", "tag": "上通商店街、熊本城附近", "rows": [["地址", "熊本市中央區城東町 2-22"], ["營業時間", "平日 11:30–23:30｜週末 12:00–23:30（多數店鋪平日 15:00 起）"], ["公休", "每週三（繁忙期可能照常營業），另依官網公告「村休日」"]], "navs": [["導航", "熊本屋台村 熊本市中央区城東町2-22"]]}, {"group": "特色亮點"}, {"n": "上乃横通り跳店", "d": "中央通道兩側 17 間小店，全是吧台座位，店主和客人距離很近。建議每間點 1～2 道招牌配一杯飲料，多換幾家。"}, {"n": "球磨燒酎「ためし酒」", "d": "投幣試飲機，1 杯 100 日圓起，集結人吉球磨全 27 家酒造（機台、酒款與售價以現場為準）。"}, {"n": "27 家藏元", "d": "松下醸造場、大石酒造場、豊永酒造、林酒造場、高橋酒造、那須酒造場、木下醸造所、房の露、宮元酒造場、抜群酒造、恒松酒造本店、宮原酒造場、高田酒造場、松本酒造場、松の泉酒造、堤酒造、六調子酒造、常楽酒造、大和一酒造元、白岳酒研究所、深野酒造、福田酒造、寿福酒造場、繊月酒造、渕田酒造場、鳥飼酒造、渕田酒造本店"}, {"n": "周邊設施", "d": "多目的活動空間／SDGs 廣場、創業挑戰店鋪、數位觀光案內所（查縣內景點、美食與伴手禮）。"}, {"group": "酒飲"}, {"n": "阿蘇の天然水仕込み プレモルビールスタンド", "d": "啤酒 Stand、地酒 BAR。適合開場先喝一杯。"}, {"group": "海鮮・天婦羅"}, {"n": "AMAKUSAYA", "d": "天草地魚、天草大王、藁燒。", "tag": "平日 11:30 起"}, {"n": "なごみ庵 熊本屋台村店", "d": "海鮮天婦羅、天丼、本蛤蜊、馬刺、辛子蓮根。一次吃到經典鄉土料理。"}, {"n": "さんじ 屋台村", "d": "顎出汁餃子、天草低溫章魚、顎出汁唐揚。適合下酒。"}, {"group": "肉類・燒烤・鐵板"}, {"n": "肥後うまかもん", "d": "馬肉、赤牛、馬燒鳥、馬涮涮鍋、馬カンカン燒。主打馬肉與赤牛炭火燒。"}, {"n": "炙りや どりぃむ", "d": "和牛、炙燒涮肉、海鮮、馬刺。燒肉加海鮮。"}, {"n": "TEPPAN酒場 むぎ和樂", "d": "鐵板牛排、海鮮鐵板、肉料理與鄉土料理。"}, {"n": "Hiroバル", "d": "肉 Bar、油封料理、起司。", "tag": "週二 16:00 起・週六 12:00 起"}, {"n": "だいちゃん", "d": "合志市蔬菜、黑豚顎肉燒、鹿兒島地雞刺身、地魚。"}, {"group": "鄉土・居酒屋"}, {"n": "炉ばた 炭香", "d": "爐端燒風格：地雞炭火燒、燉馬筋與地豆腐、地魚。適合獨飲。"}, {"n": "もっこす酒場", "d": "球磨燒酎、鄉土料理、馬肉、海鮮、壽司，選擇多。"}, {"n": "笑縁", "d": "天草大王（在地雞種）與熊本蔬菜料理。"}, {"n": "佳帆", "d": "土手燒（どて焼き）、九州鄉土料理，口味濃郁下酒。"}, {"n": "愛す村", "d": "唐揚、熊本鄉土料理、地酒，大眾酒場風格。"}, {"group": "串燒・炸物・西式"}, {"n": "炭火焼鳥 てんまや", "d": "肉汁肉丸、炭火燒鳥、辛沾蕎麥麵，適合收尾。"}, {"n": "クシカツ ミキミカ", "d": "炸串、熊本柑橘現榨沙瓦。"}, {"n": "いるふぉ", "d": "爐端義大利料理、自然派葡萄酒、披薩。"}]}
 ];
 
 const FOOD_YUFUIN=[
