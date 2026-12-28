@@ -3152,6 +3152,7 @@ html body .guide.imgmap .guide-card{padding:4px 2px 14px!important;border-top:1p
 .ovm-legend{font:400 11px/1.6 var(--sans);color:var(--soft);}
 .ov-tools.ovm-tools{display:flex;justify-content:space-between;align-items:center;}
 #infoBody .jumpbar{box-shadow:54px 0 0 var(--paper);}
+.drop-note{margin:6px 0 2px;color:#8E5F58;font:500 13px/1.6 var(--sans);letter-spacing:.06em;}
 </style>
 </head>
 
@@ -4381,7 +4382,7 @@ function prep(){
 
       if(prev && prev.hotel) list.unshift({name:prev.hotel,tag:'出發',badge:(HOTELS[prev.hotel]&&HOTELS[prev.hotel].breakfast)?'含早餐':'',time:d.startTime||'',note:d.startNote||((d.hotel&&d.hotel===prev.hotel)?'從飯店出發':'退房出發'),detail:d.startDetail,guideLabel:d.startGuideLabel,nav:false,drive:d.startDrive,ll:(HOTELS[prev.hotel]||{}).ll,llApprox:(HOTELS[prev.hotel]||{}).llApprox});
 
-      if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
+      if(d.hotel && d.hotelStop!==false) list.push({name:d.hotel,tag:'住宿',time:d.hotelTime||'',note:d.hotelNote||'入住',dropNote:(d.date==='2027-03-18'&&/^AMANEK/.test(d.hotel))?'飯店後門臨停區卸行李':'',nav:(HOTELS[d.hotel]&&HOTELS[d.hotel].nav)||(/待補/.test(d.hotel)?false:d.hotel),ll:(HOTELS[d.hotel]||{}).ll,llApprox:(HOTELS[d.hotel]||{}).llApprox,drive:d.hotelDrive});
 
       (d.afterHotel||[]).forEach(x=>list.push(x));
 
@@ -5046,7 +5047,7 @@ function stopCardInner(s){
 
         <div class="name-row"><div class="name">${esc(plain(s.name))}</div>${th?'':goBtn}</div>
 
-        ${s.note?`<div class="note">${nl(plain(s.note))}</div>`:''}
+        ${s.note?`<div class="note">${nl(plain(s.note))}</div>`:''}${s.dropNote?`<div class="drop-note">${esc(s.dropNote)}</div>`:''}
 
         ${parkHtml(s)}${viaHtml(s)}${parkOptsHtml(s)}${refsHtml(s)}${shopsHtml(s)}${hpHtml(s)}
 
@@ -5227,7 +5228,8 @@ function renderNav(){
 
     <div class="nv-main"><div class="nv-lb">打卡導航<em></em>${label}</div><button type="button" class="nv-nm" data-nv="gostop" aria-label="跳到行程卡片：${esc(plain(s.name))}">${esc(plain(s.name))}</button>
 
-      ${meta.length?`<div class="nv-meta">${meta.map(m=>`<span><i>${m[0]}</i>${esc(m[1])}</span>`).join('')}</div>`:''}
+      ${s.dropNote?`<div class="drop-note">${esc(s.dropNote)}</div>`:''}
+        ${meta.length?`<div class="nv-meta">${meta.map(m=>`<span><i>${m[0]}</i>${esc(m[1])}</span>`).join('')}</div>`:''}
 
       ${to}${act}</div>
 
