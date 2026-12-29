@@ -3155,6 +3155,61 @@ html body .guide.imgmap .guide-card{padding:4px 2px 14px!important;border-top:1p
 .ov-tools.ovm-tools{display:flex;justify-content:space-between;align-items:center;}
 #infoBody .jumpbar{box-shadow:54px 0 0 var(--paper);}
 .drop-note{margin:6px 0 2px;color:#8E5F58;font:500 13px/1.6 var(--sans);letter-spacing:.06em;}
+/* ===== V100：今日路線（精簡地圖，只剩外層一個卡片外框） ===== */
+.rn{margin:26px 0 0;padding:22px 20px 18px;border:1px solid var(--line);border-radius:var(--rad-l);background:var(--paper);}
+.rn-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;}
+.rn-title{margin-top:5px;font:500 18px/1.45 var(--serif);letter-spacing:.08em;color:var(--ink);}
+.rn-hr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.rn-now{display:inline-flex;align-items:center;gap:6px;font:400 11px/1.5 var(--disp);letter-spacing:.12em;color:var(--mute);font-feature-settings:"lnum";white-space:nowrap;}
+.rn-ld{width:5px;height:5px;border-radius:50%;background:var(--coral-strong);animation:livePulse 1.8s ease-in-out infinite;}
+.rn-live{padding:2px 0;border:0;background:none;color:var(--sage-d);font:400 11px var(--sans);letter-spacing:.1em;text-decoration:underline;text-underline-offset:3px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.rn-live[hidden]{display:none;}
+.rn-map{margin:16px 0 0;border-radius:18px;background:#F2EDE1;overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.6) inset;}
+.rn #rmSvg{display:block;width:100%;height:auto;aspect-ratio:360/210;}
+.rn-place{fill:#8F8672;opacity:.42;font:600 12.5px var(--sans,system-ui,sans-serif);letter-spacing:3px;pointer-events:none;user-select:none;-webkit-user-select:none;}
+.rn-seg-h{fill:none;stroke:#FFFCF4;stroke-width:3.2;stroke-linecap:round;opacity:.6;}
+.rn-seg{fill:none;stroke:#5F7A58;stroke-width:1.35;stroke-linecap:round;stroke-dasharray:1.8 4.2;transition:opacity .3s ease;}
+.rn-seg.done{opacity:1;}
+.rn-seg.todo{opacity:.72;}
+.rn-node{cursor:pointer;outline:none;color:#6F8A68;transition:opacity .3s ease;}
+.rn-hit{fill:transparent;}
+.rn-dot{fill:var(--paper);stroke:currentColor;stroke-width:1.1;filter:drop-shadow(0 .6px 1.2px rgba(70,52,46,.22));}
+.rn-num{fill:#8A9680;font:500 8.6px var(--disp);text-anchor:middle;font-feature-settings:"lnum";pointer-events:none;}
+.rn-node.done .rn-dot{fill:#E6ECDF;}
+.rn-node.done .rn-num{fill:#6F8267;}
+.rn-node.cur{opacity:0;}
+.rn-node:focus-visible .rn-dot{stroke:var(--coral-strong);stroke-width:1.6;}
+.rn-bed .s{fill:none;stroke:currentColor;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;}
+.rn-bed .f{fill:currentColor;}
+.rn-av,.rn-bub{transition:transform .55s cubic-bezier(.4,.1,.2,1);pointer-events:none;}
+.rn-glow{transform-box:fill-box;transform-origin:center;animation:rnGlow 3.2s ease-in-out infinite;}
+@keyframes rnGlow{0%,100%{transform:scale(.9);opacity:.9;}50%{transform:scale(1.1);opacity:.65;}}
+.rn-mk{fill:#fff;stroke:#4A3B35;stroke-width:1.1;}
+.rn-star{fill:#E3B24D;}
+.rn-bub rect{fill:#fff;stroke:#E4DCCD;stroke-width:.8;filter:drop-shadow(0 1px 2px rgba(70,52,46,.08));}
+.rn-lead{fill:none;stroke:#B9AE9C;stroke-width:.9;stroke-linecap:round;stroke-dasharray:1.4 3;pointer-events:none;}
+.rn-bub text{fill:var(--ink);font:500 11.5px var(--sans,system-ui,sans-serif);letter-spacing:.04em;}
+.rn-sl{margin:22px 2px 0;}
+#rmRange{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;--p:0%;}
+#rmRange::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,#B9AE9C var(--p),#E1DACD var(--p));}
+#rmRange::-moz-range-track{height:1px;background:linear-gradient(90deg,#B9AE9C var(--p),#E1DACD var(--p));}
+#rmRange::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6.5px;border-radius:50%;background:#fff;border:1px solid #4A3B35;box-shadow:none;}
+#rmRange::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:1px solid #4A3B35;box-shadow:none;}
+.rn-sl-t{display:flex;justify-content:space-between;margin-top:0;font:400 10.5px var(--disp);letter-spacing:.1em;color:var(--mute);font-feature-settings:"lnum";}
+.rn-cols{display:flex;margin:14px -4px 0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
+.rn-cols::-webkit-scrollbar{display:none;}
+.rn-col{flex:0 0 var(--cw,25%);min-width:0;padding:6px 4px;border:0;border-radius:0;background:none;font:inherit;text-align:center;color:#9C8E85;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;scroll-snap-align:start;}
+.rn-col b{display:block;font:500 15px/1.4 var(--disp);letter-spacing:.04em;font-feature-settings:"lnum";}
+.rn-col b small{margin-right:2px;font:400 9.5px var(--sans);color:#B0A396;}
+.rn-col span{display:-webkit-box;margin-top:2px;overflow:hidden;font:400 11.5px/1.45 var(--sans);letter-spacing:.04em;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.rn-col.done{color:#8E7F78;}
+.rn-col.cur{color:var(--ink);}
+.rn-col.cur b{font-weight:700;}
+.rn-col:active{opacity:.6;}
+.rn-cap{margin:12px 2px 0;text-align:right;font:400 10.5px/1.7 var(--sans);letter-spacing:.06em;color:var(--mute);}
+.rn-empty{margin:14px 0 0;padding:14px 16px;border-radius:var(--rad-l);background:rgba(239,233,223,.5);font-size:var(--fs-body);line-height:1.8;color:var(--ink2);}
+@media(max-width:360px){.rn{padding:20px 14px 16px;}}
+@media(prefers-reduced-motion:reduce){.rn-av,.rn-bub{transition:none;}.rn-glow,.rn-ld{animation:none;}}
 </style>
 </head>
 
@@ -5461,7 +5516,6 @@ function rmSegPath(P,i){
 
 /* 今日路線地圖：依站點座標標示所在縣名（很淡的背景文字，放在路線與站點下方） */
 /* 今日路線地圖：右上角淡淡的「北」標記（地圖上方＝北方） */
-function rmNorth(W,H){return `<g class="rm-north" aria-hidden="true" transform="translate(${W-17},17)"><path d="M0 -7L3.4 2L0 0L-3.4 2Z"/><text y="12" text-anchor="middle">N</text></g>`}
 function rmPref(ll){
   const la=ll[0],lo=ll[1];
   if(la>=33.0) return lo<131.05?'福岡縣':'大分縣';
@@ -5495,281 +5549,179 @@ function rmCity(ll,pref){
   }
   return '高千穗町';
 }
-function rmPrefLabels(st,pos,W,H){
+const RN_STAR=(()=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?2.35:5.5;p.push((r*Math.cos(a)).toFixed(2)+','+(r*Math.sin(a)).toFixed(2))}return p.join(' ')})();
+/* 山與樹回來了：遠山／中山／平原三層（水彩邊緣微微起伏）＋道路＋松樹與櫻樹；每天依日期換一組配色與小變化（薄霧、田地、雲），再蓋一層淡淡的紙紋 */
+function rnBg(seed,W,H,pos){
+  const r=rmRng(seed), f=v=>v.toFixed(1);
+  const PAL=[
+    {sky:['#F7F2E7','#F1EADA'],far:['#DFE8D4','#E7EEDC'],mid:['#D2DFC6','#E3EBD6'],plain:'#F5EFE2',hl:'#F4F7EA',sun:'#F7E3B5',hatch:'#B9C9AA',stip:'#B4C2A3',field:'#E4E9CF'},
+    {sky:['#F8EFE6','#F3E4D8'],far:['#E6DDD0','#EDE5D8'],mid:['#D6D2BC','#E7E3D0'],plain:'#F6EEE0',hl:'#FBF3E6',sun:'#F6D7BC',hatch:'#C4B8A2',stip:'#C0B39B',field:'#EBE2CC'},
+    {sky:['#F1F3EE','#E7ECE6'],far:['#D6E0DC','#E0E8E3'],mid:['#C6D6CC','#DCE6DB'],plain:'#F2F1E6',hl:'#EEF4EE',sun:'#E9EFD9',hatch:'#A9BDB1',stip:'#A8BBAE',field:'#E2E8D6'},
+    {sky:['#F6F1E4','#F0E8D4'],far:['#E3E2C9','#EBEAD3'],mid:['#D3D9B6','#E4E8CD'],plain:'#F5F0DC',hl:'#F7F6E2',sun:'#F8E6A8',hatch:'#BCC39A',stip:'#B9C097',field:'#E9E6C6'}
+  ];
+  const pal=PAL[Math.floor(r()*PAL.length)], variant=Math.floor(r()*3), sd=Math.floor(r()*900)+7, sunx=(.18+r()*.64).toFixed(2);
+  const sm=pts=>{let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d};
+  const ridge=(base,amp,n)=>{const a=[];for(let k=0;k<=n;k++)a.push([-12+(W+24)*k/n,base+(r()-.5)*amp]);return a};
+  const far=ridge(H*.36,38,6), mid=ridge(H*.55,30,6), plain=ridge(H*.7,16,5);
+  const close=p=>`${sm(p)}L${W+12} ${H+12}L-12 ${H+12}Z`;
+  const rd1=sm([[-12,H*(.62+r()*.12)],[W*.25,H*(.5+r()*.12)],[W*.5,H*(.68+r()*.1)],[W*.75,H*(.52+r()*.12)],[W+12,H*(.6+r()*.12)]]);
+  const rd2=sm([[W*(.1+r()*.2),H+8],[W*(.3+r()*.2),H*.68],[W*(.5+r()*.15),H*.5],[W*(.55+r()*.2),H*.3]]);
+  const near=(x,y,m)=>(pos||[]).some(p=>Math.hypot(p[0]-x,p[1]-y)<m);
+  let trees='',cnt=0,tries=0;const pines=[],sakus=[];
+  while(cnt<5&&tries<120){tries++;
+    const x=10+r()*(W-20), y=H*.3+r()*H*.62, sc=.78+r()*.55;
+    if(near(x,y,30))continue;
+    const one=(dx,dy,k)=>`<g transform="translate(${f(x+dx)} ${f(y+dy)}) scale(${f(sc*k)})"><ellipse cx="0" cy="1.6" rx="4.8" ry="1.3" fill="#8FA286" opacity=".18"/><rect x="-.7" y="-.8" width="1.4" height="2.6" rx=".5" fill="#9A8777"/><path d="M0-11.5L4.4-3.6H-4.4Z" fill="#9DB48F"/><path d="M0-8L5.2-.6H-5.2Z" fill="#B3C7A4"/><path d="M0-11.5L-1.2-3.6H-4.4Z" fill="#8CA47F" opacity=".55"/></g>`;
+    trees+=one(0,0,1)+(r()<.7?one(7+r()*3,1.5,.8):'');pines.push([x,y]);cnt++}
+  let sak=0,tr2=0;
+  while(sak<3&&tr2<400){tr2++;
+    const x=12+r()*(W-24), y=H*.38+r()*H*.54, sc=.8+r()*.4;
+    if(near(x,y,30)||pines.some(p=>Math.hypot(p[0]+4-x,p[1]-y)<30)||sakus.some(p=>Math.hypot(p[0]-x,p[1]-y)<34))continue;
+    sakus.push([x,y]);
+    trees+=`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><ellipse cx="0" cy="2" rx="5.6" ry="1.4" fill="#8FA286" opacity=".18"/><rect x="-.8" y="-1" width="1.6" height="3.2" rx=".6" fill="#7B625C"/><circle cx="0" cy="-5.6" r="4.9" fill="#E6D3CF"/><circle cx="-3.9" cy="-2.6" r="3.7" fill="#D5BDBB"/><circle cx="3.9" cy="-2.8" r="3.9" fill="#DFC8C4"/><circle cx="-.9" cy="-8.2" r="3" fill="#EEDFDB"/><circle cx="1.6" cy="-6.4" r="1.2" fill="#F6EAE6" opacity=".8"/></g>`;sak++}
+  /* 每天不同的小變化：0 薄霧帶／1 田地色塊／2 淡雲 */
+  let extra='';
+  if(variant===0){const my=H*(.5+r()*.1);extra=`<rect x="-10" y="${f(my)}" width="${W+20}" height="${f(H*.16)}" fill="url(#rnMist)" opacity=".7"/>`}
+  else if(variant===1){for(let k=0;k<4;k++){const x=W*(.08+r()*.78),y=H*(.74+r()*.18),w=26+r()*26,h=9+r()*7;if(near(x+w/2,y+h/2,24))continue;extra+=`<path d="M${f(x)} ${f(y+h)}L${f(x+6)} ${f(y)}H${f(x+w+6)}L${f(x+w)} ${f(y+h)}Z" fill="${pal.field}" opacity=".85"/><path d="M${f(x+w*.33)} ${f(y+h)}L${f(x+w*.33+6)} ${f(y)}M${f(x+w*.66)} ${f(y+h)}L${f(x+w*.66+6)} ${f(y)}" stroke="#fff" stroke-width=".6" opacity=".55"/>`}}
+  else{for(let k=0;k<2;k++){const x=W*(.12+r()*.7),y=H*(.1+r()*.2),s=.8+r()*.6;extra+=`<g transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" opacity=".55"><ellipse cx="0" cy="0" rx="17" ry="4.2" fill="#fff"/><ellipse cx="-8" cy="-3" rx="9" ry="4" fill="#fff"/><ellipse cx="7" cy="-3.6" rx="10" ry="4.6" fill="#fff"/></g>`}}
+  return `<defs>
+    <linearGradient id="rnSk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.sky[0]}"/><stop offset="1" stop-color="${pal.sky[1]}"/></linearGradient>
+    <linearGradient id="rnFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.far[0]}"/><stop offset="1" stop-color="${pal.far[1]}"/></linearGradient>
+    <linearGradient id="rnMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${pal.mid[0]}"/><stop offset="1" stop-color="${pal.mid[1]}"/></linearGradient>
+    <linearGradient id="rnMist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="rnSun" cx="${sunx}" cy=".12" r=".6"><stop offset="0" stop-color="${pal.sun}" stop-opacity=".75"/><stop offset="1" stop-color="${pal.sun}" stop-opacity="0"/></radialGradient>
+    <pattern id="rnHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><line x1="0" y1="0" x2="0" y2="5" stroke="${pal.hatch}" stroke-width=".6" opacity=".6"/></pattern>
+    <pattern id="rnStip" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="2" r=".55" fill="${pal.stip}" opacity=".55"/><circle cx="5.2" cy="5.4" r=".45" fill="${pal.stip}" opacity=".45"/></pattern>
+    <filter id="rnWash" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="${sd}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4.5"/></filter>
+    <filter id="rnGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${sd}" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 .42  0 0 0 0 .34  0 0 0 0 .27  .55 0 0 0 -.17"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="url(#rnSk)"/><rect width="${W}" height="${H}" fill="url(#rnSun)"/>${variant===2?extra:''}
+    <g filter="url(#rnWash)">
+      <path d="${close(far)}" fill="url(#rnFar)"/><path d="${sm(far)}" fill="none" stroke="${pal.hl}" stroke-width="1" opacity=".6"/>
+      <path d="${close(mid)}" fill="url(#rnMid)"/><path d="${close(mid)}" fill="url(#rnHatch)" opacity=".55"/><path d="${sm(mid)}" fill="none" stroke="${pal.hl}" stroke-width="1.3" opacity=".8"/>
+      <path d="${close(plain)}" fill="${pal.plain}"/><path d="${close(plain)}" fill="url(#rnStip)"/><path d="${sm(plain)}" fill="none" stroke="#FFFCF5" stroke-width="1.4" opacity=".9"/>
+    </g>
+    ${variant!==2?extra:''}
+    <g fill="none" stroke-linecap="round"><path d="${rd1}" stroke="#EADFCB" stroke-width="6.4" opacity=".55"/><path d="${rd1}" stroke="#FFFCF4" stroke-width="4.6" opacity=".95"/>
+    <path d="${rd2}" stroke="#EADFCB" stroke-width="5.4" opacity=".5"/><path d="${rd2}" stroke="#FFFCF4" stroke-width="3.8" opacity=".92"/></g>
+    ${trees}
+    <rect width="${W}" height="${H}" filter="url(#rnGrain)" opacity=".75" pointer-events="none"/>`;
+}
+/* 一個很淡的地名：取當天站點最多的縣（只經過一縣的日子改標市區／町名），放在離路線與站點最遠的空白處 */
+function rnPlace(st,pos,W,H){
   try{
-    const g={};
-    const ps=new Set(); st.forEach(s=>{if(s&&s.ll) ps.add(rmPref(s.ll))}); const one=ps.size===1;
-    st.forEach((s,i)=>{if(s&&s.ll&&pos[i]){const pf=rmPref(s.ll),k=one?rmCity(s.ll,pf):pf;(g[k]=g[k]||[]).push(pos[i])}});
-    const keys=Object.keys(g); if(!keys.length) return '';
-    const obs=pos.map(p=>p.slice());
-    for(let i=0;i<pos.length-1;i++){
-      const a=pos[i],b=pos[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8));
-      for(let k=1;k<n;k++) obs.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);
+    const ps=new Set(); st.forEach(s=>{if(s&&s.ll) ps.add(rmPref(s.ll))}); const one=ps.size===1, cnt={};
+    st.forEach(s=>{if(s&&s.ll){const pf=rmPref(s.ll),k=one?rmCity(s.ll,pf):pf;cnt[k]=(cnt[k]||0)+1}});
+    const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]); if(!keys.length) return '';
+    const k=keys[0], w=k.length*15+(k.length-1)*7, h=14, obs=pos.map(p=>p.slice());
+    for(let i=0;i<pos.length-1;i++){const a=pos[i],b=pos[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/8));for(let j=1;j<n;j++)obs.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}
+    let best=null;
+    for(let y=22;y<=H-12;y+=6)for(let x=w/2+10;x<=W-w/2-10;x+=8){
+      let m=1e9; for(const o of obs){const dx=Math.max(Math.abs(o[0]-x)-w/2,0),dy=Math.max(Math.abs(o[1]-y)-h/2,0);m=Math.min(m,Math.hypot(dx,dy))}
+      const sc=Math.min(m,30)*6+(y/H)*10-Math.abs(x-W/2)*.04;
+      if(!best||sc>best.s) best={x,y,s:sc};
     }
-    const placed=[]; let out='';
-    keys.forEach(k=>{
-      const pts=g[k], cx=pts.reduce((s,p)=>s+p[0],0)/pts.length, cy=pts.reduce((s,p)=>s+p[1],0)/pts.length;
-      const w=k.length*12+(k.length-1)*2, h=12; let best=null;
-      for(let y=16;y<=H-10;y+=6) for(let x=w/2+8;x<=W-w/2-8;x+=8){
-        let m=1e9;
-        for(const o of obs){const dx=Math.max(Math.abs(o[0]-x)-w/2,0),dy=Math.max(Math.abs(o[1]-y)-h/2,0);m=Math.min(m,Math.hypot(dx,dy))}
-        for(const q of placed){const dx=Math.max(Math.abs(q.x-x)-(q.w+w)/2,0),dy=Math.max(Math.abs(q.y-y)-h,0);m=Math.min(m,dx===0&&dy===0?-50:Math.hypot(dx,dy))}
-        const sc=Math.min(m,16)*8-Math.hypot(x-cx,(y-cy)*1.3);
-        if(!best||sc>best.s) best={x,y,s:sc};
-      }
-      if(best){placed.push({x:best.x,y:best.y,w});out+=`<text class="rm-pref" x="${best.x.toFixed(1)}" y="${(best.y+4).toFixed(1)}" text-anchor="middle">${k}</text>`}
-    });
-    return `<g class="rm-prefs" aria-hidden="true">${out}</g>`;
+    return best?`<text class="rn-place" x="${best.x.toFixed(1)}" y="${(best.y+4).toFixed(1)}" text-anchor="middle">${esc(k.split('').join(' '))}</text>`:'';
   }catch(e){return ''}
 }
-function rmBg(seed,W,H,pos){
-
-  const r=rmRng(seed), f=v=>v.toFixed(1);
-
-  const sm=pts=>{let d=`M${f(pts[0][0])} ${f(pts[0][1])}`;for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
-
-    d+=`C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d};
-
-  const ridge=(base,amp,n)=>{const a=[];for(let k=0;k<=n;k++)a.push([-12+(W+24)*k/n,base+(r()-.5)*amp]);return a};
-
-  const far=ridge(H*.36,38,6), mid=ridge(H*.55,30,6), plain=ridge(H*.7,16,5);
-
-  const close=p=>`${sm(p)}L${W+12} ${H+12}L-12 ${H+12}Z`;
-
-  const rd1=sm([[-12,H*(.62+r()*.12)],[W*.25,H*(.5+r()*.12)],[W*.5,H*(.68+r()*.1)],[W*.75,H*(.52+r()*.12)],[W+12,H*(.6+r()*.12)]]);
-
-  const rd2=sm([[W*(.1+r()*.2),H+8],[W*(.3+r()*.2),H*.68],[W*(.5+r()*.15),H*.5],[W*(.55+r()*.2),H*.3]]);
-
-  const near=(x,y,m)=>(pos||[]).some(p=>Math.hypot(p[0]-x,p[1]-y)<m);
-
-  let trees='',cnt=0,tries=0;const pines=[],sakus=[];
-
-  while(cnt<5&&tries<120){tries++;
-
-    const x=10+r()*(W-20), y=H*.3+r()*H*.62, sc=.78+r()*.55;
-
-    if(near(x,y,30))continue;
-
-    const one=(dx,dy,k)=>`<g transform="translate(${f(x+dx)} ${f(y+dy)}) scale(${f(sc*k)})"><ellipse cx="0" cy="1.6" rx="4.8" ry="1.3" fill="#8FA286" opacity=".16"/><rect x="-.7" y="-.8" width="1.4" height="2.6" rx=".5" fill="#9A8777"/><path d="M0-11.5L4.4-3.6H-4.4Z" fill="#A9BD9C"/><path d="M0-8L5.2-.6H-5.2Z" fill="#B8CAAA"/></g>`;
-
-    trees+=one(0,0,1)+(r()<.7?one(7+r()*3,1.5,.8):'');pines.push([x,y]);cnt++}
-
-  let sak=0,tr2=0;
-
-  while(sak<3&&tr2<400){tr2++;
-
-    const x=12+r()*(W-24), y=H*.38+r()*H*.54, sc=.8+r()*.4;
-
-    if(near(x,y,30)||pines.some(p=>Math.hypot(p[0]+4-x,p[1]-y)<30)||sakus.some(p=>Math.hypot(p[0]-x,p[1]-y)<34))continue;
-
-    sakus.push([x,y]);
-
-    trees+=`<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})"><ellipse cx="0" cy="2" rx="5.6" ry="1.4" fill="#8FA286" opacity=".16"/><rect x="-.8" y="-1" width="1.6" height="3.2" rx=".6" fill="#7B625C"/><circle cx="0" cy="-5.6" r="4.9" fill="#E6D3CF"/><circle cx="-3.9" cy="-2.6" r="3.7" fill="#D5BDBB"/><circle cx="3.9" cy="-2.8" r="3.9" fill="#DFC8C4"/><circle cx="-.9" cy="-8.2" r="3" fill="#EEDFDB"/></g>`;sak++}
-
-  return `<defs><linearGradient id="rmSk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F2E7"/><stop offset="1" stop-color="#F1EADA"/></linearGradient>
-
-    <linearGradient id="rmFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DFE8D4"/><stop offset="1" stop-color="#E7EEDC"/></linearGradient>
-
-    <linearGradient id="rmMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2DFC6"/><stop offset="1" stop-color="#E3EBD6"/></linearGradient></defs>
-
-    <rect width="${W}" height="${H}" fill="url(#rmSk)"/>
-
-    <path d="${close(far)}" fill="url(#rmFar)"/><path d="${close(mid)}" fill="url(#rmMid)"/>
-
-    <path d="${sm(mid)}" fill="none" stroke="#F4F7EA" stroke-width="1.2" opacity=".7"/>
-
-    <path d="${close(plain)}" fill="#F5EFE2"/><path d="${sm(plain)}" fill="none" stroke="#FFFCF5" stroke-width="1.4" opacity=".9"/>
-
-    <g fill="none" stroke-linecap="round"><path d="${rd1}" stroke="#EADFCB" stroke-width="6.4" opacity=".55"/><path d="${rd1}" stroke="#FFFCF4" stroke-width="4.6" opacity=".95"/>
-
-    <path d="${rd2}" stroke="#EADFCB" stroke-width="5.4" opacity=".5"/><path d="${rd2}" stroke="#FFFCF4" stroke-width="3.8" opacity=".92"/></g>
-
-    ${trees}`;
-
-}
-
-const RM_AV_IMG='';/* 想用自己的頭像：把圖片網址（或 data:image 資料）貼在這兩個引號中間，會取代下面的熊掌圖示 */
-
-const RM_PAW='<g class="rm-paw" transform="translate(0 -29.6)"><polygon points="0.00,-7.00 2.06,-2.23 7.23,-1.75 3.33,1.68 4.47,6.75 0.00,4.10 -4.47,6.75 -3.33,1.68 -7.23,-1.75 -2.06,-2.23" fill="#FBE7A1" stroke="#F4D77A" stroke-width="2.2" stroke-linejoin="round"/></g>';
-
-const RM_AV='<g class="rm-pin" transform="translate(0 -9)"><defs><clipPath id="rmAvClip"><circle cx="0" cy="-30" r="13"/></clipPath></defs><path class="rm-pin-o" d="M0 0C-3.4-7.4-15.5-16-15.5-30a15.5 15.5 0 1 1 31 0C15.5-16 3.4-7.4 0 0Z"/><circle cx="0" cy="-30" r="13" class="rm-pin-in"/>'+(RM_AV_IMG?'<image href="'+RM_AV_IMG+'" x="-13" y="-43" width="26" height="26" preserveAspectRatio="xMidYMid slice" clip-path="url(#rmAvClip)"/>':RM_PAW)+'</g>';
-
-function renderRoute(){
-
-  const box=document.getElementById('routePanel'); if(!box) return;
-
-  const d=curDay(), st=d.all||[], W=RM.W, H=RM.H;
-
-  const sched=rmSchedule(st);
-
-  if(st.length<2||!sched.ok){
-
-    box.innerHTML=`<section class="rm"><div class="rm-head"><div><div class="eyebrow">ROUTE</div><div class="rm-title">今日路線</div></div></div><div class="rm-empty">這一天的行程還沒排好時間，排好之後，地圖就會跟著行程時間移動。</div></section>`;
-
-    RM.sched=null; return;
-
+/* 時間氣泡：獨立放在指標旁（優先正上方），逐一檢查，不蓋住任何站點 */
+function rnBubPos(M,w,pos,c,W,H){
+  const h=22; let best=null, fb=null;
+  for(let dy=-96;dy<=96;dy+=6) for(let dx=-W;dx<=W;dx+=8){
+    const cx=Math.min(W-4-w/2,Math.max(4+w/2,M[0]+dx)), cy=Math.min(H-4-h/2,Math.max(4+h/2,M[1]+dy));
+    let m=1e9;
+    pos.forEach((p,i)=>{if(i===c) return; const rx=Math.max(Math.abs(p[0]-cx)-w/2,0),ry=Math.max(Math.abs(p[1]-cy)-h/2,0);m=Math.min(m,Math.hypot(rx,ry)-9)});
+    const mx=Math.max(Math.abs(M[0]-cx)-w/2,0),my=Math.max(Math.abs(M[1]-cy)-h/2,0), dm=Math.hypot(mx,my)-9;
+    const clear=Math.min(m,dm-1);
+    const cost=Math.abs((cy-M[1])+32)+Math.abs(cx-M[0])*.6+(cy>M[1]?24:0);
+    if(!fb||clear>fb.clear) fb={cx,cy,clear,dm};
+    if(clear>=2&&(!best||cost<best.cost)) best={cx,cy,cost,dm};
   }
-
+  return best||fb;
+}
+function renderRoute(){
+  const box=document.getElementById('routePanel'); if(!box) return;
+  const d=curDay(), st=d.all||[], W=RM.W, H=RM.H;
+  const sched=rmSchedule(st);
+  if(st.length<2||!sched.ok){
+    box.innerHTML=`<section class="rn"><div class="rn-head"><div><div class="eyebrow">ROUTE</div><div class="rn-title">今日路線</div></div></div><div class="rn-empty">這一天的行程還沒排好時間，排好之後，地圖就會跟著行程時間移動。</div></section>`;
+    RM.sched=null; return;
+  }
   const pos=rmLayout(st,W,H);
-
   Object.assign(RM,{d,st,sched,pos,c:-1,tk:''});
-
   const jst=rmJst();
-
   RM.live=jst.date===d.date;
-
   RM.t=RM.live?jst.min:(d.date<jst.date?sched.hi:sched.lo);
-
   let num=0; const nums=st.map(s=>(s.tag==='出發'||s.tag==='住宿')?0:++num);
-
-  const segs=st.slice(0,-1).map((s,i)=>`<path class="rm-seg todo" data-i="${i}" d="${rmSegPath(pos,i)}"/>`).join('');
-
+  const segs=st.slice(0,-1).map((s,i)=>{const dd=rmSegPath(pos,i);return `<path class="rn-seg-h" d="${dd}"/><path class="rn-seg todo" data-i="${i}" d="${dd}"/>`}).join('');
+  const bed='<g class="rn-bed" transform="translate(-.2 -2.5) scale(.8)"><path class="s" d="M-5.65-0.8V6.9"/><circle class="f" cx="-2.8" cy="1.9" r="1.55"/><path class="f" d="M-.6 4.7V.5Q-.6-.3 .2-.3H3.7Q6.3-.3 6.3 2.3V4.7Z"/><path class="s" d="M-5.65 5.8H5.65V6.9"/></g>';
   const nodes=st.map((s,i)=>{
-
     const hotel=s.tag==='出發'||s.tag==='住宿', p=pos[i];
-
-    const glyph=hotel?'<g class="rm-bed"><path class="s" d="M-5.65-0.8V6.9"/><circle class="f" cx="-2.8" cy="1.9" r="1.55"/><path class="f" d="M-.6 4.7V.5Q-.6-.3 .2-.3H3.7Q6.3-.3 6.3 2.3V4.7Z"/><path class="s" d="M-5.65 5.8H5.65V6.9"/></g>':`<text class="rm-num" y="3.6">${nums[i]}</text>`;
-
-    return `<g class="rm-node todo" data-i="${i}" role="button" tabindex="0" aria-label="${esc(plain(s.name))}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="rm-hit" r="19"/>${hotel?'<g transform="scale(.88)"><path class="rm-dotc rm-hq" d="M-1.7-10.3Q0-11.4 1.7-10.3L8.5-5.2Q10-4.1 10-2.4V8Q10 11 7 11H-7Q-10 11-10 8V-2.4Q-10-4.1-8.5-5.2Z"/>':'<circle class="rm-dotc" r="8.2"/>'}${glyph}${hotel?'</g>':''}</g>`;
-
+    return `<g class="rn-node todo" data-i="${i}" role="button" tabindex="0" aria-label="${esc(plain(s.name))}" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})"><circle class="rn-hit" r="17"/>${hotel?`<rect class="rn-dot" x="-7.5" y="-7.5" width="15" height="15" rx="4.6"/>${bed}`:`<circle class="rn-dot" r="7.3"/><text class="rn-num" y="3">${nums[i]}</text>`}</g>`;
   }).join('');
-
-  const chips=st.map((s,i)=>{const nm=plain(s.name);return `<button type="button" class="rm-chip todo" data-i="${i}"><span class="rm-dot"></span><b>${sched.ex[i]?'':'<small>約</small>'}${rmHM(sched.arr[i])}</b><span class="rm-cn">${esc(nm.length>8?nm.slice(0,7)+'…':nm)}</span></button>`}).join('');
-
-  box.innerHTML=`<section class="rm" id="rm">
-
-    <div class="rm-head"><div><div class="eyebrow">ROUTE</div><div class="rm-title">今日路線</div></div><div class="rm-now" id="rmNow"></div></div>
-
-    <div class="rm-map"><svg id="rmSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="今天行程的示意地圖，指標停在目前預計所在的站點">${rmBg(d.date,W,H,pos)}${rmPrefLabels(st,pos,W,H)}${rmNorth(W,H)}<g class="rm-segs">${segs}</g><g class="rm-nodes">${nodes}</g>
-
-      <g id="rmNext" class="rm-nextl"><rect rx="9" height="18"/><text y="12.8"></text></g>
-
-      <g id="rmAv" class="rm-av"><ellipse class="rm-pulse" rx="12" ry="5"/>${RM_AV}</g>
-
-      <g id="rmBub" class="rm-bub"><rect rx="11" height="22"/><text y="15" text-anchor="middle"></text></g></svg></div>
-
-    <div class="rm-sl"><div class="rm-sl-h"><span>拖動時間，預覽指標會在哪裡</span><button type="button" class="rm-livebtn" id="rmLive" hidden>回到現在</button></div>
-
-      <input type="range" id="rmRange" min="${sched.lo}" max="${sched.hi}" step="5" value="${Math.min(sched.hi,Math.max(sched.lo,RM.t))}" aria-label="預覽時間（日本時間）">
-
-      <div class="rm-sl-t"><span>${rmHM(sched.lo)}</span><span>日本時間</span><span>${rmHM(sched.hi)}</span></div></div>
-
-    <div class="rm-tl"><div class="rm-tl-t">行程時間</div><div class="rm-chips" id="rmChips">${chips}</div>
-
-      <div class="rm-leg"><span><i class="l-done"></i>已過時段</span><span><i class="l-cur"></i>目前預計</span><span><i class="l-todo"></i>尚未開始</span></div></div>
-
-    <div class="rm-cap">${sched.none?'這天還沒排時間，先以 09:00 出發估算，僅供預覽。<br>':''}依預定行程時間推算，不是 GPS 即時定位</div>
-
+  const cw=st.length<=4?(100/st.length).toFixed(3):25;
+  const cols=st.map((s,i)=>`<button type="button" class="rn-col todo" data-i="${i}"><b>${sched.ex[i]?'':'<small>約</small>'}${rmHM(sched.arr[i])}</b><span>${esc(plain(s.name))}</span></button>`).join('');
+  box.innerHTML=`<section class="rn" id="rm">
+    <div class="rn-head"><div><div class="eyebrow">ROUTE</div><div class="rn-title">今日路線</div></div><div class="rn-hr"><span class="rn-now" id="rmNow"></span><button type="button" class="rn-live" id="rmLive" hidden>回到現在</button></div></div>
+    <div class="rn-map"><svg id="rmSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="今天行程的示意地圖，上方為北，金星指標停在目前預計所在的站點"><defs><radialGradient id="rnGlow"><stop offset="0" stop-color="#F3D58A" stop-opacity=".6"/><stop offset=".55" stop-color="#F3D58A" stop-opacity=".2"/><stop offset="1" stop-color="#F3D58A" stop-opacity="0"/></radialGradient></defs>${rnBg(d.date,W,H,pos)}${rnPlace(st,pos,W,H)}<g class="rn-segs">${segs}</g><g class="rn-nodes">${nodes}</g>
+      <g id="rmAv" class="rn-av"><circle class="rn-glow" r="20" fill="url(#rnGlow)"/><circle class="rn-mk" r="8.8"/><polygon class="rn-star" points="${RN_STAR}"/></g>
+      <path id="rnLead" class="rn-lead"/><g id="rmBub" class="rn-bub"><rect rx="11" height="22"/><text y="15" text-anchor="middle"></text></g></svg></div>
+    <div class="rn-sl"><input type="range" id="rmRange" min="${sched.lo}" max="${sched.hi}" step="5" value="${Math.min(sched.hi,Math.max(sched.lo,RM.t))}" aria-label="預覽時間（日本時間）"><div class="rn-sl-t"><span>${rmHM(sched.lo)}</span><span>${rmHM(sched.hi)}</span></div></div>
+    <div class="rn-cols" id="rmChips" style="--cw:${cw}%">${cols}</div>
+    <div class="rn-cap">${sched.none?'這天還沒排時間，先以 09:00 出發估算，僅供預覽。<br>':''}拖動上方細線可預覽時間（日本時間）・依預定行程時間推算，不是 GPS 即時定位</div>
     </section>`;
-
   rmUpdate(true);
-
 }
-
 function rmUpdate(force){
-
   const R=RM, root=document.getElementById('rm'); if(!root||!R.sched) return;
-
   const {arr,dep,lo,hi}=R.sched, n=R.st.length, W=R.W, H=R.H;
-
-  const fx=force?['rmAv','rmBub','rmNext'].map(id=>document.getElementById(id)):[]; fx.forEach(e=>e.style.transition='none');
-
+  const fx=force?['rmAv','rmBub'].map(id=>document.getElementById(id)):[]; fx.forEach(e=>e.style.transition='none');
   const t=Math.min(hi,Math.max(lo,R.t));
-
   let c=0; for(let i=0;i<n;i++) if(arr[i]<=t) c=i;
-
-  root.querySelectorAll('.rm-node').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('done',i<c);g.classList.toggle('cur',i===c);g.classList.toggle('todo',i>c)});
-
-  root.querySelectorAll('.rm-seg').forEach(p=>{const i=+p.dataset.i;p.classList.toggle('done',i<c);p.classList.toggle('todo',i>=c)});
-
-  root.querySelectorAll('.rm-chip').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('done',i<c);b.classList.toggle('cur',i===c);b.classList.toggle('todo',i>c)});
-
+  root.querySelectorAll('.rn-node').forEach(g=>{const i=+g.dataset.i;g.classList.toggle('done',i<c);g.classList.toggle('cur',i===c);g.classList.toggle('todo',i>c)});
+  root.querySelectorAll('.rn-seg').forEach(p=>{const i=+p.dataset.i;p.classList.toggle('done',i<c);p.classList.toggle('todo',i>=c)});
+  root.querySelectorAll('.rn-col').forEach(b=>{const i=+b.dataset.i;b.classList.toggle('done',i<c);b.classList.toggle('cur',i===c);b.classList.toggle('todo',i>c)});
   const P=R.pos[c], av=document.getElementById('rmAv'); av.style.transform=`translate(${P[0].toFixed(1)}px,${P[1].toFixed(1)}px)`;
-
   const leaving=t>=dep[c]&&c<n-1;
-
   const txt=`${rmHM(t)}　${leaving?'前往下一站途中':'預計在這裡'}`;
-
   const bt=document.querySelector('#rmBub text'), br=document.querySelector('#rmBub rect');
-
   bt.textContent=txt;
-
-  let w=26; for(const ch of txt) w+=ch.charCodeAt(0)<128?7.2:12.8;
-
-  w=Math.max(w,104); br.setAttribute('width',w.toFixed(0)); br.setAttribute('x',(-w/2).toFixed(0)); bt.setAttribute('x',0);
-
-  const side=P[1]<92, bx=Math.min(W-6-w/2,Math.max(6+w/2,side?(P[0]<W/2?P[0]+24+w/2:P[0]-24-w/2):P[0])), by=side?P[1]-46:P[1]-57-26;
-
-  document.getElementById('rmBub').style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;
-
-  const nl_=document.getElementById('rmNext');
-
-  if(c<n-1){
-
-    const q=R.pos[c+1], tt=rmHM(arr[c+1]), lw=tt.length*6.4+14;
-
-    const nt=nl_.querySelector('text'); nt.textContent=tt; nt.setAttribute('x',lw/2); nt.setAttribute('text-anchor','middle');
-
-    const nr=nl_.querySelector('rect'); nr.setAttribute('width',lw); nr.setAttribute('x',0);
-
-    const lx=q[0]+14+lw<=W-4?q[0]+14:Math.max(4,q[0]-14-lw), ly=Math.min(H-22,Math.max(4,q[1]-9));
-
-    nl_.style.transform=`translate(${lx.toFixed(1)}px,${ly.toFixed(1)}px)`; nl_.style.display='';
-
-  }else nl_.style.display='none';
-
+  let w=24; for(const ch of txt) w+=ch.charCodeAt(0)<128?7:12.4;
+  w=Math.max(w,100); br.setAttribute('width',w.toFixed(0)); br.setAttribute('x',(-w/2).toFixed(0)); br.setAttribute('y',-11); bt.setAttribute('x',0); bt.setAttribute('y',4);
+  const bp=rnBubPos(P,w,R.pos,c,W,H);
+  document.getElementById('rmBub').style.transform=`translate(${bp.cx.toFixed(1)}px,${bp.cy.toFixed(1)}px)`;
+  const ld=document.getElementById('rnLead');
+  if(ld){
+    const nx=Math.min(bp.cx+w/2,Math.max(bp.cx-w/2,P[0])), ny=Math.min(bp.cy+11,Math.max(bp.cy-11,P[1])), dd=Math.hypot(nx-P[0],ny-P[1]);
+    if(dd>24){const k=9/dd;ld.setAttribute('d',`M${nx.toFixed(1)} ${ny.toFixed(1)}L${(P[0]+(nx-P[0])*k).toFixed(1)} ${(P[1]+(ny-P[1])*k).toFixed(1)}`)}else ld.setAttribute('d','');
+  }
   const rg=document.getElementById('rmRange'); if(+rg.value!==t) rg.value=t;
-
-  document.getElementById('rmNow').innerHTML=R.live?`<i class="rm-ld"></i>現在 日本時間 ${rmHM(t)}`:`預覽 ${rmHM(t)}`;
-
+  rg.style.setProperty('--p',((t-lo)/Math.max(1,hi-lo)*100).toFixed(1)+'%');
+  document.getElementById('rmNow').innerHTML=R.live?`<i class="rn-ld"></i>現在 ${rmHM(t)}`:`預覽 ${rmHM(t)}`;
   const lb=document.getElementById('rmLive'); lb.hidden=R.live||rmJst().date!==R.d.date;
-
-  const chip=root.querySelector('.rm-chip.cur'), cw=document.getElementById('rmChips');
-
-  if(chip&&cw) cw.scrollTo({left:Math.max(0,chip.offsetLeft-cw.clientWidth/2+chip.offsetWidth/2),behavior:force?'auto':'smooth'});
-
+  const col=root.querySelector('.rn-col.cur'), cw=document.getElementById('rmChips');
+  if(col&&cw) cw.scrollTo({left:Math.max(0,col.offsetLeft-cw.clientWidth/2+col.offsetWidth/2),behavior:force?'auto':'smooth'});
   if(force){void root.offsetWidth; fx.forEach(e=>e.style.transition='')}
-
   R.c=c;
-
 }
-
 document.addEventListener('click',e=>{
-
   const root=document.getElementById('rm'); if(!root||!RM.sched||!root.contains(e.target)) return;
-
-  const nd=e.target.closest('.rm-node, .rm-chip');
-
+  const nd=e.target.closest('.rn-node, .rn-col');
   if(nd){RM.t=RM.sched.arr[+nd.dataset.i];RM.live=false;rmUpdate();return}
-
   if(e.target.closest('#rmLive')){const j=rmJst();RM.live=true;RM.t=j.min;rmUpdate()}
-
 });
-
 document.addEventListener('keydown',e=>{
-
   if(e.key!=='Enter'&&e.key!==' ') return;
-
-  const nd=e.target.closest&&e.target.closest('.rm-node'); if(!nd||!RM.sched) return;
-
+  const nd=e.target.closest&&e.target.closest('.rn-node'); if(!nd||!RM.sched) return;
   e.preventDefault(); RM.t=RM.sched.arr[+nd.dataset.i]; RM.live=false; rmUpdate();
-
 });
-
 document.addEventListener('input',e=>{
-
   if(e.target&&e.target.id==='rmRange'&&RM.sched){RM.t=+e.target.value;RM.live=false;rmUpdate()}
-
 });
-
 setInterval(()=>{
-
   if(!RM.sched||!RM.live||!document.getElementById('rm')) return;
-
   const j=rmJst(); if(j.date!==RM.d.date){renderRoute();return}
-
   RM.t=j.min; rmUpdate();
-
 },30000);
 
 
